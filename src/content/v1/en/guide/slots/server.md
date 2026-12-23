@@ -50,11 +50,13 @@ definePlugin({
 | `page` | `ComponentType<{ layout }>` | The section's page, drawn with `SectionPage`. |
 | `icon?` | `ComponentType` | A Lucide icon. Without an icon, Hodi shows a puzzle piece. |
 | `hint?` | `ComponentType` | The line under the section's name, on a phone, such as _12 people_. |
+| `useCount?` | `() => number` | A hook that returns how many things wait on the section's page. Hodi shows the number in orange beside the section's name, as for _To do_; 0 shows nothing. |
 
 ## Good to know
 
 - **Who sees the sections**: the server admin only.
 - **The sections' routes**: the `serverRoutes`, called with `usePluginServerApi()`.
+- **The count**: `useCount` is a React hook. It runs in the plugin's slot, so it can call `usePluginServerApi()` and keep a state. Hodi shows only a whole number of 1 or more. It needs Hodi 1.0.0-beta.15 or later, and `@hodi-app/plugin-sdk` 1.0.0-beta.8.
 - **An invalid section**: without a valid `id`, or with an `id` already taken, Hodi doesn't show it.
 
 The `serverRoutes` refuse anyone other than the server admin.
