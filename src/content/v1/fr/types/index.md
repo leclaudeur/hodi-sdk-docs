@@ -296,6 +296,7 @@ Une section de `serverSections` : une entrée dans la colonne de l'espace Serveu
 | `page` | `ComponentType<{ layout }>` | La page de la section, construite avec `SectionPage`. |
 | `icon?` | `ComponentType<{ size? }>` | L'icône de l'entrée, une icône Lucide. |
 | `hint?` | `ComponentType` | La ligne grise sous le nom de l'entrée, sur un téléphone. |
+| `useCount?` | `() => number` | Un hook : combien de choses attendent sur la page de la section, affiché en orange à côté du nom de l'entrée. 0 n'affiche rien. |
 
 ### OverviewCardSlot
 

@@ -296,6 +296,7 @@ A section of `serverSections`: an entry in the Server space's column, and the pa
 | `page` | `ComponentType<{ layout }>` | The section's page, built with `SectionPage`. |
 | `icon?` | `ComponentType<{ size? }>` | The entry's icon, a Lucide icon. |
 | `hint?` | `ComponentType` | The grey line under the entry's name, on a phone. |
+| `useCount?` | `() => number` | A hook: how many things wait on the section's page, shown in orange beside the entry's name. 0 shows nothing. |
 
 ### OverviewCardSlot
 
