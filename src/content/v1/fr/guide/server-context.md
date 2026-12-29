@@ -51,6 +51,7 @@ Le reste de cette page explique chaque morceau : `migrations`, `routes`, `reques
 | `checkSignIn` | Appelé à chaque connexion, pour l'accepter ou la refuser. |
 | `onProfileDeleted` | Appelé quand un profil est supprimé, pour effacer ce que le plugin garde de lui. |
 | `onAccountDeleted` | Appelé quand un compte est supprimé, pour effacer ce que le plugin garde de lui. |
+| `onAccountMade` | Appelé quand une invitation du plugin vient de créer un compte. |
 | `exportData` | Ce que le plugin garde d'une personne, pour sa copie de données. |
 
 ## Sa base de données
@@ -227,7 +228,7 @@ Chacune de ces fonctions ne marche que si le plugin a la [permission](/fr/guide/
 | `ctx.notifyServerAdmin(type, notice)` | Prévient l'admin du serveur d'un événement d'une des sortes de [`serverNotifications`](/fr/guide/manifest/#servernotifications), 50 par jour au plus. Il faut la permission `notify`. |
 | `ctx.serverNoticeHandled(key)` | Sort de _À traiter_ la demande de cette clé. Il faut la permission `notify`. |
 | `ctx.mail.send(message)` | Envoie un e-mail, 50 par heure au plus. Il faut la permission `mail`. |
-| `ctx.accounts` | Retrouve, crée et vérifie des comptes, et gère ceux que le plugin a créés. Il faut la permission `accounts`. |
+| `ctx.accounts` | Retrouve, crée, vérifie et invite des comptes, et gère ceux que le plugin a créés. Il faut la permission `accounts`. |
 
 `ctx.articles` ne répond que pour une personne qui lit : dans une route de l'app, une action de `aiActions`, `exportData` et `onArticle`. Ailleurs, il refuse avec `no_reader`.
 
@@ -254,6 +255,32 @@ serverRoutes: {
 ```
 
 Un compte suspendu est déconnecté de tous ses appareils : Hodi refuse chacune de ses requêtes et chacune de ses connexions jusqu'à `resume()`. La page de connexion affiche alors le texte de la clé `signIn.suspended` des `locales` du plugin. `remove()` supprime le compte comme _Serveur › Comptes_, et le `onAccountDeleted` de chaque plugin en est prévenu.
+
+### Inviter quelqu'un à créer son compte
+
+`ctx.accounts.invite({ email, days })` crée un code de _J'ai un code_ pour une adresse qui n'a pas encore de compte. Le plugin envoie ce code par e-mail, ou le lien `<app>/#/code/<code>` qui ouvre l'app sur ce code. La personne crée alors son compte dans les étapes de Hodi, avec le code et l'adresse déjà remplis :
+
+- **L'adresse est fixe** : Hodi refuse toute autre adresse que celle de l'invitation.
+- **Le code sert une fois** et tient `days` jours, de 1 à 30, ou un jour sans `days`.
+- **Une nouvelle invitation à la même adresse** remplace la précédente : seul le dernier code marche.
+- **Une adresse qui a déjà un compte**, ou qui est bloquée, ne reçoit pas de code : `invite()` renvoie `null`. Le plugin peut alors envoyer un e-mail « tu as déjà un compte ».
+
+Le compte créé ainsi est celui du plugin, comme un compte fait avec `create()`. Hodi appelle ensuite une fois le hook `onAccountMade` du plugin, avec `{ accountId }`. Supprimer le plugin efface ses codes encore valables. Il faut Hodi 1.0.0-beta.16 ou plus récent, et `@hodi-app/plugin-sdk` 1.0.0-beta.10.
+
+```tsx title="server/index.ts"
+const invited = await ctx.accounts.invite({
+  email,
+  days: 7
+})
+if (invited) {
+  const app = await ctx.mail.appUrl()
+  await ctx.mail.send({
+    to: email,
+    subject: 'Ton invitation',
+    text: `Ton code : ${invited.code}\n\n${app}/#/code/${invited.code}`
+  })
+}
+```
 
 ### Prévenir l'admin du serveur
 
@@ -331,6 +358,7 @@ Une tâche ne tourne pour aucune personne. `ctx` y refuse donc ce qui en demande
 - **`onArticle`** : appelé pour chaque nouvel article que Hodi lit sur un site, avec cet article.
 - **`feeds`** : fournit les articles des [flux](/fr/guide/slots/feeds/) du plugin, lus toutes les quelques minutes.
 - **`checkSignIn`** : appelé à chaque connexion (voir [`signInExtras`](/fr/guide/slots/sign-in/)), il peut la refuser.
+- **`onAccountMade`** : appelé une fois, juste après qu'une [invitation](#inviter-quelquun-à-créer-son-compte) du plugin a créé un compte. Le compte est déjà celui du plugin. Hodi ne l'appelle que si le plugin est allumé ; s'il échoue, l'erreur va dans le journal et le compte reste.
 
 ## Les données des gens
 

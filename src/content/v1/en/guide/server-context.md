@@ -51,6 +51,7 @@ The rest of this page explains each piece: `migrations`, `routes`, `request`, `c
 | `checkSignIn` | Called at each sign-in, to accept or refuse it. |
 | `onProfileDeleted` | Called when a profile is deleted, to erase what the plugin keeps about it. |
 | `onAccountDeleted` | Called when an account is deleted, to erase what the plugin keeps about it. |
+| `onAccountMade` | Called when one of the plugin's invitations has just made an account. |
 | `exportData` | What the plugin keeps about a person, for their copy of their data. |
 
 ## Its database
@@ -227,7 +228,7 @@ Each of these functions only works if the plugin has the [permission](/en/guide/
 | `ctx.notifyServerAdmin(type, notice)` | Tells the server's admin of an event of one of the kinds of [`serverNotifications`](/en/guide/manifest/#servernotifications), 50 a day at most. It needs the `notify` permission. |
 | `ctx.serverNoticeHandled(key)` | Takes the request of that key out of _To handle_. It needs the `notify` permission. |
 | `ctx.mail.send(message)` | Sends an e-mail, 50 an hour at most. It needs the `mail` permission. |
-| `ctx.accounts` | Finds, creates and checks accounts, and manages those the plugin created. It needs the `accounts` permission. |
+| `ctx.accounts` | Finds, creates, checks and invites accounts, and manages those the plugin created. It needs the `accounts` permission. |
 
 `ctx.articles` only answers for a person who reads: in a route of the app, an `aiActions` action, `exportData` and `onArticle`. Anywhere else it refuses with `no_reader`.
 
@@ -254,6 +255,32 @@ serverRoutes: {
 ```
 
 A suspended account is signed out of all its devices: Hodi refuses each of its requests and each of its sign-ins until `resume()`. The sign-in page then shows the text of the `signIn.suspended` key in the plugin's `locales`. `remove()` deletes the account as _Server › Accounts_ does, and every plugin's `onAccountDeleted` hears of it.
+
+### Inviting someone to make their account
+
+`ctx.accounts.invite({ email, days })` makes an _I have a code_ code for an address that has no account yet. The plugin sends this code by e-mail, or the link `<app>/#/code/<code>`, which opens the app on this code. The person then makes their account in Hodi's own steps, with the code and the address already filled in:
+
+- **The address is fixed**: Hodi refuses any address other than the invitation's.
+- **The code works once** and holds for `days` days, from 1 to 30, or one day without `days`.
+- **A new invitation to the same address** replaces the one before: only the last code works.
+- **An address that already has an account**, or is blocked, gets no code: `invite()` returns `null`. The plugin can then send a "you already have an account" e-mail.
+
+The account made this way is the plugin's, like an account made with `create()`. Hodi then calls the plugin's `onAccountMade` hook once, with `{ accountId }`. Removing the plugin erases its codes that still work. It needs Hodi 1.0.0-beta.16 or later, and `@hodi-app/plugin-sdk` 1.0.0-beta.10.
+
+```tsx title="server/index.ts"
+const invited = await ctx.accounts.invite({
+  email,
+  days: 7
+})
+if (invited) {
+  const app = await ctx.mail.appUrl()
+  await ctx.mail.send({
+    to: email,
+    subject: 'Your invitation',
+    text: `Your code: ${invited.code}\n\n${app}/#/code/${invited.code}`
+  })
+}
+```
 
 ### Telling the server's admin
 
@@ -331,6 +358,7 @@ A task runs for no person. So `ctx` refuses there what needs one, such as the AI
 - **`onArticle`**: called for each new article Hodi reads on a site, with that article.
 - **`feeds`**: provides the articles of the plugin's [feeds](/en/guide/slots/feeds/), read every few minutes.
 - **`checkSignIn`**: called at each sign-in (see [`signInExtras`](/en/guide/slots/sign-in/)), it can refuse it.
+- **`onAccountMade`**: called once, right after one of the plugin's [invitations](#inviting-someone-to-make-their-account) made an account. The account is already the plugin's. Hodi only calls it while the plugin is on; if it fails, the error goes to the log and the account stays.
 
 ## People's data
 
