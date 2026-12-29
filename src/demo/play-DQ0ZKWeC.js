@@ -1,7 +1,7 @@
 // node_modules/@zxcvbn-ts/core/dist/utils/helper.mjs
-var e = (e, t) => {
+var _ = (e, t) => {
 	for (let n = 0; n < t.length; n += 1) e.push(t[n]);
-}, t = /[\ud800-\udbff][\udc00-\udfff]/g, n = (e) => e >= 55296 && e <= 56319, r = (e) => e >= 56320 && e <= 57343, i = (e, t) => n(e.charCodeAt(t)) && r(e.charCodeAt(t + 1)), a = (e) => e.length - (e.match(t)?.length ?? 0), o = (e, t) => e.startsWith(t) && (e.length === t.length || e[t.length] === "-"), s = (e) => e.replace(/İ/g, "i").toLowerCase(), c = {
+}, nn = /[\ud800-\udbff][\udc00-\udfff]/g, P = (e) => e >= 55296 && e <= 56319, I = (e, t) => P(e.charCodeAt(t)) && ((e) => e >= 56320 && e <= 57343)(e.charCodeAt(t + 1)), i = (e) => e.length - (e.match(nn)?.length ?? 0), a = (e, t) => e.startsWith(t) && (e.length === t.length || e[t.length] === "-"), o = (e) => e.replace(/İ/g, "i").toLowerCase(), s = {
 	4: [[1, 2], [2, 3]],
 	5: [
 		[1, 3],
@@ -20,7 +20,7 @@ var e = (e, t) => {
 		[4, 6]
 	],
 	8: [[2, 4], [4, 6]]
-}, l = 1e4, u = /^[A-Z\xbf-\xdf][^A-Z\xbf-\xdf]+$/, d = /^[^A-Z\xbf-\xdf]+[A-Z\xbf-\xdf]$/, f = /^[A-Z\xbf-\xdf]+$/, p = /^[^a-z\xdf-\xff]+$/, m = /^[a-z\xdf-\xff]+$/, ee = /^[^A-Z\xbf-\xdf]+$/, te = /[a-z\xdf-\xff]/, ne = /[A-Z\xbf-\xdf]/, re = /[^A-Za-z\xbf-\xdf]/gi, ie = /^\d+$/, h = (/* @__PURE__ */ new Date()).getFullYear(), g = { recentYear: /19\d\d|20\d\d/g }, _ = [
+}, c = 1e4, l = /^[A-Z\xbf-\xdf][^A-Z\xbf-\xdf]+$/, u = /^[^A-Z\xbf-\xdf]+[A-Z\xbf-\xdf]$/, d = /^[A-Z\xbf-\xdf]+$/, f = /^[^a-z\xdf-\xff]+$/, p = /^[a-z\xdf-\xff]+$/, m = /^[^A-Z\xbf-\xdf]+$/, ee = /[a-z\xdf-\xff]/, te = /[A-Z\xbf-\xdf]/, ne = /[^A-Za-z\xbf-\xdf]/gi, re = /^\d+$/, h = (/* @__PURE__ */ new Date()).getFullYear(), g = { recentYear: /19\d\d|20\d\d/g }, e = [
 	" ",
 	",",
 	";",
@@ -31,16 +31,20 @@ var e = (e, t) => {
 	"_",
 	".",
 	"-"
-], ae = _.length, v = /* @__PURE__ */ new Set([
+], ie = e.length, v = /* @__PURE__ */ new Set([
 	" ",
 	"-",
 	"_",
 	"."
-]), oe = /[.*+?^${}()|[\]\\]/g, y = class {
+]), ae = /[.*+?^${}()|[\]\\]/g, 
+// node_modules/@zxcvbn-ts/core/dist/types.mjs
+y = class {
 	constructor(e) {
 		this.options = e;
 	}
-}, se = class extends y {
+}, 
+// node_modules/@zxcvbn-ts/core/dist/matcher/date/matching.mjs
+oe = class extends y {
 	match({ password: e }) {
 		let t = [...this.getMatchesWithoutSeparator(e), ...this.getMatchesWithSeparator(e)];
 		return this.filterNoise(t);
@@ -75,7 +79,7 @@ var e = (e, t) => {
 			let o = e.slice(i, a + 1);
 			if (n.exec(o)) {
 				let e = [];
-				if (c[o.length].forEach(([t, n]) => {
+				if (s[o.length].forEach(([t, n]) => {
 					let r = this.mapIntegersToDayMonthYear([
 						parseInt(o.slice(0, t), 10),
 						parseInt(o.slice(t, n), 10),
@@ -155,7 +159,9 @@ var e = (e, t) => {
 	twoToFourDigitYear(e) {
 		return e > 50 ? e + 1900 : e + 2e3;
 	}
-}, b = /* @__PURE__ */ new Uint32Array(65536), ce = (e, t) => {
+}, 
+// node_modules/fastest-levenshtein/esm/mod.js
+b = /* @__PURE__ */ new Uint32Array(65536), se = (e, t) => {
 	let n = e.length, r = t.length, i = 1 << n - 1, a = -1, o = 0, s = n, c = n;
 	for (; c--;) b[e.charCodeAt(c)] |= 1 << c;
 	for (c = 0; c < r; c++) {
@@ -164,7 +170,7 @@ var e = (e, t) => {
 	}
 	for (c = n; c--;) b[e.charCodeAt(c)] = 0;
 	return s;
-}, le = (e, t) => {
+}, ce = (e, t) => {
 	let n = t.length, r = e.length, i = [], a = [], o = Math.ceil(n / 32), s = Math.ceil(r / 32);
 	for (let e = 0; e < o; e++) a[e] = -1, i[e] = 0;
 	let c = 0;
@@ -186,13 +192,15 @@ var e = (e, t) => {
 	}
 	for (let t = d; t < f; t++) b[e.charCodeAt(t)] = 0;
 	return p;
-}, ue = (e, t) => {
+}, le = (e, t) => {
 	if (e.length < t.length) {
 		let n = t;
 		t = e, e = n;
 	}
-	return t.length === 0 ? e.length : e.length <= 32 ? ce(e, t) : le(e, t);
-}, x = "￿", de = (e, t) => {
+	return t.length === 0 ? e.length : e.length <= 32 ? se(e, t) : ce(e, t);
+}, 
+// node_modules/@zxcvbn-ts/core/dist/utils/levenshtein.mjs
+x = "￿", ue = (e, t) => {
 	let n = Array.from({ length: t.length + 1 }, (e, t) => t);
 	return e.forEach((e, r) => {
 		let i = [r + 1];
@@ -200,45 +208,45 @@ var e = (e, t) => {
 			i.push(Math.min(n[r + 1] + 1, i[r] + 1, n[r] + (e === t ? 0 : 1)));
 		}), n = i;
 	}), n[t.length];
-}, fe = (e) => {
+}, de = (e) => {
 	let t = Array.from(e), n = e.length !== t.length, r = n ? t.map((e) => e.length > 1 ? x : e).join("") : e;
-	return (e, i) => e.length === i && !(n && e.includes(x)) ? ue(r, e) : de(t, Array.from(e));
+	return (e, i) => e.length === i && !(n && e.includes(x)) ? le(r, e) : ue(t, Array.from(e));
 }, S = (e) => {
 	let t = 0;
-	for (let r = 0; r < e.length; r += 1) {
-		let i = e.charCodeAt(r);
-		n(i) || (t |= 1 << i % 30);
+	for (let n = 0; n < e.length; n += 1) {
+		let r = e.charCodeAt(n);
+		P(r) || (t |= 1 << r % 30);
 	}
 	return t;
-}, pe = (e, t) => {
+}, C = (e, t) => {
 	let n = e;
 	for (let e = 0; e < t; e += 1) n &= n - 1;
 	return n !== 0;
-}, me = /* @__PURE__ */ new WeakMap(), he = (e) => {
+}, w = /* @__PURE__ */ new WeakMap(), et = (e) => {
 	let { entries: t, ranks: n } = e;
 	if (n.every((e, t) => t === 0 || n[t - 1] <= e)) return;
 	let r = n.map((e, t) => t).sort((e, t) => n[e] - n[t]);
 	e.entries = r.map((e) => t[e]), e.ranks = r.map((e) => n[e]);
-}, ge = (e) => {
-	let t = me.get(e);
+}, tt = (e) => {
+	let t = w.get(e);
 	if (t) return t;
-	let n = /* @__PURE__ */ new Map(), { entries: r, ranks: i } = e.getEntries();
+	let n = /* @__PURE__ */ new Map(), { entries: r, ranks: a } = e.getEntries();
 	return r.forEach((e, t) => {
 		if (e === "") return;
-		let r = a(e), o = n.get(r);
+		let r = i(e), o = n.get(r);
 		o || (o = {
 			entries: [],
 			ranks: [],
 			masks: /* @__PURE__ */ new Int32Array()
-		}, n.set(r, o)), o.entries.push(e), o.ranks.push(i[t]);
+		}, n.set(r, o)), o.entries.push(e), o.ranks.push(a[t]);
 	}), n.forEach((e) => {
-		he(e), e.masks = Int32Array.from(e.entries, S);
-	}), me.set(e, n), n;
-}, _e = ({ group: { entries: e, ranks: t, masks: n }, entryLength: r, threshold: i, getDistance: a, passwordMask: o, found: s }) => {
-	let c = Math.min(Math.floor(i), 30), l = s ? s.rank : Infinity;
+		et(e), e.masks = Int32Array.from(e.entries, S);
+	}), w.set(e, n), n;
+}, nt = ({ group: { entries: e, ranks: t, masks: n }, entryLength: r, threshold: i, getDistance: a, passwordMask: o, found: s }) => {
+	let c = Math.min(Math.floor(i), 30), l = s ? s.rank : 1e400;
 	for (let s = 0; s < e.length && t[s] < l; s += 1) {
 		let l = n[s];
-		if (pe(l & ~o, c) || pe(o & ~l, c)) continue;
+		if (C(l & ~o, c) || C(o & ~l, c)) continue;
 		let u = a(e[s], r);
 		if (u <= i) return {
 			rank: t[s],
@@ -247,15 +255,15 @@ var e = (e, t) => {
 		};
 	}
 	return s;
-}, ve = (e, t, n, r) => {
-	let i = ge(t), o = a(e), s = fe(e), c = S(e), l = r === void 0 ? void 0 : {
+}, rt = (e, t, n, r) => {
+	let a = tt(t), o = i(e), s = de(e), c = S(e), l = r === void 0 ? void 0 : {
 		rank: r,
 		entry: e,
 		distance: 0
 	}, u = (e) => Math.abs(e - o);
-	return Array.from(i.keys()).filter((e) => u(e) <= n).sort((e, t) => u(e) - u(t)).forEach((e) => {
-		l = _e({
-			group: i.get(e),
+	return Array.from(a.keys()).filter((e) => u(e) <= n).sort((e, t) => u(e) - u(t)).forEach((e) => {
+		l = nt({
+			group: a.get(e),
 			entryLength: e,
 			threshold: n,
 			getDistance: s,
@@ -263,7 +271,9 @@ var e = (e, t) => {
 			found: l
 		});
 	}), l;
-}, C = class {
+}, 
+// node_modules/@zxcvbn-ts/core/dist/matcher/dictionary/WordRanges.mjs
+T = class {
 	constructor(e, t) {
 		this.wordIndex = e, this.userInputsWordIndex = t, this.range = /* @__PURE__ */ new Int32Array(2), this.userInputsRange = /* @__PURE__ */ new Int32Array(2);
 	}
@@ -289,35 +299,37 @@ var e = (e, t) => {
 	getUserInput() {
 		return this.userInputsWordIndex.words[this.userInputsRange[0]];
 	}
-}, w = "userInputs", T = (e) => {
-	let t = e.dictionaryNames.indexOf(w);
+}, 
+// node_modules/@zxcvbn-ts/core/dist/matcher/dictionary/matching.mjs
+E = "userInputs", D = (e) => {
+	let t = e.dictionaryNames.indexOf(E);
 	return t === -1 ? e.dictionaryNames.length : t;
-}, E = /* @__PURE__ */ new WeakMap(), ye = (e) => {
-	let t = E.get(e);
-	return t === void 0 && (t = e.words.reduce((e, t) => Math.max(e, a(t)), 0), E.set(e, t)), t;
-}, be = (e, t) => ({
-	getEntries: () => {
-		let { entries: n, ranks: r } = e.getEntries(), i = new Set(n), a = t.getEntries();
-		return a.entries.forEach((e, t) => {
-			i.has(e) || (n.push(e), r.push(a.ranks[t]));
-		}), {
-			entries: n,
-			ranks: r
-		};
-	},
-	getRank: (n) => e.getRank(n) ?? t.getRank(n)
-}), D = /* @__PURE__ */ new WeakMap(), xe = (e, t) => {
-	let n = D.get(e);
-	n || (n = /* @__PURE__ */ new WeakMap(), D.set(e, n));
+}, O = /* @__PURE__ */ new WeakMap(), it = (e) => {
+	let t = O.get(e);
+	return t === void 0 && (t = e.words.reduce((e, t) => Math.max(e, i(t)), 0), O.set(e, t)), t;
+}, k = /* @__PURE__ */ new WeakMap(), at = (e, t) => {
+	let n = k.get(e);
+	n || (n = /* @__PURE__ */ new WeakMap(), k.set(e, n));
 	let r = n.get(t);
 	if (!r) {
-		let i = t.getLevenshteinDictionary(0), a = e.dictionaryNames.indexOf(w);
-		r = a === -1 ? i : be(i, e.getLevenshteinDictionary(a)), n.set(t, r);
+		let i = t.getLevenshteinDictionary(0), a = e.dictionaryNames.indexOf(E);
+		r = a === -1 ? i : ((e, t) => ({
+			getEntries: () => {
+				let { entries: n, ranks: r } = e.getEntries(), i = new Set(n), a = t.getEntries();
+				return a.entries.forEach((e, t) => {
+					i.has(e) || (n.push(e), r.push(a.ranks[t]));
+				}), {
+					entries: n,
+					ranks: r
+				};
+			},
+			getRank: (n) => e.getRank(n) ?? t.getRank(n)
+		}))(i, e.getLevenshteinDictionary(a)), n.set(t, r);
 	}
 	return r;
-}, O = class extends y {
+}, A = class extends y {
 	match({ password: e, userInputsOptions: t }) {
-		let n = [], r = e.length, i = s(e), { wordIndex: a, useLevenshteinDistance: o } = this.options, c = T(a), l = t?.wordIndex, u = (t, r, a) => {
+		let n = [], r = e.length, i = o(e), { wordIndex: a, useLevenshteinDistance: s } = this.options, c = D(a), l = t?.wordIndex, u = (t, r, a) => {
 			let o = i.slice(t, r + 1);
 			a.forEach(({ dictionaryName: i, rank: a, ...s }) => {
 				n.push({
@@ -333,18 +345,18 @@ var e = (e, t) => {
 					...s
 				});
 			});
-		}, d = new C(a, l);
+		}, d = new T(a, l);
 		for (let e = 0; e < r; e += 1) {
 			d.reset();
 			for (let t = e; t < r; t += 1) {
 				let n = t - e;
 				if (d.narrow(n, i.charCodeAt(t)), d.isEmpty()) break;
 				let a = e === 0 && t === r - 1;
-				if (o && a) break;
-				let s = d.getWord(n + 1), l = d.getUserInputsRank(n + 1);
-				(s !== -1 || l !== void 0) && u(e, t, this.getHits(s, l, c));
+				if (s && a) break;
+				let o = d.getWord(n + 1), l = d.getUserInputsRank(n + 1);
+				(o !== -1 || l !== void 0) && u(e, t, this.getHits(o, l, c));
 			}
-			e === 0 && o && u(0, r - 1, this.getLevenshteinHits(i, l));
+			e === 0 && s && u(0, r - 1, this.getLevenshteinHits(i, l));
 		}
 		return n;
 	}
@@ -353,7 +365,7 @@ var e = (e, t) => {
 		if (e !== -1) for (let t = a[e]; t < a[e + 1]; t += 1) {
 			let e = o[t];
 			l !== void 0 && e >= n && (c.push({
-				dictionaryName: w,
+				dictionaryName: E,
 				rank: l
 			}), l = void 0, e === n) || c.push({
 				dictionaryName: i[e],
@@ -361,31 +373,33 @@ var e = (e, t) => {
 			});
 		}
 		return l !== void 0 && c.push({
-			dictionaryName: w,
+			dictionaryName: E,
 			rank: l
 		}), c;
 	}
 	getLevenshteinHits(e, t) {
-		let { wordIndex: n, dictionaryMaxWordSizes: r, levenshteinThreshold: i } = this.options, { dictionaryNames: o } = n, s = a(e), c = [], l = (t, n, r) => {
-			let a = n.getRank(e), o = s - r > i ? void 0 : ve(e, n, i, a);
+		let { wordIndex: n, dictionaryMaxWordSizes: r, levenshteinThreshold: a } = this.options, { dictionaryNames: o } = n, s = i(e), c = [], l = (t, n, r) => {
+			let i = n.getRank(e), o = s - r > a ? void 0 : rt(e, n, a, i);
 			o && o.entry !== e ? c.push({
 				dictionaryName: t,
 				rank: o.rank,
 				levenshteinDistance: o.distance,
 				levenshteinDistanceEntry: o.entry
-			}) : a !== void 0 && c.push({
+			}) : i !== void 0 && c.push({
 				dictionaryName: t,
-				rank: a
+				rank: i
 			});
-		}, u = T(n);
-		for (let e = 0; e <= o.length; e += 1) if (e === u && t) l(w, xe(n, t), Math.max(ye(t), r[w] || 0));
+		}, u = D(n);
+		for (let e = 0; e <= o.length; e += 1) if (e === u && t) l(E, at(n, t), Math.max(it(t), r[E] || 0));
 		else if (e < o.length) {
 			let t = o[e];
 			l(t, n.getLevenshteinDictionary(e), r[t]);
 		}
 		return c;
 	}
-}, Se = class {
+}, 
+// node_modules/@zxcvbn-ts/core/dist/matcher/dictionary/variants/matching/unmunger/getCleanPasswords.mjs
+ot = class {
 	constructor({ substr: e, limit: t, trieRoot: n }) {
 		this.buffer = [], this.finalPasswords = [], this.substr = e, this.limit = t, this.trieRoot = n;
 	}
@@ -393,7 +407,7 @@ var e = (e, t) => {
 		let t = [], n = this.trieRoot;
 		for (let r = e; r < this.substr.length; r += 1) {
 			let e = this.substr.charAt(r);
-			if (n = n.getChild(e), !n) break;
+			if (!(n = n.getChild(e))) break;
 			t.push(n);
 		}
 		return t;
@@ -451,11 +465,9 @@ var e = (e, t) => {
 			consecutiveSubCount: 0
 		}), this.finalPasswords;
 	}
-}, Ce = (e, t, n) => new Se({
-	substr: e,
-	limit: t,
-	trieRoot: n
-}).getAll(), we = 1e5, Te = (e) => {
+}, 
+// node_modules/@zxcvbn-ts/core/dist/matcher/dictionary/variants/matching/l33t.mjs
+st = 1e5, ct = (e) => {
 	let t = [], n = [], r = /* @__PURE__ */ new Set();
 	return e.forEach(({ letter: e, substitution: i }) => {
 		let a = `${e}-${i}`;
@@ -467,9 +479,9 @@ var e = (e, t) => {
 		subs: t,
 		subDisplay: n.join(", ")
 	};
-}, Ee = class {
+}, lt = class {
 	constructor(e) {
-		this.changes = [], this.rangesByDepth = [], this.start = 0, this.substitutionsAt = [], this.lastSubstitution = -1, this.narrowCount = 0, this.narrowLimit = 0, this.stopped = !1, this.largestShare = 0, this.options = e, this.password = e.password, this.passwordLower = s(e.password);
+		this.changes = [], this.rangesByDepth = [], this.start = 0, this.substitutionsAt = [], this.lastSubstitution = -1, this.narrowCount = 0, this.narrowLimit = 0, this.stopped = !1, this.largestShare = 0, this.options = e, this.password = e.password, this.passwordLower = o(e.password);
 		for (let e = 0; e < this.password.length; e += 1) {
 			let t = this.getSubstitutionsAt(e);
 			this.substitutionsAt.push(t), t.length > 0 && (this.lastSubstitution = e);
@@ -496,7 +508,7 @@ var e = (e, t) => {
 	}
 	ensureRanges(e) {
 		let { wordIndex: t, userInputsWordIndex: n } = this.options;
-		for (let r = this.rangesByDepth.length; r <= e; r += 1) this.rangesByDepth.push(new C(t, n));
+		for (let r = this.rangesByDepth.length; r <= e; r += 1) this.rangesByDepth.push(new T(t, n));
 	}
 	narrow(e, t) {
 		this.ensureRanges(e + t.length);
@@ -535,61 +547,67 @@ var e = (e, t) => {
 			this.hasBudget() && this.narrow(t, this.passwordLower.charAt(e)) && this.walk(e + 1, t + 1);
 		}
 	}
-}, De = class extends O {
+}, ut = class extends A {
 	constructor() {
-		super(...arguments), this.narrowBudget = we;
+		super(...arguments), this.narrowBudget = st;
 	}
 	match({ password: e, userInputsOptions: t }) {
-		let n = [], r = /* @__PURE__ */ new Set(), { wordIndex: i } = this.options, o = t?.wordIndex, c = ({ i: t, j: i, matchedWord: o, changes: c }, l, u) => {
-			let d = `${t}\u0000${i}\u0000${o}`;
+		let n = [], r = /* @__PURE__ */ new Set(), { wordIndex: a } = this.options, s = t?.wordIndex, c = ({ i: t, j: a, matchedWord: s, changes: c }, l, u) => {
+			let d = `${t}\0${a}\0${s}`;
 			if (u.has(d)) return;
 			u.add(d);
-			let f = e.slice(t, i + 1);
-			if (s(f) === o || a(f) <= 1) return;
+			let f = e.slice(t, a + 1);
+			if (o(f) === s || i(f) <= 1) return;
 			let p;
-			l().forEach(({ dictionaryName: e, rank: a, ...s }) => {
-				let l = `${d}\u0000${e}`;
-				r.has(l) || (r.add(l), p ??= Te(c), n.push({
+			l().forEach(({ dictionaryName: e, rank: i, ...o }) => {
+				let l = `${d}\0${e}`;
+				r.has(l) || (r.add(l), p ??= ct(c), n.push({
 					pattern: "dictionary",
 					i: t,
-					j: i,
+					j: a,
 					token: f,
-					matchedWord: o,
-					rank: a,
+					matchedWord: s,
+					rank: i,
 					dictionaryName: e,
 					reversed: !1,
 					l33t: !0,
-					...s,
+					...o,
 					...p
 				}));
 			});
 		};
 		if (this.options.useLevenshteinDistance) {
 			let t = /* @__PURE__ */ new Set();
-			Ce(e, this.options.l33tMaxSubstitutions, this.options.trieNodeRoot).forEach(({ password: n, changes: r }) => {
+			((e, t, n) => new ot({
+				substr: e,
+				limit: t,
+				trieRoot: n
+			}).getAll())(e, this.options.l33tMaxSubstitutions, this.options.trieNodeRoot).forEach(({ password: n, changes: r }) => {
 				if (r.length === 0) return;
-				let i = s(n);
+				let i = o(n);
 				c({
 					i: 0,
 					j: e.length - 1,
 					matchedWord: i,
 					changes: r
-				}, () => this.getLevenshteinHits(i, o), t);
+				}, () => this.getLevenshteinHits(i, s), t);
 			});
 		}
-		let l = T(i), u = /* @__PURE__ */ new Set();
-		return new Ee({
+		let l = D(a), u = /* @__PURE__ */ new Set();
+		return new lt({
 			password: e,
 			substitutions: this.options.l33tSubstitutions,
-			wordIndex: i,
-			userInputsWordIndex: o,
+			wordIndex: a,
+			userInputsWordIndex: s,
 			budget: this.narrowBudget,
 			onWord: (e) => {
 				c(e, () => this.getHits(e.word, e.userInputsRank, l), u);
 			}
 		}).run(), n;
 	}
-}, Oe = class extends O {
+}, 
+// node_modules/@zxcvbn-ts/core/dist/matcher/dictionary/variants/matching/reverse.mjs
+dt = class extends A {
 	match(e) {
 		let t = Array.from(e.password).reverse().join("");
 		return super.match({
@@ -603,14 +621,14 @@ var e = (e, t) => {
 			j: e.password.length - 1 - t.i
 		}));
 	}
-}, ke = class extends y {
+}, 
+// node_modules/@zxcvbn-ts/core/dist/matcher/regex/matching.mjs
+en = class extends y {
 	match({ password: e }) {
 		let t = [];
 		return Object.keys(g).forEach((n) => {
-			let r = g[n];
-			r.lastIndex = 0;
-			let i;
-			for (; i = r.exec(e);) {
+			let r = g[n], i;
+			for (r.lastIndex = 0; i = r.exec(e);) {
 				let e = i[0];
 				t.push({
 					pattern: "regex",
@@ -623,7 +641,9 @@ var e = (e, t) => {
 			}
 		}), t;
 	}
-}, Ae = Math.log(10), k = [1], A = {
+}, 
+// node_modules/@zxcvbn-ts/core/dist/scoring/utils.mjs
+tn = Math.log(10), j = [1], M = {
 	nCk(e, t) {
 		let n = e;
 		if (t > n) return 0;
@@ -633,75 +653,85 @@ var e = (e, t) => {
 		return r;
 	},
 	factorial(e) {
-		for (let t = k.length; t <= e; t += 1) k[t] = k[t - 1] * t;
-		return k[e];
+		for (let t = j.length; t <= e; t += 1) j[t] = j[t - 1] * t;
+		return j[e];
 	},
 	log10(e) {
-		return e === 0 ? 0 : Math.log(e) / Ae;
+		return e === 0 ? 0 : Math.log(e) / tn;
 	}
-}, j = (e) => {
-	let t = 10 ** e;
-	t === Infinity && (t = Number.MAX_VALUE);
-	let n;
-	return n = e === 1 ? 11 : 51, Math.max(t, n);
-}, je = ({ token: e }) => j(a(e)), Me = ({ year: e, separator: t }) => {
+}, 
+// node_modules/@zxcvbn-ts/core/dist/matcher/bruteforce/scoring.mjs
+N = (e) => {
+	let t = 10 ** e, n;
+	return t === 1e400 && (t = Number.MAX_VALUE), n = e === 1 ? 11 : 51, Math.max(t, n);
+}, t = ({ token: e }) => N(i(e)), 
+// node_modules/@zxcvbn-ts/core/dist/matcher/date/scoring.mjs
+n = ({ year: e, separator: t }) => {
 	let n = Math.max(Math.abs(e - h), 21) * 365;
 	return t && (n *= 4), n;
-}, Ne = (e) => {
-	let t = e.split(""), n = t.filter((e) => e.match(ne)).length, r = t.filter((e) => e.match(te)).length, i = 0, a = Math.min(n, r);
-	for (let e = 1; e <= a; e += 1) i += A.nCk(n + r, e);
+}, 
+// node_modules/@zxcvbn-ts/core/dist/matcher/dictionary/variants/scoring/uppercase.mjs
+rn = (e) => {
+	let t = e.split(""), n = t.filter((e) => e.match(te)).length, r = t.filter((e) => e.match(ee)).length, i = 0, a = Math.min(n, r);
+	for (let e = 1; e <= a; e += 1) i += M.nCk(n + r, e);
 	return i;
-}, Pe = (e) => {
-	let t = e.replace(re, "");
-	if (t.match(ee) || t.toLowerCase() === t) return 1;
+}, an = (e) => {
+	let t = e.replace(ne, "");
+	if (t.match(m) || t.toLowerCase() === t) return 1;
 	let n = [
+		l,
 		u,
-		d,
-		p
+		f
 	], r = n.length;
 	for (let e = 0; e < r; e += 1) {
 		let r = n[e];
 		if (t.match(r)) return 2;
 	}
-	return Ne(t);
-}, M = (e, t) => {
+	return rn(t);
+}, 
+// node_modules/@zxcvbn-ts/core/dist/matcher/dictionary/variants/scoring/l33t.mjs
+F = (e, t) => {
 	let n = 0, r = e.indexOf(t);
 	for (; r >= 0;) n += 1, r = e.indexOf(t, r + t.length);
 	return n;
-}, Fe = ({ sub: e, token: t }) => {
+}, on = ({ sub: e, token: t }) => {
 	let n = t.toLowerCase();
 	return {
-		subbedCount: M(n, e.substitution),
-		unsubbedCount: M(n, e.letter)
+		subbedCount: F(n, e.substitution),
+		unsubbedCount: F(n, e.letter)
 	};
-}, Ie = ({ l33t: e, subs: t, token: n }) => {
+}, sn = ({ l33t: e, subs: t, token: n }) => {
 	if (!e) return 1;
 	let r = 1;
 	return t.forEach((e) => {
-		let { subbedCount: t, unsubbedCount: i } = Fe({
+		let { subbedCount: t, unsubbedCount: i } = on({
 			sub: e,
 			token: n
 		});
 		if (t === 0 || i === 0) r *= 2;
 		else {
 			let e = Math.min(i, t), n = 0;
-			for (let r = 1; r <= e; r += 1) n += A.nCk(i + t, r);
+			for (let r = 1; r <= e; r += 1) n += M.nCk(i + t, r);
 			r *= n;
 		}
 	}), r;
-}, Le = ({ rank: e, reversed: t, l33t: n, subs: r, token: i, dictionaryName: a }) => {
-	let s = e, c = Pe(i), l = Ie({
+}, 
+// node_modules/@zxcvbn-ts/core/dist/matcher/dictionary/scoring.mjs
+r = ({ rank: e, reversed: t, l33t: n, subs: r, token: i, dictionaryName: o }) => {
+	let s = an(i), c = sn({
 		l33t: n,
 		subs: r,
 		token: i
-	}), u = t && 2 || 1, d;
-	return d = o(a, "diceware") ? 3888 : s * c * l * u, {
-		baseGuesses: s,
-		uppercaseVariations: c,
-		l33tVariations: l,
-		calculation: d
+	}), l = t && 2 || 1, u;
+	return u = a(o, "diceware") ? 3888 : e * s * c * l, {
+		baseGuesses: e,
+		uppercaseVariations: s,
+		l33tVariations: c,
+		calculation: u
 	};
-}, Re = ({ regexName: e, regexMatch: t, token: n }) => {
+}, 
+// node_modules/@zxcvbn-ts/core/dist/matcher/regex/scoring.mjs
+cn = ({ regexName: e, regexMatch: t, token: n }) => {
 	let r = {
 		alphaLower: 26,
 		alphaUpper: 26,
@@ -711,7 +741,11 @@ var e = (e, t) => {
 		symbols: 33
 	};
 	return e in r ? r[e] ** n.length : e === "recentYear" ? Math.max(Math.abs(parseInt(t[0], 10) - h), 21) : 0;
-}, ze = ({ baseGuesses: e, repeatCount: t }) => e * t, Be = ({ token: e, ascending: t }) => {
+}, 
+// node_modules/@zxcvbn-ts/core/dist/matcher/repeat/scoring.mjs
+ln = ({ baseGuesses: e, repeatCount: t }) => e * t, 
+// node_modules/@zxcvbn-ts/core/dist/matcher/sequence/scoring.mjs
+un = ({ token: e, ascending: t }) => {
 	let n = e.charAt(0), r;
 	return r = [
 		"a",
@@ -721,22 +755,24 @@ var e = (e, t) => {
 		"0",
 		"1",
 		"9"
-	].includes(n) ? 4 : /\d/.exec(n) ? 10 : 26, t || (r *= 2), r * a(e);
-}, Ve = (e) => {
+	].includes(n) ? 4 : /\d/.exec(n) ? 10 : 26, t || (r *= 2), r * i(e);
+}, 
+// node_modules/@zxcvbn-ts/core/dist/matcher/spatial/scoring.mjs
+dn = (e) => {
 	let t = 0;
 	return Object.keys(e).forEach((n) => {
 		let r = e[n];
 		t += r.filter((e) => !!e).length;
-	}), t /= Object.entries(e).length, t;
-}, He = (e, { token: t, turns: n }) => {
-	let r = Object.keys(e).length, i = Ve(e), a = 0, o = t.length;
+	}), t /= Object.entries(e).length;
+}, er = (e, { token: t, turns: n }) => {
+	let r = Object.keys(e).length, i = dn(e), a = 0, o = t.length;
 	for (let e = 2; e <= o; e += 1) {
 		let t = Math.min(n, e - 1);
-		for (let n = 1; n <= t; n += 1) a += A.nCk(e - 1, n - 1) * r * i ** n;
+		for (let n = 1; n <= t; n += 1) a += M.nCk(e - 1, n - 1) * r * i ** n;
 	}
 	return a;
-}, Ue = ({ graph: e, token: t, shiftedCount: n, turns: r }, i) => {
-	let a = He(i.graphs[e], {
+}, tr = ({ graph: e, token: t, shiftedCount: n, turns: r }, i) => {
+	let a = er(i.graphs[e], {
 		token: t,
 		turns: r
 	});
@@ -745,40 +781,48 @@ var e = (e, t) => {
 		if (n === 0 || e === 0) a *= 2;
 		else {
 			let t = 0;
-			for (let r = 1; r <= Math.min(n, e); r += 1) t += A.nCk(n + e, r);
+			for (let r = 1; r <= Math.min(n, e); r += 1) t += M.nCk(n + e, r);
 			a *= t;
 		}
 	}
 	return Math.round(a);
-}, We = () => ae, N = (e) => e.reduce((e, t) => e * t, 1), P = (e) => v.has(e[0]) ? v.size : 26, F = (e) => new Set(e).size === 1 ? P(e) * e.length : P(e) ** e.length, Ge = (e = []) => {
+}, 
+// node_modules/@zxcvbn-ts/core/dist/matcher/separator/scoring.mjs
+nr = () => ie, 
+// node_modules/@zxcvbn-ts/core/dist/matcher/wordSequence/scoring.mjs
+L = (e) => e.reduce((e, t) => e * t, 1), R = (e) => v.has(e[0]) ? v.size : 26, z = (e) => new Set(e).size === 1 ? R(e) * e.length : R(e) ** e.length, rr = (e = []) => {
 	let t = e.filter((e) => e !== "");
 	if (t.length === 0) return 1;
 	let n = t.length === e.length ? 1 : 2 ** e.length;
-	return new Set(t).size === 1 ? n * F(t[0]) : new Set(t.join("")).size === 1 ? n * P(t[0]) * N(t.map((e) => e.length)) : n * N(t.map((e) => F(e)));
-}, Ke = (e) => e.pattern === "wordSequence" ? A.factorial(e.wordCount) * 2 ** (e.wordCount - 2) * Ge(e.separators) : 0, I = (e, t) => {
+	return new Set(t).size === 1 ? n * z(t[0]) : new Set(t.join("")).size === 1 ? n * R(t[0]) * L(t.map((e) => e.length)) : n * L(t.map((e) => z(e)));
+}, ir = (e) => e.pattern === "wordSequence" ? M.factorial(e.wordCount) * 2 ** (e.wordCount - 2) * rr(e.separators) : 0, 
+// node_modules/@zxcvbn-ts/core/dist/scoring/estimate.mjs
+B = (e, t) => {
 	let n = 1;
-	return e.token.length < t.length && (n = e.token.length <= 2 && a(e.token) === 1 ? 10 : 50), n;
-}, L = {
-	bruteforce: je,
-	date: Me,
-	dictionary: Le,
-	regex: Re,
-	repeat: ze,
-	sequence: Be,
-	spatial: Ue,
-	separator: We,
-	wordSequence: Ke
-}, qe = (e, t, n) => L[t] ? L[t](n, e) : e.matchers[t] && "scoring" in e.matchers[t] ? e.matchers[t].scoring(n, e) : 0, R = /* @__PURE__ */ new WeakMap(), Je = (e, t) => {
-	let n = qe(e, t.pattern, t);
+	return e.token.length < t.length && (n = e.token.length <= 2 && i(e.token) === 1 ? 10 : 50), n;
+}, V = {
+	bruteforce: t,
+	date: n,
+	dictionary: r,
+	regex: cn,
+	repeat: ln,
+	sequence: un,
+	spatial: tr,
+	separator: nr,
+	wordSequence: ir
+}, H = /* @__PURE__ */ new WeakMap(), ar = (e, t) => {
+	let n = ((e, t, n) => V[t] ? V[t](n, e) : e.matchers[t] && "scoring" in e.matchers[t] ? e.matchers[t].scoring(n, e) : 0)(e, t.pattern, t);
 	return typeof n == "number" ? n : t.pattern === "dictionary" ? (t.baseGuesses = n.baseGuesses, t.uppercaseVariations = n.uppercaseVariations, t.l33tVariations = n.l33tVariations, n.calculation) : 0;
-}, z = (e, t, n) => {
+}, U = (e, t, n) => {
 	if ("guesses" in t && t.guesses != null) {
-		let e = t.guesses > 50 ? void 0 : R.get(t);
-		if (e === void 0 || e === I(t, n)) return t;
+		let e = t.guesses > 50 ? void 0 : H.get(t);
+		if (e === void 0 || e === B(t, n)) return t;
 	}
-	let r = I(t, n), i = t, a = Math.max(Je(e, i), r);
-	return i.guesses = a, a <= 50 && R.set(i, r), i.guessesLog10 = A.log10(a), i;
-}, Ye = (e) => typeof e == "number" || e.pattern === "bruteforce", Xe = 1e-9, B = class {
+	let r = B(t, n), i = Math.max(ar(e, t), r);
+	return t.guesses = i, i <= 50 && H.set(t, r), t.guessesLog10 = M.log10(i), t;
+}, 
+// node_modules/@zxcvbn-ts/core/dist/scoring/index.mjs
+or = (e) => typeof e == "number" || e.pattern === "bruteforce", sr = 1e-9, W = class {
 	constructor(e) {
 		this.options = e, this.password = "", this.state = {
 			bestMatches: [],
@@ -796,8 +840,8 @@ var e = (e, t) => {
 	}
 	prepare(e) {
 		let t = e.length;
-		this.factorials = [1], this.additivePenalties = [1], this.bruteforceGuessesByLength = [j(0)];
-		for (let e = 1; e <= t + 1; e += 1) this.factorials[e] = A.factorial(e), this.additivePenalties[e] = l ** (e - 1), this.bruteforceGuessesByLength[e] = j(e);
+		this.factorials = [1], this.additivePenalties = [1], this.bruteforceGuessesByLength = [N(0)];
+		for (let e = 1; e <= t + 1; e += 1) this.factorials[e] = M.factorial(e), this.additivePenalties[e] = c ** (e - 1), this.bruteforceGuessesByLength[e] = N(e);
 		this.bestUpTo = new Float64Array(t + 2), this.prepareCharacterCounts(e), this.startBounds = new Float64Array(t), this.startLengths = [], this.state = {
 			bestMatches: Array.from({ length: t }, () => []),
 			guessesProduct: Array.from({ length: t }, () => []),
@@ -808,7 +852,7 @@ var e = (e, t) => {
 		let t = e.length;
 		this.characterCounts = new Int32Array(t + 1);
 		for (let n = 0; n < t; n += 1) {
-			let t = n > 0 && i(e, n - 1);
+			let t = n > 0 && I(e, n - 1);
 			this.characterCounts[n + 1] = this.characterCounts[n] + +!t;
 		}
 	}
@@ -825,7 +869,7 @@ var e = (e, t) => {
 		let a = this.factorials[n] * i;
 		this.excludeAdditive || (a += this.additivePenalties[n]);
 		let o = this.state.totalGuesses[r], { bestUpTo: s } = this;
-		if (a === Infinity) {
+		if (a === 1e400) {
 			let e = Math.min(n, o.length - 1);
 			for (let t = 1; t <= e; t += 1) if (o[t] !== void 0) return;
 		} else if (s[n] <= a) return;
@@ -833,16 +877,16 @@ var e = (e, t) => {
 		o[n] = a, this.state.bestMatches[r][n] = e, this.state.guessesProduct[r][n] = i;
 	}
 	boundStart(e) {
-		let t = this.state.bestMatches[e - 1], n = this.state.guessesProduct[e - 1], r = [], i = Infinity;
+		let t = this.state.bestMatches[e - 1], n = this.state.guessesProduct[e - 1], r = [], i = 1e400;
 		for (let e = 1; e < t.length; e += 1) {
 			let a = t[e];
-			a !== void 0 && !Ye(a) && (r.push(e), i = Math.min(i, Math.log10(this.factorials[e + 1] * n[e])));
+			a !== void 0 && !or(a) && (r.push(e), i = Math.min(i, Math.log10(this.factorials[e + 1] * n[e])));
 		}
 		this.startBounds[e] = i - this.characterCounts[e], this.startLengths[e] = r;
 	}
 	bruteforceUpdate(e) {
 		this.update(0, this.bruteforceGuessesByLength[this.countTokenCharacters(0, e)], 1);
-		let t = Math.log10(this.bestUpTo[2]) - this.characterCounts[e + 1] + Xe;
+		let t = Math.log10(this.bestUpTo[2]) - this.characterCounts[e + 1] + sr;
 		for (let n = 1; n <= e; n += 1) {
 			if (this.startBounds[n] >= t) continue;
 			let r = this.startLengths[n], i = this.bruteforceGuessesByLength[this.countTokenCharacters(n, e)];
@@ -850,8 +894,8 @@ var e = (e, t) => {
 		}
 	}
 	step(e, t) {
-		this.endIndex = e, this.bestUpTo.fill(Infinity, 0, e + 2), t.forEach((e) => {
-			let t = z(this.options, e, this.password), { i: n, guesses: r } = t;
+		this.endIndex = e, this.bestUpTo.fill(1e400, 0, e + 2), t.forEach((e) => {
+			let t = U(this.options, e, this.password), { i: n, guesses: r } = t;
 			if (n > 0) {
 				let e = this.state.bestMatches[n - 1];
 				for (let n = 1; n < e.length; n += 1) e[n] !== void 0 && this.update(t, r, n + 1);
@@ -859,7 +903,7 @@ var e = (e, t) => {
 		}), this.bruteforceUpdate(e), e + 1 < this.password.length && this.boundStart(e + 1);
 	}
 	getBestSequenceLength(e) {
-		let t = 0, n = Infinity, r = this.state.totalGuesses[e - 1];
+		let t = 0, n = 1e400, r = this.state.totalGuesses[e - 1];
 		if (r) for (let e = 1; e < r.length; e += 1) {
 			let i = r[e];
 			i !== void 0 && i < n && (t = e, n = i);
@@ -869,7 +913,7 @@ var e = (e, t) => {
 	unwind(e) {
 		let t = [], n = e - 1, r = this.getBestSequenceLength(e);
 		for (; n >= 0;) {
-			let e = this.state.bestMatches[n][r], i = typeof e == "number" ? z(this.options, this.makeBruteforceMatch(e, n), this.password) : e;
+			let e = this.state.bestMatches[n][r], i = typeof e == "number" ? U(this.options, this.makeBruteforceMatch(e, n), this.password) : e;
 			t.unshift(i), n = i.i - 1, --r;
 		}
 		return t;
@@ -885,7 +929,7 @@ var e = (e, t) => {
 		return {
 			password: e,
 			guesses: s,
-			guessesLog10: A.log10(s),
+			guessesLog10: M.log10(s),
 			sequence: a
 		};
 	}
@@ -893,9 +937,11 @@ var e = (e, t) => {
 		let n = e.length;
 		return e.length === 0 ? 1 : this.state.totalGuesses[n - 1][t];
 	}
-}, V = class e extends y {
+}, 
+// node_modules/@zxcvbn-ts/core/dist/matcher/repeat/matching.mjs
+G = class e extends y {
 	constructor(e) {
-		super(e), this.scoring = new B(e);
+		super(e), this.scoring = new W(e);
 	}
 	match(e) {
 		let { password: t } = e, n = /* @__PURE__ */ new Map(), r = [], i = 0;
@@ -940,7 +986,7 @@ var e = (e, t) => {
 			r = t;
 			let n = e.LAZY_ANCHORED.exec(r[0]);
 			n && (i = n[1]);
-		} else r = n, r && (i = r[1]);
+		} else (r = n) && (i = r[1]);
 		return {
 			match: r,
 			baseToken: i
@@ -952,9 +998,9 @@ var e = (e, t) => {
 		return a = i instanceof Promise ? i.then((t) => this.scoring.mostGuessableMatchSequence(e, t).guesses) : this.scoring.mostGuessableMatchSequence(e, i).guesses, r.set(e, a), a;
 	}
 };
-V.GREEDY = /(.+)\1+/gu, V.LAZY = /(.+?)\1+/gu, V.LAZY_ANCHORED = /^(.+?)\1+$/u;
+G.GREEDY = /(.+)\1+/gu, G.LAZY = /(.+?)\1+/gu, G.LAZY_ANCHORED = /^(.+?)\1+$/u;
 // node_modules/@zxcvbn-ts/core/dist/matcher/sequence/matching.mjs
-var Ze = class extends y {
+var cr = class extends y {
 	constructor() {
 		super(...arguments), this.MAX_DELTA = 5;
 	}
@@ -1009,21 +1055,23 @@ var Ze = class extends y {
 	}
 	getSequence(e) {
 		let t = "unicode", n = 26;
-		return m.test(e) ? (t = "lower", n = 26) : f.test(e) ? (t = "upper", n = 26) : ie.test(e) && (t = "digits", n = 10), {
+		return p.test(e) ? (t = "lower", n = 26) : d.test(e) ? (t = "upper", n = 26) : re.test(e) && (t = "digits", n = 10), {
 			sequenceName: t,
 			sequenceSpace: n
 		};
 	}
-}, H = class t extends y {
-	match({ password: t }) {
-		let n = [];
-		return Object.keys(this.options.graphs).forEach((r) => {
-			let i = this.options.graphs[r];
-			e(n, this.helper(t, i, r));
-		}), n;
+}, 
+// node_modules/@zxcvbn-ts/core/dist/matcher/spatial/matching.mjs
+K = class e extends y {
+	match({ password: e }) {
+		let t = [];
+		return Object.keys(this.options.graphs).forEach((n) => {
+			let r = this.options.graphs[n];
+			_(t, this.helper(e, r, n));
+		}), t;
 	}
-	checkIfShifted(e, n, r) {
-		return !e.includes("keypad") && t.SHIFTED_RX.test(n.charAt(r)) ? 1 : 0;
+	checkIfShifted(t, n, r) {
+		return !t.includes("keypad") && e.SHIFTED_RX.test(n.charAt(r)) ? 1 : 0;
 	}
 	helper(e, t, n) {
 		let r, i = [], a = 0, o = e.length;
@@ -1066,19 +1114,20 @@ var Ze = class extends y {
 		return i;
 	}
 };
-H.SHIFTED_RX = /[~!@#$%^&*()_+QWERTYUIOP{}|ASDFGHJKL:"ZXCVBNM<>?]/;
+K.SHIFTED_RX = /[~!@#$%^&*()_+QWERTYUIOP{}|ASDFGHJKL:"ZXCVBNM<>?]/;
 // node_modules/@zxcvbn-ts/core/dist/matcher/separator/matching.mjs
-var Qe = new Set(_), $e = class e extends y {
+var lr = new Set(e), ur = class e extends y {
 	static getMostUsedSeparatorChar(e) {
 		let t = /* @__PURE__ */ new Map();
-		for (let n of e) Qe.has(n) && t.set(n, (t.get(n) || 0) + 1);
+		for (let n of e) lr.has(n) && t.set(n, (t.get(n) || 0) + 1);
 		let n, r = 0;
 		for (let [e, i] of t.entries()) i > r && (r = i, n = e);
 		if (!(r < 2)) return n;
 	}
 	static getSeparatorRegex(e) {
-		let t = e.replace(oe, "\\$&");
-		return RegExp(`([^${t}\n])(${t})(?!${t})`, "g");
+		let t = e.replace(ae, "\\$&");
+		return RegExp(`([^${t}
+])(${t})(?!${t})`, "g");
 	}
 	match({ password: t }) {
 		let n = [];
@@ -1097,10 +1146,12 @@ var Qe = new Set(_), $e = class e extends y {
 		}
 		return n;
 	}
-}, et = (e) => {
+}, 
+// node_modules/@zxcvbn-ts/core/dist/matcher/wordSequence/matching.mjs
+dr = (e) => {
 	for (let t of e) if (!v.has(t)) return !1;
 	return !0;
-}, tt = class extends y {
+}, ei = class extends y {
 	match(e) {
 		let { password: t, matches: n = [] } = e, r = n.filter((e) => e.pattern === "dictionary" && this.options.isWordSequence(e.dictionaryName)), i = this.filterDictionaryMatches(r);
 		return this.findWordSequences(i, t);
@@ -1131,7 +1182,7 @@ var Qe = new Set(_), $e = class e extends y {
 		return i.length > 1 && r.push(this.createWordSequenceMatch(i, n)), r;
 	}
 	isValidWordSequence(e, t, n) {
-		let r = e[e.length - 1], i = n.slice(r.j + 1, t.i), a = et(i), o = i.length === 1 && i === i.toUpperCase() && i !== i.toLowerCase();
+		let r = e[e.length - 1], i = n.slice(r.j + 1, t.i), a = dr(i), o = i.length === 1 && i === i.toUpperCase() && i !== i.toLowerCase();
 		return a || o;
 	}
 	createWordSequenceMatch(e, t) {
@@ -1156,7 +1207,9 @@ var Qe = new Set(_), $e = class e extends y {
 			t.set(e, i), i > n && (n = i, r = e);
 		}), r;
 	}
-}, U = 24, nt = (e) => {
+}, 
+// node_modules/@zxcvbn-ts/core/dist/matcher/dictionary/WordIndex.mjs
+q = 24, ti = (e) => {
 	let t = 0;
 	e.forEach(({ words: e }) => {
 		t += e.length;
@@ -1169,7 +1222,7 @@ var Qe = new Set(_), $e = class e extends y {
 	return e.forEach(({ words: e }, t) => {
 		for (let i = 0; i < e.length; i += 1) n.words[r] = String(e[i]), n.dictionaries[r] = t, n.ranks[r] = i + 1, r += 1;
 	}), n;
-}, rt = (e) => {
+}, ni = (e) => {
 	let t = /* @__PURE__ */ new Uint32Array(65536);
 	e.forEach((e) => {
 		for (let n = 0; n < e.length; n += 1) t[e.charCodeAt(n)] = 1;
@@ -1180,15 +1233,15 @@ var Qe = new Set(_), $e = class e extends y {
 		ids: t,
 		count: n
 	};
-}, it = class {
+}, ri = class {
 	constructor(e) {
 		this.words = e, this.keys = /* @__PURE__ */ new Uint16Array(), this.ids = /* @__PURE__ */ new Uint32Array(), this.idCount = 0, this.countsByDepth = [], this.idsByDepth = [], this.order = new Int32Array(e.length);
 		for (let t = 0; t < e.length; t += 1) this.order[t] = t;
 		this.buffer = new Int32Array(e.length);
 	}
 	sort() {
-		if (this.words.length >= U) {
-			let { ids: e, count: t } = rt(this.words);
+		if (this.words.length >= q) {
+			let { ids: e, count: t } = ni(this.words);
 			this.ids = e, this.idCount = t, this.keys = t < 65536 ? new Uint16Array(this.words.length) : new Uint32Array(this.words.length);
 		}
 		return this.sortRange(0, this.words.length, 0), this.order;
@@ -1203,7 +1256,7 @@ var Qe = new Set(_), $e = class e extends y {
 		};
 	}
 	sortRange(e, t, n) {
-		if (t - e < U) {
+		if (t - e < q) {
 			this.insertionSort(e, t, n);
 			return;
 		}
@@ -1239,10 +1292,10 @@ var Qe = new Set(_), $e = class e extends y {
 			r[o] = t;
 		}
 	}
-}, W = class {
+}, J = class {
 	constructor(e = []) {
 		this.findRange = /* @__PURE__ */ new Int32Array(2), this.firstCharacters = /* @__PURE__ */ new Map(), this.levenshteinDictionaries = [], this.listSizes = e.map(({ words: e }) => e.length), this.dictionaryNames = e.map(({ name: e }) => e);
-		let t = nt(e), n = new it(t.words).sort(), r = [], i = new Int32Array(n.length + 1), a = e.length <= 256 ? new Uint8Array(n.length) : new Uint16Array(n.length), o = new Int32Array(n.length), s = 0, c;
+		let t = ti(e), n = new ri(t.words).sort(), r = [], i = new Int32Array(n.length + 1), a = e.length <= 256 ? new Uint8Array(n.length) : new Uint16Array(n.length), o = new Int32Array(n.length), s = 0, c;
 		n.forEach((e) => {
 			let n = t.words[e], l = t.dictionaries[e];
 			if (n !== c) i[r.length] = s, r.push(n), c = n;
@@ -1313,65 +1366,67 @@ var Qe = new Set(_), $e = class e extends y {
 			for (let n = this.hitStart[e]; n < this.hitStart[e + 1]; n += 1) if (this.hitDictionary[n] === t) return this.hitRank[n];
 		}
 	}
-}, at = (e) => {
+}, 
+// node_modules/@zxcvbn-ts/core/dist/Matching.mjs
+ii = (e) => {
 	if (!e || e.wordIndex) return e;
 	let t = Object.entries(e.rankedDictionary).sort((e, t) => e[1] - t[1]).map(([e]) => e);
 	return {
 		...e,
-		wordIndex: new W([{
+		wordIndex: new J([{
 			name: "userInputs",
 			words: t
 		}])
 	};
-}, ot = class {
+}, ai = class {
 	constructor(e) {
 		this.options = e, this.matchers = {}, this.matchers = {
-			date: new se(this.options),
-			dictionary: new O(this.options),
-			dictionaryL33t: new De(this.options),
-			dictionaryReverse: new Oe(this.options),
-			regex: new ke(this.options),
-			repeat: new V(this.options),
-			sequence: new Ze(this.options),
-			spatial: new H(this.options),
-			separator: new $e(this.options),
-			wordSequence: new tt(this.options)
+			date: new oe(this.options),
+			dictionary: new A(this.options),
+			dictionaryL33t: new ut(this.options),
+			dictionaryReverse: new dt(this.options),
+			regex: new en(this.options),
+			repeat: new G(this.options),
+			sequence: new cr(this.options),
+			spatial: new K(this.options),
+			separator: new ur(this.options),
+			wordSequence: new ei(this.options)
 		}, Object.entries(this.options.matchers).forEach(([e, t]) => {
 			this.matchers[e] = new t.Matching(this.options);
 		});
 	}
-	match(t, n) {
-		let r = at(n), i = [], a = [], { wordSequence: o, ...s } = this.matchers, c = (t, n) => {
-			e(i, t in this.options.matchers ? n.map((e) => ({ ...e })) : n);
+	match(e, t) {
+		let n = ii(t), r = [], i = [], { wordSequence: a, ...o } = this.matchers, s = (e, t) => {
+			_(r, e in this.options.matchers ? t.map((e) => ({ ...e })) : t);
 		};
-		Object.entries(s).forEach(([e, n]) => {
-			let i = n.match({
-				password: t,
+		Object.entries(o).forEach(([t, r]) => {
+			let a = r.match({
+				password: e,
 				omniMatch: this,
-				userInputsOptions: r
+				userInputsOptions: n
 			});
-			i instanceof Promise ? a.push(i.then((t) => (c(e, t), t))) : c(e, i);
+			a instanceof Promise ? i.push(a.then((e) => (s(t, e), e))) : s(t, a);
 		});
-		let l = () => {
-			if (!o) return i;
-			let e = o.match({
-				password: t,
+		let c = () => {
+			if (!a) return r;
+			let t = a.match({
+				password: e,
 				omniMatch: this,
-				userInputsOptions: r,
-				matches: i.slice()
+				userInputsOptions: n,
+				matches: r.slice()
 			});
-			return e instanceof Promise ? e.then((e) => (c("wordSequence", e), i)) : (c("wordSequence", e), i);
+			return t instanceof Promise ? t.then((e) => (s("wordSequence", e), r)) : (s("wordSequence", t), r);
 		};
-		return a.length > 0 ? Promise.all(a).then(l) : l();
+		return i.length > 0 ? Promise.all(i).then(c) : c();
 	}
-}, st = 1, ct = 60, G = 3600, K = G * 24, q = K * 31, J = q * 12, Y = {
-	second: st,
-	minute: ct,
-	hour: G,
-	day: K,
-	month: q,
-	year: J,
-	century: J * 100
+}, Y = {
+	second: 1,
+	minute: 60,
+	hour: 3600,
+	day: 86400,
+	month: 2678400,
+	year: 32140800,
+	century: 321408e4
 }, X = {
 	scoring: {
 		0: 1e3,
@@ -1385,18 +1440,18 @@ var Qe = new Set(_), $e = class e extends y {
 		offlineSlowHashingXPerSecond: 1e4,
 		offlineFastHashingXPerSecond: 1e10
 	}
-}, lt = class {
+}, oi = class {
 	constructor(e) {
 		this.options = e;
 	}
 	estimateAttackTimes(e) {
 		let t = this.calculateCrackTimesSeconds(e), n = {};
 		return Object.keys(t).forEach((e) => {
-			let r = e, i = t[r], { base: a, displayStr: o } = this.displayTime(i);
-			n[r] = {
-				base: a,
-				seconds: i,
-				display: this.translate(o, a)
+			let r = t[e], { base: i, displayStr: a } = this.displayTime(r);
+			n[e] = {
+				base: i,
+				seconds: r,
+				display: this.translate(a, i)
 			};
 		}), {
 			crackTimes: n,
@@ -1429,46 +1484,64 @@ var Qe = new Set(_), $e = class e extends y {
 		let { timeEstimation: r } = this.options.translations, i = r[n];
 		return typeof i == "function" ? i(t) : i.replace("{base}", `${t}`);
 	}
-}, ut = () => null, dt = (e) => ({
+}, 
+// node_modules/@zxcvbn-ts/core/dist/matcher/bruteforce/feedback.mjs
+si = () => null, 
+// node_modules/@zxcvbn-ts/core/dist/matcher/date/feedback.mjs
+ci = (e) => ({
 	warning: e.translations.warnings.dates,
 	suggestions: [e.translations.suggestions.dates]
-}), ft = (e, t, n) => {
+}), 
+// node_modules/@zxcvbn-ts/core/dist/matcher/dictionary/feedback.mjs
+li = (e, t, n) => {
 	let r = null;
 	return n && !t.l33t && !t.reversed ? r = t.rank <= 10 ? e.translations.warnings.topTen : t.rank <= 100 ? e.translations.warnings.topHundred : e.translations.warnings.common : t.guessesLog10 <= 4 && (r = e.translations.warnings.similarToCommon), r;
-}, pt = (e, t, n) => {
+}, ui = (e, t, n) => {
 	let r = null;
 	return n && (r = e.translations.warnings.wordByItself), r;
-}, mt = (e, t, n) => n ? e.translations.warnings.namesByThemselves : e.translations.warnings.commonNames, ht = (e, t, n) => {
+}, di = (e, t, n) => {
 	let r = t.dictionaryName, i = r.toLowerCase().includes("lastnames") || r.toLowerCase().includes("firstnames") || r.toLowerCase().includes("names");
-	return r.includes("passwords") ? ft(e, t, n) : r.includes("wikipedia") ? pt(e, t, n) : i ? mt(e, t, n) : r.includes("userInputs") ? e.translations.warnings.userInputs : null;
-}, gt = (e, t, n) => {
-	let r = ht(e, t, n), i = [], o = t.token;
-	return o.match(u) ? i.push(e.translations.suggestions.capitalization) : o.match(p) && o.toLowerCase() !== o && i.push(e.translations.suggestions.allUppercase), t.reversed && a(t.token) >= 4 && i.push(e.translations.suggestions.reverseWords), t.l33t && i.push(e.translations.suggestions.l33t), {
+	return r.includes("passwords") ? li(e, t, n) : r.includes("wikipedia") ? ui(e, t, n) : i ? n ? e.translations.warnings.namesByThemselves : e.translations.warnings.commonNames : r.includes("userInputs") ? e.translations.warnings.userInputs : null;
+}, ea = (e, t, n) => {
+	let r = di(e, t, n), a = [], o = t.token;
+	return o.match(l) ? a.push(e.translations.suggestions.capitalization) : o.match(f) && o.toLowerCase() !== o && a.push(e.translations.suggestions.allUppercase), t.reversed && i(t.token) >= 4 && a.push(e.translations.suggestions.reverseWords), t.l33t && a.push(e.translations.suggestions.l33t), {
 		warning: r,
-		suggestions: i
+		suggestions: a
 	};
-}, _t = (e, t) => t.regexName === "recentYear" ? {
+}, 
+// node_modules/@zxcvbn-ts/core/dist/matcher/regex/feedback.mjs
+ta = (e, t) => t.regexName === "recentYear" ? {
 	warning: e.translations.warnings.recentYears,
 	suggestions: [e.translations.suggestions.recentYears, e.translations.suggestions.associatedYears]
 } : {
 	warning: null,
 	suggestions: []
-}, vt = (e, t) => {
+}, 
+// node_modules/@zxcvbn-ts/core/dist/matcher/repeat/feedback.mjs
+na = (e, t) => {
 	let n = e.translations.warnings.extendedRepeat;
-	return a(t.baseToken) === 1 && (n = e.translations.warnings.simpleRepeat), {
+	return i(t.baseToken) === 1 && (n = e.translations.warnings.simpleRepeat), {
 		warning: n,
 		suggestions: [e.translations.suggestions.repeated]
 	};
-}, yt = (e) => ({
+}, 
+// node_modules/@zxcvbn-ts/core/dist/matcher/sequence/feedback.mjs
+ra = (e) => ({
 	warning: e.translations.warnings.sequences,
 	suggestions: [e.translations.suggestions.sequences]
-}), bt = (e, t) => {
+}), 
+// node_modules/@zxcvbn-ts/core/dist/matcher/spatial/feedback.mjs
+ia = (e, t) => {
 	let n = e.translations.warnings.keyPattern;
 	return t.turns === 1 && (n = e.translations.warnings.straightRow), {
 		warning: n,
 		suggestions: [e.translations.suggestions.longerKeyboardPattern]
 	};
-}, xt = () => null, St = (e, t) => {
+}, 
+// node_modules/@zxcvbn-ts/core/dist/matcher/separator/feedback.mjs
+aa = () => null, 
+// node_modules/@zxcvbn-ts/core/dist/matcher/wordSequence/feedback.mjs
+oa = (e, t) => {
 	if (t.pattern !== "wordSequence") return null;
 	if (t.dictionaryName === "userInputs") return {
 		warning: e.translations.warnings.userInputs,
@@ -1479,21 +1552,23 @@ var Qe = new Set(_), $e = class e extends y {
 		warning: n,
 		suggestions: r
 	};
-}, Z = (e) => ({
+}, 
+// node_modules/@zxcvbn-ts/core/dist/Feedback.mjs
+Z = (e) => ({
 	warning: null,
 	suggestions: e ?? []
-}), Ct = class {
+}), sa = class {
 	constructor(e) {
 		this.options = e, this.matchers = {}, this.matchers = {
-			bruteforce: ut,
-			date: dt,
-			dictionary: gt,
-			regex: _t,
-			repeat: vt,
-			sequence: yt,
-			spatial: bt,
-			separator: xt,
-			wordSequence: St
+			bruteforce: si,
+			date: ci,
+			dictionary: ea,
+			regex: ta,
+			repeat: na,
+			sequence: ra,
+			spatial: ia,
+			separator: aa,
+			wordSequence: oa
 		}, Object.entries(this.options.matchers).forEach(([e, t]) => {
 			t.feedback && (this.matchers[e] = t.feedback);
 		});
@@ -1505,17 +1580,19 @@ var Qe = new Set(_), $e = class e extends y {
 		return i == null ? i = Z([n]) : i.suggestions.unshift(n), i;
 	}
 	getLongestMatch(e) {
-		let t = e[0], n = a(t.token);
+		let t = e[0], n = i(t.token);
 		for (let r = 1; r < e.length; r += 1) {
-			let i = e[r], o = a(i.token);
-			o > n && (t = i, n = o);
+			let a = e[r], o = i(a.token);
+			o > n && (t = a, n = o);
 		}
 		return t;
 	}
 	getMatchFeedback(e, t) {
 		return this.matchers[e.pattern] ? this.matchers[e.pattern](this.options, e, t) : Z();
 	}
-}, Q = {
+}, 
+// node_modules/@zxcvbn-ts/core/dist/data/l33tTable.mjs
+Q = {
 	a: ["4", "@"],
 	b: ["8"],
 	c: [
@@ -1572,7 +1649,9 @@ var Qe = new Set(_), $e = class e extends y {
 	],
 	x: ["%", "><"],
 	z: ["2"]
-}, $ = {
+}, 
+// node_modules/@zxcvbn-ts/core/dist/data/translationKeys.mjs
+$ = {
 	warnings: {
 		straightRow: "straightRow",
 		keyPattern: "keyPattern",
@@ -1623,7 +1702,9 @@ var Qe = new Set(_), $e = class e extends y {
 		years: "years",
 		centuries: "centuries"
 	}
-}, wt = class e {
+}, 
+// node_modules/@zxcvbn-ts/core/dist/matcher/dictionary/variants/matching/unmunger/TrieNode.mjs
+ca = class e {
 	constructor(e = []) {
 		this.parents = e, this.children = /* @__PURE__ */ new Map();
 	}
@@ -1649,34 +1730,34 @@ var Qe = new Set(_), $e = class e extends y {
 	hasChild(e) {
 		return this.children.has(e);
 	}
-}, Tt = (e) => {
+}, 
+// node_modules/@zxcvbn-ts/core/dist/matcher/dictionary/wordLists.mjs
+la = (e) => {
 	let t = {};
 	return e.forEach((e, n) => {
 		t[e] = n + 1;
 	}), t;
-}, Et = (e) => e.reduce((e, t) => Math.max(e, t.toString().length), 0), Dt = (e) => {
+}, ua = (e) => e.reduce((e, t) => Math.max(e, t.toString().length), 0), da = (e) => {
 	let t = [];
 	return e.forEach((e) => {
 		let n = typeof e;
-		(n === "string" || n === "number" || n === "boolean") && t.push(s(e.toString()));
+		(n === "string" || n === "number" || n === "boolean") && t.push(o(e.toString()));
 	}), t;
-}, Ot = (e) => {
-	let t = e ? Dt(e) : [], n = e ? Et(e) : 0, r;
+}, eo = (e) => {
+	let t = e ? da(e) : [], n = e ? ua(e) : 0, r;
 	return {
-		wordIndex: new W([{
+		wordIndex: new J([{
 			name: "userInputs",
 			words: t
 		}]),
 		get rankedDictionary() {
-			return r ??= Tt(t), r;
+			return r ??= la(t);
 		},
 		rankedDictionaryMaxWordSize: n
 	};
-}, kt = (e, t) => (Object.entries(e).forEach(([e, n]) => {
-	n.forEach((n) => {
-		t.addSub(n, e);
-	});
-}), t), At = (e) => {
+}, 
+// node_modules/@zxcvbn-ts/core/dist/matcher/dictionary/variants/matching/l33tSubstitutions.mjs
+to = (e) => {
 	let t = /* @__PURE__ */ new Map();
 	Object.entries(e).forEach(([e, n]) => {
 		n.forEach((n) => {
@@ -1686,7 +1767,7 @@ var Qe = new Set(_), $e = class e extends y {
 				substitution: n,
 				letters: [],
 				lettersLower: []
-			}, t.set(n, r)), r.letters.includes(e) || (r.letters.push(e), r.lettersLower.push(s(e)));
+			}, t.set(n, r)), r.letters.includes(e) || (r.letters.push(e), r.lettersLower.push(o(e)));
 		});
 	});
 	let n = /* @__PURE__ */ new Map();
@@ -1694,7 +1775,9 @@ var Qe = new Set(_), $e = class e extends y {
 		let t = e.substitution.charAt(0), r = n.get(t) || [];
 		r.push(e), n.set(t, r);
 	}), n.forEach((e) => e.sort((e, t) => t.substitution.length - e.substitution.length)), n;
-}, jt = (e) => {
+}, 
+// node_modules/@zxcvbn-ts/core/dist/runtimeChecks.mjs
+no = (e) => {
 	if (typeof e != "object" || !e) throw Error("l33tTable must be an object");
 	Object.values(e).forEach((e) => {
 		if (!Array.isArray(e)) throw Error("l33tTable substitutions must be an array");
@@ -1702,7 +1785,7 @@ var Qe = new Set(_), $e = class e extends y {
 			if (typeof e != "string") throw Error("l33tTable substitutions must be strings");
 		});
 	});
-}, Mt = (e) => {
+}, ro = (e) => {
 	if (typeof e != "object" || !e) throw Error("dictionary must be an object");
 	Object.values(e).forEach((e) => {
 		if (!Array.isArray(e)) throw Error("dictionary list must be an array");
@@ -1710,7 +1793,7 @@ var Qe = new Set(_), $e = class e extends y {
 			if (typeof e != "string" && typeof e != "number") throw Error("dictionary entries must be strings or numbers");
 		});
 	});
-}, Nt = (e) => {
+}, io = (e) => {
 	if (typeof e != "object" || !e) throw Error("graphs must be an object");
 	Object.values(e).forEach((e) => {
 		if (typeof e != "object" || !e) throw Error("graph must be an object");
@@ -1721,23 +1804,23 @@ var Qe = new Set(_), $e = class e extends y {
 			});
 		});
 	});
-}, Pt = (e) => {
+}, ao = (e) => {
 	if (typeof e != "boolean") throw Error("useLevenshteinDistance must be a boolean");
-}, Ft = (e) => {
+}, oo = (e) => {
 	if (typeof e != "number" || e < 0) throw Error("levenshteinThreshold must be a non-negative number");
-}, It = (e) => {
+}, so = (e) => {
 	if (typeof e != "number" || e < 0) throw Error("l33tMaxSubstitutions must be a non-negative number");
-}, Lt = (e) => {
+}, co = (e) => {
 	if (typeof e != "number" || e < 0) throw Error("maxLength must be a non-negative number");
-}, Rt = (e, t) => {
+}, lo = (e, t) => {
 	if (typeof e != "string") throw Error("matcher name must be a string");
 	if (typeof t != "object" || !t) throw Error(`matcher ${e} must be an object`);
 	if (typeof t.feedback != "function") throw Error(`matcher ${e}.feedback must be a function`);
 	if (typeof t.scoring != "function") throw Error(`matcher ${e}.scoring must be a function`);
 	if (typeof t.Matching != "function") throw Error(`matcher ${e}.Matching must be a constructor`);
-}, zt = (e) => {
+}, uo = (e) => {
 	if (typeof e != "object" || !e) throw Error("customMatchers must be an object");
-}, Bt = (e) => {
+}, es = (e) => {
 	let t = [];
 	return Object.keys($).forEach((n) => {
 		if (n in e) {
@@ -1748,7 +1831,7 @@ var Qe = new Set(_), $e = class e extends y {
 			});
 		} else t.push(n);
 	}), t;
-}, Vt = (e) => {
+}, ts = (e) => {
 	if (typeof e != "object" || !e) throw Error("timeEstimationValues must be an object");
 	Object.keys(X).forEach((t) => {
 		if (!(t in e)) throw Error(`timeEstimationValues.${t} is required`);
@@ -1761,9 +1844,11 @@ var Qe = new Set(_), $e = class e extends y {
 			if (r < X[t][e]) throw Error("Time estimation values are not to be allowed to be less than default");
 		});
 	});
-}, Ht = class {
+}, 
+// node_modules/@zxcvbn-ts/core/dist/Options.mjs
+ns = class {
 	constructor(e = {}, t = {}) {
-		this.matchers = {}, this.l33tTable = Q, this.trieNodeRoot = new wt(), this.l33tSubstitutions = At(Q), this.dictionary = { userInputs: [] }, this.wordIndex = new W(), this.dictionaryMaxWordSizes = {}, this.translations = $, this.graphs = {}, this.useLevenshteinDistance = !1, this.levenshteinThreshold = 2, this.l33tMaxSubstitutions = 100, this.maxLength = 256, this.wordSequenceNames = [
+		this.matchers = {}, this.l33tTable = Q, this.trieNodeRoot = new ca(), this.l33tSubstitutions = to(Q), this.dictionary = { userInputs: [] }, this.wordIndex = new J(), this.dictionaryMaxWordSizes = {}, this.translations = $, this.graphs = {}, this.useLevenshteinDistance = !1, this.levenshteinThreshold = 2, this.l33tMaxSubstitutions = 100, this.maxLength = 256, this.wordSequenceNames = [
 			"cardinalNumbers",
 			"ordinalNumbers",
 			"daysOfWeek",
@@ -1782,15 +1867,15 @@ var Qe = new Set(_), $e = class e extends y {
 		], this.timeEstimationValues = {
 			scoring: { ...X.scoring },
 			attackTime: { ...X.attackTime }
-		}, zt(t), this.setOptions(e), Object.entries(t).forEach(([e, t]) => {
-			Rt(e, t), this.addMatcher(e, t);
+		}, uo(t), this.setOptions(e), Object.entries(t).forEach(([e, t]) => {
+			lo(e, t), this.addMatcher(e, t);
 		});
 	}
 	get rankedDictionaries() {
 		if (this.cachedRankedDictionaries === void 0) {
 			let e = {};
 			Object.keys(this.dictionary).forEach((t) => {
-				e[t] = Tt(this.dictionary[t]);
+				e[t] = la(this.dictionary[t]);
 			}), this.cachedRankedDictionaries = e;
 		}
 		return this.cachedRankedDictionaries;
@@ -1799,24 +1884,28 @@ var Qe = new Set(_), $e = class e extends y {
 		return this.dictionaryMaxWordSizes;
 	}
 	isWordSequence(e) {
-		return this.wordSequenceNames.some((t) => o(e, t));
+		return this.wordSequenceNames.some((t) => a(e, t));
 	}
 	setOptions(e = {}) {
-		e.l33tTable && (jt(e.l33tTable), this.l33tTable = e.l33tTable, this.l33tSubstitutions = At(e.l33tTable)), e.dictionary && (Mt(e.dictionary), this.dictionary = e.dictionary, this.setWordIndex()), e.translations && this.setTranslations(e.translations), e.graphs && (Nt(e.graphs), this.graphs = e.graphs), e.useLevenshteinDistance !== void 0 && (Pt(e.useLevenshteinDistance), this.useLevenshteinDistance = e.useLevenshteinDistance), this.useLevenshteinDistance && (this.trieNodeRoot = kt(this.l33tTable, new wt())), e.levenshteinThreshold !== void 0 && (Ft(e.levenshteinThreshold), this.levenshteinThreshold = e.levenshteinThreshold), e.l33tMaxSubstitutions !== void 0 && (It(e.l33tMaxSubstitutions), this.l33tMaxSubstitutions = e.l33tMaxSubstitutions), e.maxLength !== void 0 && (Lt(e.maxLength), this.maxLength = e.maxLength), e.timeEstimationValues !== void 0 && (Vt(e.timeEstimationValues), this.timeEstimationValues = {
+		e.l33tTable && (no(e.l33tTable), this.l33tTable = e.l33tTable, this.l33tSubstitutions = to(e.l33tTable)), e.dictionary && (ro(e.dictionary), this.dictionary = e.dictionary, this.setWordIndex()), e.translations && this.setTranslations(e.translations), e.graphs && (io(e.graphs), this.graphs = e.graphs), e.useLevenshteinDistance !== void 0 && (ao(e.useLevenshteinDistance), this.useLevenshteinDistance = e.useLevenshteinDistance), this.useLevenshteinDistance && (this.trieNodeRoot = ((e, t) => (Object.entries(e).forEach(([e, n]) => {
+			n.forEach((n) => {
+				t.addSub(n, e);
+			});
+		}), t))(this.l33tTable, new ca())), e.levenshteinThreshold !== void 0 && (oo(e.levenshteinThreshold), this.levenshteinThreshold = e.levenshteinThreshold), e.l33tMaxSubstitutions !== void 0 && (so(e.l33tMaxSubstitutions), this.l33tMaxSubstitutions = e.l33tMaxSubstitutions), e.maxLength !== void 0 && (co(e.maxLength), this.maxLength = e.maxLength), e.timeEstimationValues !== void 0 && (ts(e.timeEstimationValues), this.timeEstimationValues = {
 			scoring: { ...e.timeEstimationValues.scoring },
 			attackTime: { ...e.timeEstimationValues.attackTime }
 		});
 	}
 	setTranslations(e) {
-		let t = Bt(e);
+		let t = es(e);
 		if (t.length > 0) throw Error(`Invalid translations object, missing or invalid keys: ${t.join(", ")}`);
 		this.translations = e;
 	}
 	setWordIndex() {
 		let e = {}, t = Object.keys(this.dictionary);
 		t.forEach((t) => {
-			e[t] = Et(this.dictionary[t]);
-		}), this.wordIndex = new W(t.map((e) => ({
+			e[t] = ua(this.dictionary[t]);
+		}), this.wordIndex = new J(t.map((e) => ({
 			name: e,
 			words: this.dictionary[e]
 		}))), this.dictionaryMaxWordSizes = e;
@@ -1824,13 +1913,15 @@ var Qe = new Set(_), $e = class e extends y {
 	getUserInputsOptions(e) {
 		let { cachedUserInputs: t } = this;
 		if (this.cachedUserInputsOptions !== void 0 && (e === void 0 ? t === void 0 : t?.length === e.length && t.every((t, n) => t === e[n]))) return this.cachedUserInputsOptions;
-		let n = Ot(e);
+		let n = eo(e);
 		return this.cachedUserInputs = e ? [...e] : void 0, this.cachedUserInputsOptions = n, n;
 	}
 	addMatcher(e, t) {
 		this.matchers[e] ? console.info(`Matcher ${e} already exists`) : this.matchers[e] = t;
 	}
-}, Ut = (e, t, n) => {
+}, 
+// node_modules/@zxcvbn-ts/core/dist/utils/debounce.mjs
+rs = (e, t, n) => {
 	let r;
 	return function(...i) {
 		let a = this, o = () => {
@@ -1838,9 +1929,11 @@ var Qe = new Set(_), $e = class e extends y {
 		}, s = n && !r;
 		r !== void 0 && clearTimeout(r), r = setTimeout(o, t), s && e.apply(a, i);
 	};
-}, Wt = () => (/* @__PURE__ */ new Date()).getTime(), Gt = class {
+}, 
+// node_modules/@zxcvbn-ts/core/dist/index.mjs
+is = () => (/* @__PURE__ */ new Date()).getTime(), as = class {
 	constructor(e = {}, t = {}) {
-		this.options = new Ht(e, t), this.scoring = new B(this.options), this.matching = new ot(this.options), this.feedback = new Ct(this.options), this.timeEstimates = new lt(this.options);
+		this.options = new ns(e, t), this.scoring = new W(this.options), this.matching = new ai(this.options), this.feedback = new sa(this.options), this.timeEstimates = new oi(this.options);
 	}
 	estimateAttackTimes(e) {
 		return this.timeEstimates.estimateAttackTimes(e);
@@ -1849,7 +1942,7 @@ var Qe = new Set(_), $e = class e extends y {
 		return this.feedback.getFeedback(e, t);
 	}
 	createReturnValue(e, t, n) {
-		let r = this.scoring.mostGuessableMatchSequence(t, e), i = Wt() - n, a = this.estimateAttackTimes(r.guesses);
+		let r = this.scoring.mostGuessableMatchSequence(t, e), i = is() - n, a = this.estimateAttackTimes(r.guesses);
 		return {
 			calcTime: i,
 			...r,
@@ -1872,10 +1965,10 @@ var Qe = new Set(_), $e = class e extends y {
 	}
 	prepareCheck(e) {
 		let t = this.options.maxLength;
-		return i(e, t - 1) && --t, {
+		return I(e, t - 1) && --t, {
 			reducedPassword: e.substring(0, t),
-			start: Wt()
+			start: is()
 		};
 	}
 };
-export { y as MatcherBaseClass, Ht as Options, Gt as ZxcvbnFactory, Ut as debounce };
+export { y as MatcherBaseClass, ns as Options, as as ZxcvbnFactory, rs as debounce };

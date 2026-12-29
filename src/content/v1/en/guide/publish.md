@@ -156,6 +156,17 @@ npm run build
 
 The command writes a single file, `dist/<id>-<version>.hodi-plugin`. For example `dist/hello-world-0.1.0.hodi-plugin`. This is the file people install.
 
+### The SDK version
+
+`npm run build` writes the version of the SDK that built it into the file's `plugin.json`, for example `"sdk": "1.0.0-beta.9"`. The `plugin.json` in the plugin's folder does not change.
+
+Hodi reads this number before it runs the plugin:
+
+- **An SDK that is too old**: a plugin built before `@hodi-app/plugin-sdk` 1.0.0-beta.7, or without `sdk`, stays listed in _Server › Plugins_, switched off, with a message that asks to install its new version.
+- **An SDK newer than Hodi's own**: Hodi refuses to install it and asks for a newer Hodi first. The plugin could call what this Hodi does not have yet.
+
+So for a plugin to run on a new Hodi, it is often enough to raise `@hodi-app/plugin-sdk`, rebuild the plugin and publish a new version.
+
 ### Installing it by hand
 
 Any admin can install this file, even on a server they only manage from their browser:

@@ -113,5 +113,5 @@ import { Flag } from 'lucide-react'
 | `children` | `ReactNode` | Le texte du bouton. |
 | `onClick` | `() => void` | Ce que fait un clic sur le bouton. |
 | `icon?` | `ReactNode` | Une icône Lucide à 12 px, affichée avant le texte. |
-| `done?` | `boolean` | Montre que l'action est déjà faite pour cet article. |
+| `done?` | `boolean` | L'action est déjà faite pour cet article. Le bouton garde son aspect : le libellé et l'icône disent cet état. |
 | `label?` | `string` | Un nom plus complet que le texte, pour les lecteurs d'écran. |
