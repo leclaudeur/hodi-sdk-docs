@@ -1,58 +1,54 @@
-import { i as e, n as t, r as n } from "./play-0uCLndnB.js";
+import { i as e, n as b, r as t } from "./play-JBiGfYiS.js";
 // node_modules/i18next/dist/esm/i18next.js
-var r = (e) => typeof e == "string", i = () => {
+var V = (e) => typeof e == "string", i = () => {
 	let e, t, n = new Promise((n, r) => {
 		e = n, t = r;
 	});
 	return n.resolve = e, n.reject = t, n;
-}, a = (e) => e == null ? "" : String(e), o = (e) => r(e) && /^[A-Za-z0-9_@.-]{1,128}$/.test(e) && !e.includes("..") && ![
-	"__proto__",
-	"constructor",
-	"prototype"
-].includes(e), s = (e) => e?.callbackApi ?? e?.constructor?.callbackApi, c = (e, t, n) => {
+}, a = (e) => e == null ? "" : String(e), o = (e) => e?.callbackApi ?? e?.constructor?.callbackApi, s = (e, t, n) => {
 	e.forEach((e) => {
 		t[e] && (n[e] = t[e]);
 	});
-}, l = /###/g, u = (e) => e && e.includes("###") ? e.replace(l, ".") : e, d = (e) => !e || r(e), f = (e, t, n) => {
-	let i = r(t) ? t.split(".") : t, a = 0;
-	for (; a < i.length - 1;) {
-		if (d(e)) return {};
-		let t = u(i[a]);
-		!e[t] && n && (e[t] = new n()), e = Object.prototype.hasOwnProperty.call(e, t) ? e[t] : {}, ++a;
+}, c = /###/g, l = (e) => e && e.includes("###") ? e.replace(c, ".") : e, u = (e) => !e || V(e), d = (e, t, n) => {
+	let r = V(t) ? t.split(".") : t, i = 0;
+	for (; i < r.length - 1;) {
+		if (u(e)) return {};
+		let t = l(r[i]);
+		!e[t] && n && (e[t] = new n()), e = Object.prototype.hasOwnProperty.call(e, t) ? e[t] : {}, ++i;
 	}
-	return d(e) ? {} : {
+	return u(e) ? {} : {
 		obj: e,
-		k: u(i[a])
+		k: l(r[i])
 	};
-}, p = (e, t, n) => {
-	let { obj: r, k: i } = f(e, t, Object);
+}, f = (e, t, n) => {
+	let { obj: r, k: i } = d(e, t, Object);
 	if (r !== void 0 || t.length === 1) {
 		r[i] = n;
 		return;
 	}
-	let a = t[t.length - 1], o = t.slice(0, t.length - 1), s = f(e, o, Object);
-	for (; s.obj === void 0 && o.length;) a = `${o[o.length - 1]}.${a}`, o = o.slice(0, o.length - 1), s = f(e, o, Object), s?.obj && s.obj[`${s.k}.${a}`] !== void 0 && (s.obj = void 0);
+	let a = t[t.length - 1], o = t.slice(0, t.length - 1), s = d(e, o, Object);
+	for (; s.obj === void 0 && o.length;) a = `${o[o.length - 1]}.${a}`, o = o.slice(0, o.length - 1), (s = d(e, o, Object))?.obj && s.obj[`${s.k}.${a}`] !== void 0 && (s.obj = void 0);
 	s.obj[`${s.k}.${a}`] = n;
-}, m = (e, t, n, r) => {
-	let { obj: i, k: a } = f(e, t, Object);
+}, p = (e, t, n, r) => {
+	let { obj: i, k: a } = d(e, t, Object);
 	i[a] = i[a] || [], i[a].push(n);
-}, h = (e, t) => {
-	let { obj: n, k: r } = f(e, t);
+}, m = (e, t) => {
+	let { obj: n, k: r } = d(e, t);
 	if (n && Object.prototype.hasOwnProperty.call(n, r)) return n[r];
+}, h = (e, t, n) => {
+	let r = m(e, n);
+	return r === void 0 ? m(t, n) : r;
 }, g = (e, t, n) => {
-	let r = h(e, n);
-	return r === void 0 ? h(t, n) : r;
-}, _ = (e, t, n) => {
-	for (let i in t) i !== "__proto__" && i !== "constructor" && (Object.prototype.hasOwnProperty.call(e, i) ? r(e[i]) || e[i] instanceof String || r(t[i]) || t[i] instanceof String ? n && (e[i] = t[i]) : _(e[i], t[i], n) : e[i] = t[i]);
+	for (let r in t) r !== "__proto__" && r !== "constructor" && (Object.prototype.hasOwnProperty.call(e, r) ? V(e[r]) || e[r] instanceof String || V(t[r]) || t[r] instanceof String ? n && (e[r] = t[r]) : g(e[r], t[r], n) : e[r] = t[r]);
 	return e;
-}, v = (e) => e.replace(/[\-\[\]\/\{\}\(\)\*\+\?\.\\\^\$\|]/g, "\\$&"), y = {
+}, _ = (e) => e.replace(/[\-\[\]\/\{\}\(\)\*\+\?\.\\\^\$\|]/g, "\\$&"), v = {
 	"&": "&amp;",
 	"<": "&lt;",
 	">": "&gt;",
 	"\"": "&quot;",
 	"'": "&#39;",
 	"/": "&#x2F;"
-}, b = (e) => r(e) ? e.replace(/[&<>"'\/]/g, (e) => y[e]) : e, x = class {
+}, y = (e) => V(e) ? e.replace(/[&<>"'\/]/g, (e) => v[e]) : e, n = class {
 	constructor(e) {
 		this.capacity = e, this.regExpMap = /* @__PURE__ */ new Map(), this.regExpQueue = [];
 	}
@@ -62,30 +58,30 @@ var r = (e) => typeof e == "string", i = () => {
 		let n = new RegExp(e);
 		return this.regExpQueue.length === this.capacity && this.regExpMap.delete(this.regExpQueue.shift()), this.regExpMap.set(e, n), this.regExpQueue.push(e), n;
 	}
-}, S = [
+}, x = [
 	" ",
 	",",
 	"?",
 	"!",
 	";"
-], C = new x(20), w = (e, t, n) => {
+], S = new n(20), C = (e, t, n) => {
 	t ||= "", n ||= "";
-	let r = S.filter((e) => !t.includes(e) && !n.includes(e));
+	let r = x.filter((e) => !t.includes(e) && !n.includes(e));
 	if (r.length === 0) return !0;
-	let i = C.getRegExp(`(${r.map((e) => e === "?" ? "\\?" : e).join("|")})`), a = !i.test(e);
+	let i = S.getRegExp(`(${r.map((e) => e === "?" ? "\\?" : e).join("|")})`), a = !i.test(e);
 	if (!a) {
 		let t = e.indexOf(n);
 		t > 0 && !i.test(e.substring(0, t)) && (a = !0);
 	}
 	return a;
-}, T = (e, t, n = ".") => {
+}, w = (e, t, n = ".") => {
 	if (!e) return;
 	if (e[t]) return Object.prototype.hasOwnProperty.call(e, t) ? e[t] : void 0;
 	let r = t.split(n), i = e;
 	for (let e = 0; e < r.length;) {
 		if (!i || typeof i != "object") return;
 		let t, a = "";
-		for (let o = e; o < r.length; ++o) if (o !== e && (a += n), a += r[o], t = i[a], typeof t != "function" && a !== "__proto__" || Object.prototype.hasOwnProperty.call(i, a) || (t = void 0), t !== void 0) {
+		for (let o = e; o < r.length; ++o) if (o !== e && (a += n), a += r[o], typeof (t = i[a]) != "function" && a !== "__proto__" || Object.prototype.hasOwnProperty.call(i, a) || (t = void 0), t !== void 0) {
 			if ([
 				"string",
 				"number",
@@ -97,7 +93,7 @@ var r = (e) => typeof e == "string", i = () => {
 		i = t;
 	}
 	return i;
-}, E = (e) => e?.replace(/_/g, "-"), D = {
+}, T = (e) => e?.replace(/_/g, "-"), E = {
 	type: "logger",
 	log(e) {
 		this.output("log", e);
@@ -111,12 +107,12 @@ var r = (e) => typeof e == "string", i = () => {
 	output(e, t) {
 		console?.[e]?.apply?.(console, t);
 	}
-}, O = new class e {
+}, D = new class e {
 	constructor(e, t = {}) {
 		this.init(e, t);
 	}
 	init(e, t = {}) {
-		this.prefix = t.prefix || "i18next:", this.logger = e || D, this.options = t, this.debug = t.debug, this.seen = /* @__PURE__ */ new Set();
+		this.prefix = t.prefix || "i18next:", this.logger = e || E, this.options = t, this.debug = t.debug, this.seen = /* @__PURE__ */ new Set();
 	}
 	log(...e) {
 		return this.forward(e, "log", "", !0);
@@ -133,8 +129,8 @@ var r = (e) => typeof e == "string", i = () => {
 	once(e, t, ...n) {
 		return !this.debug || this.seen.has(e) || this.seen.size >= 1e3 ? null : (this.seen.add(e), this[t](...n));
 	}
-	forward(e, t, n, i) {
-		return i && !this.debug ? null : (e = e.map((e) => r(e) ? e.replace(/[\r\n\x00-\x1F\x7F]/g, " ") : e), r(e[0]) && (e[0] = `${n}${this.prefix} ${e[0]}`), this.logger[t](e));
+	forward(e, t, n, r) {
+		return r && !this.debug ? null : (e = e.map((e) => V(e) ? e.replace(/[\r\n\x00-\x1F\x7F]/g, " ") : e), V(e[0]) && (e[0] = `${n}${this.prefix} ${e[0]}`), this.logger[t](e));
 	}
 	create(t) {
 		return new e(this.logger, {
@@ -145,7 +141,7 @@ var r = (e) => typeof e == "string", i = () => {
 	clone(t) {
 		return t ||= this.options, t.prefix = t.prefix || this.prefix, new e(this.logger, t);
 	}
-}(), k = class {
+}(), O = class {
 	constructor() {
 		this.observers = {};
 	}
@@ -174,12 +170,12 @@ var r = (e) => typeof e == "string", i = () => {
 			for (let i = 0; i < r; i++) n(e, ...t);
 		});
 	}
-}, ee = /* @__PURE__ */ new WeakSet(), te = class extends k {
+}, ee = /* @__PURE__ */ new WeakSet(), te = class extends O {
 	constructor(e, t = {
 		ns: ["translation"],
 		defaultNS: "translation"
 	}) {
-		super(), this.data = e || {}, this.options = t, this.logger = O.create("resourceStore"), this.options.keySeparator === void 0 && (this.options.keySeparator = "."), this.options.ignoreJSONStructure === void 0 && (this.options.ignoreJSONStructure = !0);
+		super(), this.data = e || {}, this.options = t, this.logger = D.create("resourceStore"), this.options.keySeparator === void 0 && (this.options.keySeparator = "."), this.options.ignoreJSONStructure === void 0 && (this.options.ignoreJSONStructure = !0);
 	}
 	addNamespaces(e) {
 		this.options.ns.includes(e) || this.options.ns.push(e);
@@ -191,19 +187,19 @@ var r = (e) => typeof e == "string", i = () => {
 	deprecateDottedLng(e) {
 		this.logger.once(e, "deprecate", `${e}: a dotted language ('en.translation.key') that carries the namespace and key is removed in v27; pass language, namespace and key as separate arguments`);
 	}
-	getResource(e, t, n, i = {}) {
-		let a = i.keySeparator === void 0 ? this.options.keySeparator : i.keySeparator, o = i.ignoreJSONStructure === void 0 ? this.options.ignoreJSONStructure : i.ignoreJSONStructure, s;
-		e.includes(".") ? (this.deprecateDottedLng("getResource"), s = e.split(".")) : (s = [e, t], n && (Array.isArray(n) ? s.push(...n) : r(n) && a ? s.push(...n.split(a)) : s.push(n)));
-		let c = h(this.data, s);
-		return c == null && !t && !n && e.includes(".") && (e = s[0], t = s[1], n = s.slice(2).join(".")), c != null || !o || !r(n) ? c : T(this.data?.[e]?.[t], n, a);
+	getResource(e, t, n, r = {}) {
+		let i = r.keySeparator === void 0 ? this.options.keySeparator : r.keySeparator, a = r.ignoreJSONStructure === void 0 ? this.options.ignoreJSONStructure : r.ignoreJSONStructure, o;
+		e.includes(".") ? (this.deprecateDottedLng("getResource"), o = e.split(".")) : (o = [e, t], n && (Array.isArray(n) ? o.push(...n) : V(n) && i ? o.push(...n.split(i)) : o.push(n)));
+		let s = m(this.data, o);
+		return s == null && !t && !n && e.includes(".") && (e = o[0], t = o[1], n = o.slice(2).join(".")), s != null || !a || !V(n) ? s : w(this.data?.[e]?.[t], n, i);
 	}
 	addResource(e, t, n, r, i = { silent: !1 }) {
 		let a = i.keySeparator === void 0 ? this.options.keySeparator : i.keySeparator, o = [e, t];
-		n && (o = o.concat(a ? n.split(a) : n)), e.includes(".") && (this.deprecateDottedLng("addResource"), o = e.split("."), r = t, t = o[1]), this.addNamespaces(t), p(this.data, o, r), i.silent || this.emit("added", e, t, n, r);
+		n && (o = o.concat(a ? n.split(a) : n)), e.includes(".") && (this.deprecateDottedLng("addResource"), o = e.split("."), r = t, t = o[1]), this.addNamespaces(t), f(this.data, o, r), i.silent || this.emit("added", e, t, n, r);
 	}
-	addResources(e, t, n, i = { silent: !1 }) {
-		for (let i in n) (r(n[i]) || Array.isArray(n[i])) && this.addResource(e, t, i, n[i], { silent: !0 });
-		i.silent || this.emit("added", e, t, n);
+	addResources(e, t, n, r = { silent: !1 }) {
+		for (let r in n) (V(n[r]) || Array.isArray(n[r])) && this.addResource(e, t, r, n[r], { silent: !0 });
+		r.silent || this.emit("added", e, t, n);
 	}
 	addResourceBundle(e, t, n, r, i, a = {
 		silent: !1,
@@ -211,11 +207,11 @@ var r = (e) => typeof e == "string", i = () => {
 	}) {
 		let o = [e, t];
 		e.includes(".") && (this.deprecateDottedLng("addResourceBundle"), o = e.split("."), r = n, n = t, t = o[1]), this.addNamespaces(t);
-		let s = h(this.data, o) || {};
-		a.skipCopy || (n = JSON.parse(JSON.stringify(n))), r ? _(s, n, i) : s = {
+		let s = m(this.data, o) || {};
+		a.skipCopy || (n = JSON.parse(JSON.stringify(n))), r ? g(s, n, i) : s = {
 			...s,
 			...n
-		}, p(this.data, o, s), a.silent || this.emit("added", e, t, n);
+		}, f(this.data, o, s), a.silent || this.emit("added", e, t, n);
 	}
 	removeResourceBundle(e, t) {
 		this.hasResourceBundle(e, t) && delete this.data[e][t], this.removeNamespaces(t), this.emit("removed", e, t);
@@ -239,7 +235,7 @@ var r = (e) => typeof e == "string", i = () => {
 	toJSON() {
 		return this.data;
 	}
-}, A = {
+}, k = {
 	processors: {},
 	addPostProcessor(e) {
 		this.processors[e.name] = e;
@@ -250,21 +246,20 @@ var r = (e) => typeof e == "string", i = () => {
 		}), t;
 	}
 }, ne = Symbol("i18next/PATH_KEY");
-function re() {
-	let e = [], t = Object.create(null), n;
-	return t.get = (r, i) => (n?.revoke?.(), i === ne ? e : (e.push(i), n = Proxy.revocable(r, t), n.proxy)), Proxy.revocable(Object.create(null), t).proxy;
-}
-function j(e, t) {
-	let { [ne]: n } = e(re()), r = t?.keySeparator ?? ".", i = t?.nsSeparator ?? ":", a = t?.enableSelector === "strict";
+function A(e, t) {
+	let { [ne]: n } = e(function() {
+		let e = [], t = Object.create(null), n;
+		return t.get = (r, i) => (n?.revoke?.(), i === ne ? e : (e.push(i), n = Proxy.revocable(r, t), n.proxy)), Proxy.revocable(Object.create(null), t).proxy;
+	}()), r = t?.keySeparator ?? ".", i = t?.nsSeparator ?? ":", a = t?.enableSelector === "strict";
 	if (n.length > 1 && i) {
 		let e = t?.ns, o = a ? Array.isArray(e) ? e : e ? [e] : null : Array.isArray(e) ? e : null;
 		if (o && (a ? o : o.length > 1 ? o.slice(1) : []).includes(n[0])) return `${n[0]}${i}${n.slice(1).join(r)}`;
 	}
 	return n.join(r);
 }
-var M = (e) => !r(e) && typeof e != "boolean" && typeof e != "number", ie = class e extends k {
+var j = (e) => !V(e) && typeof e != "boolean" && typeof e != "number", re = class e extends O {
 	constructor(e, t = {}) {
-		super(), c([
+		super(), s([
 			"resourceStore",
 			"languageUtils",
 			"pluralResolver",
@@ -273,7 +268,7 @@ var M = (e) => !r(e) && typeof e != "boolean" && typeof e != "number", ie = clas
 			"i18nFormat",
 			"utils",
 			"ownPostProcessors"
-		], e, this), this.options = t, this.options.keySeparator === void 0 && (this.options.keySeparator = "."), this.logger = O.create("translator"), this.checkedLoadedFor = {};
+		], e, this), this.options = t, this.options.keySeparator === void 0 && (this.options.keySeparator = "."), this.logger = D.create("translator"), this.checkedLoadedFor = {};
 	}
 	changeLanguage(e) {
 		e && (this.language = e);
@@ -283,124 +278,124 @@ var M = (e) => !r(e) && typeof e != "boolean" && typeof e != "number", ie = clas
 		if (e == null) return !1;
 		let r = this.resolve(e, n);
 		if (r?.res === void 0) return !1;
-		let i = M(r.res);
+		let i = j(r.res);
 		return !(n.returnObjects === !1 && i);
 	}
 	extractFromKey(e, t) {
 		let n = t.nsSeparator === void 0 ? this.options.nsSeparator : t.nsSeparator;
 		n === void 0 && (n = ":");
-		let i = t.keySeparator === void 0 ? this.options.keySeparator : t.keySeparator, a = t.ns || this.options.defaultNS || [], o = n && e.includes(n), s = !this.options.userDefinedKeySeparator && !t.keySeparator && !this.options.userDefinedNsSeparator && !t.nsSeparator && !w(e, n, i);
-		if (o && !s) {
+		let r = t.keySeparator === void 0 ? this.options.keySeparator : t.keySeparator, i = t.ns || this.options.defaultNS || [], a = n && e.includes(n), o = !this.options.userDefinedKeySeparator && !t.keySeparator && !this.options.userDefinedNsSeparator && !t.nsSeparator && !C(e, n, r);
+		if (a && !o) {
 			let t = e.match(this.interpolator.nestingRegexp);
 			if (t && t.length > 0) return {
 				key: e,
-				namespaces: r(a) ? [a] : a
+				namespaces: V(i) ? [i] : i
 			};
-			let o = e.split(n);
-			(n !== i || n === i && this.options.ns.includes(o[0])) && (a = o.shift()), e = o.join(i);
+			let a = e.split(n);
+			(n !== r || n === r && this.options.ns.includes(a[0])) && (i = a.shift()), e = a.join(r);
 		}
 		return {
 			key: e,
-			namespaces: r(a) ? [a] : a
+			namespaces: V(i) ? [i] : i
 		};
 	}
-	translate(t, n, i) {
-		let a = typeof n == "object" ? { ...n } : n;
-		if (typeof a != "object" && this.options.overloadTranslationOptionHandler && (a = this.options.overloadTranslationOptionHandler(arguments)), typeof a == "object" && (a = { ...a }), a ||= {}, t == null) return "";
-		typeof t == "function" && (t = j(t, {
+	translate(t, n, r) {
+		let i = typeof n == "object" ? { ...n } : n;
+		if (typeof i != "object" && this.options.overloadTranslationOptionHandler && (i = this.options.overloadTranslationOptionHandler(arguments)), typeof i == "object" && (i = { ...i }), i ||= {}, t == null) return "";
+		typeof t == "function" && (t = A(t, {
 			...this.options,
-			...a
-		})), Array.isArray(t) || (t = [String(t)]), t = t.map((e) => typeof e == "function" ? j(e, {
+			...i
+		})), Array.isArray(t) || (t = [String(t)]), t = t.map((e) => typeof e == "function" ? A(e, {
 			...this.options,
-			...a
+			...i
 		}) : String(e));
-		let o = a.returnDetails === void 0 ? this.options.returnDetails : a.returnDetails, s = a.keySeparator === void 0 ? this.options.keySeparator : a.keySeparator, { key: c, namespaces: l } = this.extractFromKey(t[t.length - 1], a), u = l[l.length - 1], d = a.nsSeparator === void 0 ? this.options.nsSeparator : a.nsSeparator;
-		d === void 0 && (d = ":");
-		let f = a.lng || this.language, p = a.appendNamespaceToCIMode || this.options.appendNamespaceToCIMode;
-		if (f?.toLowerCase() === "cimode") return p ? o ? {
-			res: `${u}${d}${c}`,
-			usedKey: c,
-			exactUsedKey: c,
-			usedLng: f,
-			usedNS: u,
-			usedParams: this.getUsedParamsDetails(a)
-		} : `${u}${d}${c}` : o ? {
-			res: c,
-			usedKey: c,
-			exactUsedKey: c,
-			usedLng: f,
-			usedNS: u,
-			usedParams: this.getUsedParamsDetails(a)
-		} : c;
-		let m = this.resolve(t, a), h = m?.res, g = m?.usedKey || c, _ = m?.exactUsedKey || c, v = [
+		let a = i.returnDetails === void 0 ? this.options.returnDetails : i.returnDetails, o = i.keySeparator === void 0 ? this.options.keySeparator : i.keySeparator, { key: s, namespaces: c } = this.extractFromKey(t[t.length - 1], i), l = c[c.length - 1], u = i.nsSeparator === void 0 ? this.options.nsSeparator : i.nsSeparator;
+		u === void 0 && (u = ":");
+		let d = i.lng || this.language, f = i.appendNamespaceToCIMode || this.options.appendNamespaceToCIMode;
+		if (d?.toLowerCase() === "cimode") return f ? a ? {
+			res: `${l}${u}${s}`,
+			usedKey: s,
+			exactUsedKey: s,
+			usedLng: d,
+			usedNS: l,
+			usedParams: this.getUsedParamsDetails(i)
+		} : `${l}${u}${s}` : a ? {
+			res: s,
+			usedKey: s,
+			exactUsedKey: s,
+			usedLng: d,
+			usedNS: l,
+			usedParams: this.getUsedParamsDetails(i)
+		} : s;
+		let p = this.resolve(t, i), m = p?.res, h = p?.usedKey || s, g = p?.exactUsedKey || s, _ = [
 			"[object Number]",
 			"[object Function]",
 			"[object RegExp]"
-		], y = a.joinArrays === void 0 ? this.options.joinArrays : a.joinArrays, b = !this.i18nFormat || this.i18nFormat.handleAsObject, x = a.count !== void 0 && !r(a.count), S = e.hasDefaultValue(a), C = x ? this.pluralResolver.getSuffix(f, a.count, a) : "", w = a.ordinal && x ? this.pluralResolver.getSuffix(f, a.count, { ordinal: !1 }) : "", T = x && !a.ordinal && a.count === 0, E = T && a[`defaultValue${this.options.pluralSeparator}zero`] || a[`defaultValue${C}`] || a[`defaultValue${w}`] || a.defaultValue, D = h;
-		b && !h && S && (D = E);
-		let O = M(D), k = Object.prototype.toString.apply(D);
-		if (b && D && O && !v.includes(k) && !(r(y) && Array.isArray(D))) {
-			if (!a.returnObjects && !this.options.returnObjects) {
+		], v = i.joinArrays === void 0 ? this.options.joinArrays : i.joinArrays, y = !this.i18nFormat || this.i18nFormat.handleAsObject, b = i.count !== void 0 && !V(i.count), x = e.hasDefaultValue(i), S = b ? this.pluralResolver.getSuffix(d, i.count, i) : "", C = i.ordinal && b ? this.pluralResolver.getSuffix(d, i.count, { ordinal: !1 }) : "", w = b && !i.ordinal && i.count === 0, T = w && i[`defaultValue${this.options.pluralSeparator}zero`] || i[`defaultValue${S}`] || i[`defaultValue${C}`] || i.defaultValue, E = m;
+		y && !m && x && (E = T);
+		let D = j(E), O = Object.prototype.toString.apply(E);
+		if (y && E && D && !_.includes(O) && !(V(v) && Array.isArray(E))) {
+			if (!i.returnObjects && !this.options.returnObjects) {
 				this.options.returnedObjectHandler || (this.logger.warn("accessing an object - but returnObjects options is not enabled!"), this.logger.once("returnedObject", "deprecate", "accessing an object without returnObjects returns a sentence about it today; from v27 t() returns the key, as for a missing key (returnedObjectHandler can keep today's text)"));
-				let e = this.options.returnedObjectHandler ? this.options.returnedObjectHandler(g, D, {
-					...a,
-					ns: l
-				}) : `key '${c} (${this.language})' returned an object instead of string.`;
-				return o ? (m.res = e, m.usedParams = this.getUsedParamsDetails(a), m) : e;
+				let e = this.options.returnedObjectHandler ? this.options.returnedObjectHandler(h, E, {
+					...i,
+					ns: c
+				}) : `key '${s} (${this.language})' returned an object instead of string.`;
+				return a ? (p.res = e, p.usedParams = this.getUsedParamsDetails(i), p) : e;
 			}
-			if (s) {
-				let e = Array.isArray(D), t = e ? [] : {}, n = e ? _ : g;
-				for (let e in D) if (Object.prototype.hasOwnProperty.call(D, e)) {
-					let r = `${n}${s}${e}`;
-					t[e] = S && !h ? this.translate(r, {
-						...a,
-						defaultValue: M(E) ? E[e] : void 0,
+			if (o) {
+				let e = Array.isArray(E), t = e ? [] : {}, n = e ? g : h;
+				for (let e in E) if (Object.prototype.hasOwnProperty.call(E, e)) {
+					let r = `${n}${o}${e}`;
+					t[e] = x && !m ? this.translate(r, {
+						...i,
+						defaultValue: j(T) ? T[e] : void 0,
 						joinArrays: !1,
-						ns: l
+						ns: c
 					}) : this.translate(r, {
-						...a,
+						...i,
 						joinArrays: !1,
-						ns: l
-					}), t[e] === r && (t[e] = D[e]);
+						ns: c
+					}), t[e] === r && (t[e] = E[e]);
 				}
-				h = t;
+				m = t;
 			}
-		} else if (b && r(y) && Array.isArray(h)) h = h.join(y), h &&= this.extendTranslation(h, t, a, m, i);
+		} else if (y && V(v) && Array.isArray(m)) m = m.join(v), m &&= this.extendTranslation(m, t, i, p, r);
 		else {
 			let e = !1, n = !1;
-			!this.isValidLookup(h) && S && (e = !0, h = E), this.isValidLookup(h) || (n = !0, h = c);
-			let r = (a.missingKeyNoValueFallbackToKey || this.options.missingKeyNoValueFallbackToKey) && n ? void 0 : h, o = S && E !== h && this.options.updateMissing;
-			if (n || e || o) {
-				if (this.logger.log(o ? "updateKey" : "missingKey", f, u, x && !o ? `${c}${this.pluralResolver.getSuffix(f, a.count, a)}` : c, o ? E : h), s) {
-					let e = this.resolve(c, {
-						...a,
+			!this.isValidLookup(m) && x && (e = !0, m = T), this.isValidLookup(m) || (n = !0, m = s);
+			let a = (i.missingKeyNoValueFallbackToKey || this.options.missingKeyNoValueFallbackToKey) && n ? void 0 : m, c = x && T !== m && this.options.updateMissing;
+			if (n || e || c) {
+				if (this.logger.log(c ? "updateKey" : "missingKey", d, l, b && !c ? `${s}${this.pluralResolver.getSuffix(d, i.count, i)}` : s, c ? T : m), o) {
+					let e = this.resolve(s, {
+						...i,
 						keySeparator: !1
 					});
 					e && e.res && this.logger.warn("Seems the loaded translations were in flat JSON format instead of nested. Either set keySeparator: false on init or make sure your translations are published in nested format.");
 				}
-				let e = [], t = this.languageUtils.getFallbackCodes(this.options.fallbackLng, a.lng || this.language);
+				let e = [], t = this.languageUtils.getFallbackCodes(this.options.fallbackLng, i.lng || this.language);
 				if (this.options.saveMissingTo === "fallback" && t && t[0]) for (let n = 0; n < t.length; n++) e.push(t[n]);
-				else this.options.saveMissingTo === "all" ? e = this.languageUtils.toResolveHierarchy(a.lng || this.language) : e.push(a.lng || this.language);
+				else this.options.saveMissingTo === "all" ? e = this.languageUtils.toResolveHierarchy(i.lng || this.language) : e.push(i.lng || this.language);
 				let n = (e, t, n) => {
-					let i = S && n !== h ? n : r;
-					this.options.missingKeyHandler ? this.options.missingKeyHandler(e, u, t, i, o, a) : this.backendConnector?.saveMissing && this.backendConnector.saveMissing(e, u, t, i, o, a, void 0, this.utils?.hasLoadedNamespace), this.emit("missingKey", e, u, t, h);
+					let r = x && n !== m ? n : a;
+					this.options.missingKeyHandler ? this.options.missingKeyHandler(e, l, t, r, c, i) : this.backendConnector?.saveMissing && this.backendConnector.saveMissing(e, l, t, r, c, i, void 0, this.utils?.hasLoadedNamespace), this.emit("missingKey", e, l, t, m);
 				};
-				this.options.saveMissing && (this.options.saveMissingPlurals && x ? e.forEach((e) => {
-					let t = this.pluralResolver.getSuffixes(e, a);
-					T && a[`defaultValue${this.options.pluralSeparator}zero`] && !t.includes(`${this.options.pluralSeparator}zero`) && t.push(`${this.options.pluralSeparator}zero`), t.forEach((t) => {
-						n([e], c + t, a[`defaultValue${t}`] || E);
+				this.options.saveMissing && (this.options.saveMissingPlurals && b ? e.forEach((e) => {
+					let t = this.pluralResolver.getSuffixes(e, i);
+					w && i[`defaultValue${this.options.pluralSeparator}zero`] && !t.includes(`${this.options.pluralSeparator}zero`) && t.push(`${this.options.pluralSeparator}zero`), t.forEach((t) => {
+						n([e], s + t, i[`defaultValue${t}`] || T);
 					});
-				}) : n(e, c, E));
+				}) : n(e, s, T));
 			}
-			h = this.extendTranslation(h, t, a, m, i), n && h === c && this.options.appendNamespaceToMissingKey && (h = `${u}${d}${c}`), (n || e) && this.options.parseMissingKeyHandler && (h = this.options.parseMissingKeyHandler(this.options.appendNamespaceToMissingKey ? `${u}${d}${c}` : c, e ? h : void 0, a));
+			m = this.extendTranslation(m, t, i, p, r), n && m === s && this.options.appendNamespaceToMissingKey && (m = `${l}${u}${s}`), (n || e) && this.options.parseMissingKeyHandler && (m = this.options.parseMissingKeyHandler(this.options.appendNamespaceToMissingKey ? `${l}${u}${s}` : s, e ? m : void 0, i));
 		}
-		return o ? (m.res = h, m.usedParams = this.getUsedParamsDetails(a), m) : h;
+		return a ? (p.res = m, p.usedParams = this.getUsedParamsDetails(i), p) : m;
 	}
-	extendTranslation(e, t, n, i, a) {
+	extendTranslation(e, t, n, r, i) {
 		if (this.i18nFormat?.parse) e = this.i18nFormat.parse(e, {
 			...this.options.interpolation.defaultVariables,
 			...n
-		}, n.lng || this.language || i.usedLng, i.usedNS, i.usedKey, { resolved: i });
+		}, n.lng || this.language || r.usedLng, r.usedNS, r.usedKey, { resolved: r });
 		else if (!n.skipInterpolation) {
 			n.interpolation && this.interpolator.init({
 				...n,
@@ -409,69 +404,68 @@ var M = (e) => !r(e) && typeof e != "boolean" && typeof e != "number", ie = clas
 					...n.interpolation
 				}
 			});
-			let o = r(e) && (n?.interpolation?.skipOnVariables === void 0 ? this.options.interpolation.skipOnVariables : n.interpolation.skipOnVariables), s;
-			if (o) {
+			let a = V(e) && (n?.interpolation?.skipOnVariables === void 0 ? this.options.interpolation.skipOnVariables : n.interpolation.skipOnVariables), o;
+			if (a) {
 				let t = e.match(this.interpolator.nestingRegexp);
-				s = t && t.length;
+				o = t && t.length;
 			}
-			let c = n.replace && !r(n.replace) ? n.replace : n;
-			if (this.options.interpolation.defaultVariables && (c = {
+			let s = n.replace && !V(n.replace) ? n.replace : n;
+			if (this.options.interpolation.defaultVariables && (s = {
 				...this.options.interpolation.defaultVariables,
-				...c
-			}), e = this.interpolator.interpolate(e, c, n.lng || this.language || i.usedLng, n), o) {
+				...s
+			}), e = this.interpolator.interpolate(e, s, n.lng || this.language || r.usedLng, n), a) {
 				let t = e.match(this.interpolator.nestingRegexp), r = t && t.length;
-				s < r && (n.nest = !1);
+				o < r && (n.nest = !1);
 			}
-			!n.lng && i && i.res && (n.lng = this.language || i.usedLng), n.nest !== !1 && (e = this.interpolator.nest(e, (...e) => a?.[0] === e[0] && !n.context ? (this.logger.warn(`It seems you are nesting recursively key: ${e[0]} in key: ${t[0]}`), null) : this.translate(...e, t), n)), n.interpolation && this.interpolator.reset();
+			!n.lng && r && r.res && (n.lng = this.language || r.usedLng), n.nest !== !1 && (e = this.interpolator.nest(e, (...e) => i?.[0] === e[0] && !n.context ? (this.logger.warn(`It seems you are nesting recursively key: ${e[0]} in key: ${t[0]}`), null) : this.translate(...e, t), n)), n.interpolation && this.interpolator.reset();
 		}
-		let o = n.postProcess || this.options.postProcess, s = r(o) ? [o] : o;
-		return e != null && s?.length && n.applyPostProcessor !== !1 && (s.forEach((e) => {
-			this.logger.debug && A.processors[e] && this.ownPostProcessors && !this.ownPostProcessors.has(e) && this.logger.once(e, "deprecate", `postProcess: '${e}' was registered with use() on another i18next instance; from v27 post-processors are per instance, so call use() with it on this instance too`);
-		}), e = A.handle(s, e, t, this.options && this.options.postProcessPassResolved ? {
+		let a = n.postProcess || this.options.postProcess, o = V(a) ? [a] : a;
+		return e != null && o?.length && n.applyPostProcessor !== !1 && (o.forEach((e) => {
+			this.logger.debug && k.processors[e] && this.ownPostProcessors && !this.ownPostProcessors.has(e) && this.logger.once(e, "deprecate", `postProcess: '${e}' was registered with use() on another i18next instance; from v27 post-processors are per instance, so call use() with it on this instance too`);
+		}), e = k.handle(o, e, t, this.options && this.options.postProcessPassResolved ? {
 			i18nResolved: {
-				...i,
+				...r,
 				usedParams: this.getUsedParamsDetails(n)
 			},
 			...n
 		} : n, this)), e;
 	}
 	resolve(e, t = {}) {
-		let n, i, a, o, s;
-		return r(e) && (e = [e]), Array.isArray(e) && (e = e.map((e) => typeof e == "function" ? j(e, {
+		let n, r, i, a, o;
+		return V(e) && (e = [e]), Array.isArray(e) && (e = e.map((e) => typeof e == "function" ? A(e, {
 			...this.options,
 			...t
 		}) : e)), e.forEach((e) => {
 			if (this.isValidLookup(n)) return;
-			let c = this.extractFromKey(e, t), l = c.key;
-			i = l;
-			let u = c.namespaces;
-			this.options.fallbackNS && (u = u.concat(this.options.fallbackNS));
-			let d = t.count !== void 0 && !r(t.count), f = d && !t.ordinal && t.count === 0, p = t.context !== void 0 && (r(t.context) || typeof t.context == "number") && t.context !== "", m = t.lngs ? t.lngs : this.languageUtils.toResolveHierarchy(t.lng || this.language, t.fallbackLng);
-			u.forEach((e) => {
-				this.isValidLookup(n) || (s = e, !this.checkedLoadedFor[`${m[0]}-${e}`] && this.utils?.hasLoadedNamespace && !this.utils?.hasLoadedNamespace(s) && (this.checkedLoadedFor[`${m[0]}-${e}`] = !0, this.logger.warn(`key "${i}" for languages "${m.join(", ")}" won't get resolved as namespace "${s}" was not yet loaded`, "This means something IS WRONG in your setup. You access the t function before i18next.init / i18next.loadNamespace / i18next.changeLanguage was done. Wait for the callback or Promise to resolve before accessing it!!!")), m.forEach((r) => {
+			let s = this.extractFromKey(e, t), c = s.key;
+			r = c;
+			let l = s.namespaces;
+			this.options.fallbackNS && (l = l.concat(this.options.fallbackNS));
+			let u = t.count !== void 0 && !V(t.count), d = u && !t.ordinal && t.count === 0, f = t.context !== void 0 && (V(t.context) || typeof t.context == "number") && t.context !== "", p = t.lngs ? t.lngs : this.languageUtils.toResolveHierarchy(t.lng || this.language, t.fallbackLng);
+			l.forEach((e) => {
+				this.isValidLookup(n) || (o = e, !this.checkedLoadedFor[`${p[0]}-${e}`] && this.utils?.hasLoadedNamespace && !this.utils?.hasLoadedNamespace(o) && (this.checkedLoadedFor[`${p[0]}-${e}`] = !0, this.logger.warn(`key "${r}" for languages "${p.join(", ")}" won't get resolved as namespace "${o}" was not yet loaded`, "This means something IS WRONG in your setup. You access the t function before i18next.init / i18next.loadNamespace / i18next.changeLanguage was done. Wait for the callback or Promise to resolve before accessing it!!!")), p.forEach((r) => {
 					if (this.isValidLookup(n)) return;
-					o = r;
-					let i = [l];
-					if (this.i18nFormat?.addLookupKeys) this.i18nFormat.addLookupKeys(i, l, r, e, t);
+					a = r;
+					let o = [c], s;
+					if (this.i18nFormat?.addLookupKeys) this.i18nFormat.addLookupKeys(o, c, r, e, t);
 					else {
 						let e;
-						d && (e = this.pluralResolver.getSuffix(r, t.count, t));
-						let n = `${this.options.pluralSeparator}zero`, a = `${this.options.pluralSeparator}ordinal${this.options.pluralSeparator}`;
-						if (d && (t.ordinal && e.startsWith(a) && i.push(l + e.replace(a, this.options.pluralSeparator)), i.push(l + e), f && i.push(l + n)), p) {
-							let r = `${l}${this.options.contextSeparator || "_"}${t.context}`;
-							i.push(r), d && (t.ordinal && e.startsWith(a) && i.push(r + e.replace(a, this.options.pluralSeparator)), i.push(r + e), f && i.push(r + n));
+						u && (e = this.pluralResolver.getSuffix(r, t.count, t));
+						let n = `${this.options.pluralSeparator}zero`, i = `${this.options.pluralSeparator}ordinal${this.options.pluralSeparator}`;
+						if (u && (t.ordinal && e.startsWith(i) && o.push(c + e.replace(i, this.options.pluralSeparator)), o.push(c + e), d && o.push(c + n)), f) {
+							let r = `${c}${this.options.contextSeparator || "_"}${t.context}`;
+							o.push(r), u && (t.ordinal && e.startsWith(i) && o.push(r + e.replace(i, this.options.pluralSeparator)), o.push(r + e), d && o.push(r + n));
 						}
 					}
-					let s;
-					for (; s = i.pop();) this.isValidLookup(n) || (a = s, n = this.getResource(r, e, s, t));
+					for (; s = o.pop();) this.isValidLookup(n) || (i = s, n = this.getResource(r, e, s, t));
 				}));
 			});
 		}), {
 			res: n,
-			usedKey: i,
-			exactUsedKey: a,
-			usedLng: o,
-			usedNS: s
+			usedKey: r,
+			exactUsedKey: i,
+			usedLng: a,
+			usedNS: o
 		};
 	}
 	isValidLookup(e) {
@@ -497,42 +491,42 @@ var M = (e) => !r(e) && typeof e != "boolean" && typeof e != "number", ie = clas
 			"joinArrays",
 			"postProcess",
 			"interpolation"
-		], n = e.replace && !r(e.replace), i = n ? e.replace : e;
-		if (n && e.count !== void 0 && (i = {
-			...i,
+		], n = e.replace && !V(e.replace), r = n ? e.replace : e;
+		if (n && e.count !== void 0 && (r = {
+			...r,
 			count: e.count
-		}), this.options.interpolation.defaultVariables && (i = {
+		}), this.options.interpolation.defaultVariables && (r = {
 			...this.options.interpolation.defaultVariables,
-			...i
+			...r
 		}), !n) {
-			i = { ...i };
-			for (let e of t) delete i[e];
+			r = { ...r };
+			for (let e of t) delete r[e];
 		}
-		return i;
+		return r;
 	}
 	static hasDefaultValue(e) {
 		for (let t in e) if (Object.prototype.hasOwnProperty.call(e, t) && t.startsWith("defaultValue") && e[t] !== void 0) return !0;
 		return !1;
 	}
-}, ae = class {
+}, ie = class {
 	constructor(e) {
-		this.options = e, this.supportedLngs = this.options.supportedLngs || !1, this.logger = O.create("languageUtils"), this.resolveHierarchyCache = {};
+		this.options = e, this.supportedLngs = this.options.supportedLngs || !1, this.logger = D.create("languageUtils"), this.resolveHierarchyCache = {};
 	}
 	clearCache() {
 		this.resolveHierarchyCache = {};
 	}
 	getScriptPartFromCode(e) {
-		if (e = E(e), !e || !e.includes("-")) return null;
+		if (!(e = T(e)) || !e.includes("-")) return null;
 		let t = e.split("-");
 		return t.length === 2 || (t.pop(), t[t.length - 1].toLowerCase() === "x") ? null : this.formatLanguageCode(t.join("-"));
 	}
 	getLanguagePartFromCode(e) {
-		if (e = E(e), !e || !e.includes("-")) return e;
+		if (!(e = T(e)) || !e.includes("-")) return e;
 		let t = e.split("-");
 		return this.formatLanguageCode(t[0]);
 	}
 	formatLanguageCode(e) {
-		if (r(e) && e.includes("-")) {
+		if (V(e) && e.includes("-")) {
 			let t;
 			try {
 				t = Intl.getCanonicalLocales(e)[0];
@@ -540,7 +534,7 @@ var M = (e) => !r(e) && typeof e != "boolean" && typeof e != "number", ie = clas
 			return t && this.options.lowerCaseLng && (t = t.toLowerCase()), t || (this.options.lowerCaseLng ? e.toLowerCase() : e);
 		}
 		let t = this.options.cleanCode || this.options.lowerCaseLng ? e.toLowerCase() : e;
-		return this.logger.debug && r(e) && this.deprecateBareCode(e, t), t;
+		return this.logger.debug && V(e) && this.deprecateBareCode(e, t), t;
 	}
 	deprecateBareCode(e, t) {
 		let n;
@@ -569,64 +563,63 @@ var M = (e) => !r(e) && typeof e != "boolean" && typeof e != "number", ie = clas
 			let r = this.getLanguagePartFromCode(e);
 			if (this.isSupportedCode(r)) return t = r;
 			t = this.options.supportedLngs.find((e) => e === r ? !0 : !e.includes("-") && !r.includes("-") ? !1 : !(!e.includes("-") || r.includes("-") || e.slice(0, e.indexOf("-")) !== r));
-		}), t ||= this.getFallbackCodes(this.options.fallbackLng)[0], t;
+		}), t ||= this.getFallbackCodes(this.options.fallbackLng)[0];
 	}
 	getFallbackCodes(e, t) {
 		if (!e) return [];
-		if (typeof e == "function" && (e = e(t)), r(e) && (e = [e]), Array.isArray(e)) return e;
+		if (typeof e == "function" && (e = e(t)), V(e) && (e = [e]), Array.isArray(e)) return e;
 		if (!t) return e.default || [];
 		let n = e[t];
-		return n ||= e[this.getScriptPartFromCode(t)], n ||= e[this.formatLanguageCode(t)], n ||= e[this.getLanguagePartFromCode(t)], n ||= e.default, n || [];
+		return n ||= e[this.getScriptPartFromCode(t)], n ||= e[this.formatLanguageCode(t)], n ||= e[this.getLanguagePartFromCode(t)], (n ||= e.default) || [];
 	}
 	toResolveHierarchy(e, t) {
-		let n = this.options.fallbackLng, i = Array.isArray(n) ? n.join("|") : n;
-		i !== this._cachedFallbackLng && (this.resolveHierarchyCache = {}, this._cachedFallbackLng = i);
-		let a = t === void 0 || t === !1 || r(t), o = t === void 0 && typeof this.options.fallbackLng == "function", s = r(e) && a && !o, c = null;
-		if (s) {
+		let n = this.options.fallbackLng, r = Array.isArray(n) ? n.join("|") : n;
+		r !== this._cachedFallbackLng && (this.resolveHierarchyCache = {}, this._cachedFallbackLng = r);
+		let i = t === void 0 || t === !1 || V(t), a = t === void 0 && typeof this.options.fallbackLng == "function", o = V(e) && i && !a, s = null;
+		if (o) {
 			let n;
-			n = t === void 0 ? "undefined" : t === !1 ? "boolean:false" : `string:${t}`, c = `${e.length}:${e}|${n}`;
+			n = t === void 0 ? "undefined" : t === !1 ? "boolean:false" : `string:${t}`, s = `${e.length}:${e}|${n}`;
 		}
-		if (c !== null) {
-			let e = this.resolveHierarchyCache[c];
+		if (s !== null) {
+			let e = this.resolveHierarchyCache[s];
 			if (e !== void 0) return e.slice();
 		}
-		let l = this.getFallbackCodes((t === !1 ? [] : t) || this.options.fallbackLng || [], e), u = [], d = (e) => {
-			e && (this.isSupportedCode(e) ? u.push(e) : this.logger.warn(`rejecting language code not found in supportedLngs: ${e}`));
+		let c = this.getFallbackCodes((t === !1 ? [] : t) || this.options.fallbackLng || [], e), l = [], u = (e) => {
+			e && (this.isSupportedCode(e) ? l.push(e) : this.logger.warn(`rejecting language code not found in supportedLngs: ${e}`));
 		};
-		return r(e) && (e.includes("-") || e.includes("_")) ? (this.options.load !== "languageOnly" && d(this.formatLanguageCode(e)), this.options.load !== "languageOnly" && this.options.load !== "currentOnly" && d(this.getScriptPartFromCode(e)), this.options.load !== "currentOnly" && d(this.getLanguagePartFromCode(e))) : r(e) && d(this.formatLanguageCode(e)), l.forEach((e) => {
+		return V(e) && (e.includes("-") || e.includes("_")) ? (this.options.load !== "languageOnly" && u(this.formatLanguageCode(e)), this.options.load !== "languageOnly" && this.options.load !== "currentOnly" && u(this.getScriptPartFromCode(e)), this.options.load !== "currentOnly" && u(this.getLanguagePartFromCode(e))) : V(e) && u(this.formatLanguageCode(e)), c.forEach((e) => {
 			let t = this.formatLanguageCode(e);
-			u.includes(t) || d(t);
-		}), c === null ? u : (this.resolveHierarchyCache[c] = u, u.slice());
+			l.includes(t) || u(t);
+		}), s === null ? l : (this.resolveHierarchyCache[s] = l, l.slice());
 	}
-}, oe = {
+}, ae = {
 	zero: 0,
 	one: 1,
 	two: 2,
 	few: 3,
 	many: 4,
 	other: 5
-}, se = {
+}, oe = {
 	select: (e) => e === 1 ? "one" : "other",
 	resolvedOptions: () => ({ pluralCategories: ["one", "other"] })
-}, ce = class {
+}, se = class {
 	constructor(e, t = {}) {
-		this.languageUtils = e, this.options = t, this.logger = O.create("pluralResolver"), this.pluralRulesCache = {};
+		this.languageUtils = e, this.options = t, this.logger = D.create("pluralResolver"), this.pluralRulesCache = {};
 	}
 	clearCache() {
 		this.pluralRulesCache = {};
 	}
 	getRule(e, t = {}) {
-		let n = E(e === "dev" ? "en" : e), r = t.ordinal ? "ordinal" : "cardinal", i = JSON.stringify({
+		let n = T(e === "dev" ? "en" : e), r = t.ordinal ? "ordinal" : "cardinal", i = JSON.stringify({
 			cleanedCode: n,
 			type: r
-		});
+		}), a;
 		if (i in this.pluralRulesCache) return this.pluralRulesCache[i];
-		let a;
 		try {
 			a = new Intl.PluralRules(n, { type: r });
 		} catch {
-			if (typeof Intl > "u") return this.logger.error("No Intl support, please use an Intl polyfill!"), se;
-			if (!e.match(/-|_/)) return se;
+			if (typeof Intl > "u") return this.logger.error("No Intl support, please use an Intl polyfill!"), oe;
+			if (!e.match(/-|_/)) return oe;
 			let n = this.languageUtils.getLanguagePartFromCode(e);
 			a = this.getRule(n, t);
 		}
@@ -634,29 +627,29 @@ var M = (e) => !r(e) && typeof e != "boolean" && typeof e != "number", ie = clas
 	}
 	needsPlural(e, t = {}) {
 		let n = this.getRule(e, t);
-		return n ||= this.getRule("dev", t), n?.resolvedOptions().pluralCategories.length > 1;
+		return (n ||= this.getRule("dev", t))?.resolvedOptions().pluralCategories.length > 1;
 	}
 	getPluralFormsOfKey(e, t, n = {}) {
 		return this.getSuffixes(e, n).map((e) => `${t}${e}`);
 	}
 	getSuffixes(e, t = {}) {
 		let n = this.getRule(e, t);
-		return n ||= this.getRule("dev", t), n ? n.resolvedOptions().pluralCategories.sort((e, t) => oe[e] - oe[t]).map((e) => `${this.options.prepend}${t.ordinal ? `ordinal${this.options.prepend}` : ""}${e}`) : [];
+		return (n ||= this.getRule("dev", t)) ? n.resolvedOptions().pluralCategories.sort((e, t) => ae[e] - ae[t]).map((e) => `${this.options.prepend}${t.ordinal ? `ordinal${this.options.prepend}` : ""}${e}`) : [];
 	}
 	getSuffix(e, t, n = {}) {
 		let r = this.getRule(e, n);
 		return r ? `${this.options.prepend}${n.ordinal ? `ordinal${this.options.prepend}` : ""}${r.select(t)}` : (this.logger.warn(`no plural rule found for: ${e}`), this.getSuffix("dev", t, n));
 	}
-}, le = (e, t, n, i = ".", a = !0) => {
-	let o = g(e, t, n);
-	return o == null && a && r(n) && (o = T(e, n, i), o === void 0 && (o = T(t, n, i))), o;
-}, ue = class {
+}, ce = (e, t, n, r = ".", i = !0) => {
+	let a = h(e, t, n);
+	return a == null && i && V(n) && (a = w(e, n, r)) === void 0 && (a = w(t, n, r)), a;
+}, le = class {
 	constructor(e = {}) {
-		this.logger = O.create("interpolator"), this.options = e, this.format = e?.interpolation?.format || ((e) => e), this.init(e);
+		this.logger = D.create("interpolator"), this.options = e, this.format = e?.interpolation?.format || ((e) => e), this.init(e);
 	}
 	init(e = {}) {
 		e.interpolation ||= { escapeValue: !0 };
-		let { escape: t, escapeValue: n, useRawValueToEscape: r, prefix: i, prefixEscaped: a, suffix: o, suffixEscaped: s, formatSeparator: c, unescapeSuffix: l, unescapePrefix: u, nestingPrefix: d, nestingPrefixEscaped: f, nestingSuffix: p, nestingSuffixEscaped: m, nestingOptionsSeparator: h, maxReplaces: g, alwaysFormat: _ } = e.interpolation;
+		let { escape: t, escapeValue: n, useRawValueToEscape: r, prefix: i, prefixEscaped: a, suffix: o, suffixEscaped: s, formatSeparator: c, unescapeSuffix: l, unescapePrefix: u, nestingPrefix: d, nestingPrefixEscaped: f, nestingSuffix: p, nestingSuffixEscaped: m, nestingOptionsSeparator: h, maxReplaces: g, alwaysFormat: v } = e.interpolation;
 		if (a || s || f || m) {
 			let e = Object.entries({
 				prefixEscaped: a,
@@ -666,7 +659,7 @@ var M = (e) => !r(e) && typeof e != "boolean" && typeof e != "number", ie = clas
 			}).filter(([, e]) => e).map(([e]) => e);
 			this.logger.once(e.join(), "deprecate", `interpolation.${e.join(", interpolation.")}: the regex-escaped delimiter options are removed in v27; pass the literal delimiters as prefix, suffix, nestingPrefix and nestingSuffix`);
 		}
-		this.escape = t === void 0 ? b : t, this.escapeValue = n === void 0 || n, this.useRawValueToEscape = r !== void 0 && r, this.prefix = i ? v(i) : a || "{{", this.suffix = o ? v(o) : s || "}}", this.formatSeparator = c || ",", this.unescapePrefix = l ? "" : u ? v(u) : "-", this.unescapeSuffix = this.unescapePrefix ? "" : l ? v(l) : "", this.nestingPrefix = d ? v(d) : f || v("$t("), this.nestingSuffix = p ? v(p) : m || v(")"), this.nestingOptionsSeparator = h || ",", this.maxReplaces = g || 1e3, this.alwaysFormat = _ !== void 0 && _, this.resetRegExp();
+		this.escape = t === void 0 ? y : t, this.escapeValue = n === void 0 || n, this.useRawValueToEscape = r !== void 0 && r, this.prefix = i ? _(i) : a || "{{", this.suffix = o ? _(o) : s || "}}", this.formatSeparator = c || ",", this.unescapePrefix = l ? "" : u ? _(u) : "-", this.unescapeSuffix = this.unescapePrefix ? "" : l ? _(l) : "", this.nestingPrefix = d ? _(d) : f || _("$t("), this.nestingSuffix = p ? _(p) : m || _(")"), this.nestingOptionsSeparator = h || ",", this.maxReplaces = g || 1e3, this.alwaysFormat = v !== void 0 && v, this.resetRegExp();
 	}
 	reset() {
 		this.options && this.init(this.options);
@@ -675,85 +668,85 @@ var M = (e) => !r(e) && typeof e != "boolean" && typeof e != "number", ie = clas
 		let e = (e, t) => e?.source === t ? (e.lastIndex = 0, e) : new RegExp(t, "g");
 		this.regexp = e(this.regexp, `${this.prefix}(.+?)${this.suffix}`), this.regexpUnescape = e(this.regexpUnescape, `${this.prefix}${this.unescapePrefix}(.+?)${this.unescapeSuffix}${this.suffix}`), this.nestingRegexp = e(this.nestingRegexp, `${this.nestingPrefix}((?:[^()"']|"[^"]*"|'[^']*'|\\((?:[^()"']|"[^"]*"|'[^']*')*\\))*?)${this.nestingSuffix}`);
 	}
-	interpolate(e, t, n, i) {
-		let o, s, c, l = e, u = this.options && this.options.interpolation && this.options.interpolation.defaultVariables || {}, d = (e) => {
+	interpolate(e, t, n, r) {
+		let i, o, s, c = e, l = this.options && this.options.interpolation && this.options.interpolation.defaultVariables || {}, u = (e) => {
 			if (!e.includes(this.formatSeparator)) {
-				let r = le(t, u, e, this.options.keySeparator, this.options.ignoreJSONStructure);
-				return this.alwaysFormat ? this.format(r, void 0, n, {
-					...i,
+				let i = ce(t, l, e, this.options.keySeparator, this.options.ignoreJSONStructure);
+				return this.alwaysFormat ? this.format(i, void 0, n, {
+					...r,
 					...t,
 					interpolationkey: e
-				}) : r;
+				}) : i;
 			}
-			let r = e.split(this.formatSeparator), a = r.shift().trim(), o = r.join(this.formatSeparator).trim();
-			return this.format(le(t, u, a, this.options.keySeparator, this.options.ignoreJSONStructure), o, n, {
-				...i,
+			let i = e.split(this.formatSeparator), a = i.shift().trim(), o = i.join(this.formatSeparator).trim();
+			return this.format(ce(t, l, a, this.options.keySeparator, this.options.ignoreJSONStructure), o, n, {
+				...r,
 				...t,
 				interpolationkey: a
 			});
 		};
 		this.resetRegExp(), !this.escapeValue && typeof e == "string" && /\$t\([^)]*\{[^}]*\{\{/.test(e) && this.logger.warn("nesting options string contains interpolated variables with escapeValue: false — if any of those values are attacker-controlled they can inject additional nesting options (e.g. redirect lng/ns). Sanitise untrusted input before passing it to t(), or keep escapeValue: true.");
-		let f = i?.missingInterpolationHandler || this.options.missingInterpolationHandler, p = i?.interpolation?.skipOnVariables === void 0 ? this.options.interpolation.skipOnVariables : i.interpolation.skipOnVariables, m = [{
+		let d = r?.missingInterpolationHandler || this.options.missingInterpolationHandler, f = r?.interpolation?.skipOnVariables === void 0 ? this.options.interpolation.skipOnVariables : r.interpolation.skipOnVariables, p = [{
 			regex: this.regexpUnescape,
 			safeValue: (e) => e
 		}, {
 			regex: this.regexp,
-			safeValue: (e) => this.escapeValue ? (this.escape === b && this.options?.interpolation?.escapeValue !== !1 && r(e) && e.includes("/") && this.logger.once("/", "deprecate", "escapeValue renders '/' in a value as '&#x2F;' today; from v27 the default escape leaves '/' as it is"), this.escape(e)) : e
-		}], h = [], g = 0;
-		return m.forEach((t) => {
-			for (c = 0; o = t.regex.exec(e);) {
-				let n = o.index - g, u = h.find(([e, t]) => n >= e && n < t);
-				if (u) {
-					t.regex.lastIndex = u[1] + g;
+			safeValue: (e) => this.escapeValue ? (this.escape === y && this.options?.interpolation?.escapeValue !== !1 && V(e) && e.includes("/") && this.logger.once("/", "deprecate", "escapeValue renders '/' in a value as '&#x2F;' today; from v27 the default escape leaves '/' as it is"), this.escape(e)) : e
+		}], m = [], h = 0;
+		return p.forEach((t) => {
+			for (s = 0; i = t.regex.exec(e);) {
+				let n = i.index - h, l = m.find(([e, t]) => n >= e && n < t);
+				if (l) {
+					t.regex.lastIndex = l[1] + h;
 					continue;
 				}
-				let m = o[1].trim();
-				if (s = d(m), s === void 0) {
-					if (typeof f == "function") {
-						let t = f(e, o, i);
-						s = r(t) ? t : "";
-					} else if (i && Object.prototype.hasOwnProperty.call(i, m)) s = "";
-					else if (p) {
-						this.logger.debug && this.logger.once(`${l}\u0000${o[0]}`, "warn", `missed to pass in variable ${m} for interpolating ${l}`), s = o[0];
+				let p = i[1].trim();
+				if ((o = u(p)) === void 0) {
+					if (typeof d == "function") {
+						let t = d(e, i, r);
+						o = V(t) ? t : "";
+					} else if (r && Object.prototype.hasOwnProperty.call(r, p)) o = "";
+					else if (f) {
+						this.logger.debug && this.logger.once(`${c}\0${i[0]}`, "warn", `missed to pass in variable ${p} for interpolating ${c}`), o = i[0];
 						continue;
-					} else this.logger.warn(`missed to pass in variable ${m} for interpolating ${e}`), s = "";
-				} else !r(s) && !this.useRawValueToEscape && (s = a(s));
-				let _ = a(t.safeValue(s));
-				if (e = e.slice(0, o.index) + _ + e.slice(o.index + o[0].length), p ? (t.regex === this.regexpUnescape ? h.push([o.index, o.index + _.length]) : g += _.length - o[0].length, t.regex.lastIndex += _.length, t.regex.lastIndex -= o[0].length) : t.regex.lastIndex = 0, c++, c >= this.maxReplaces) break;
+					} else this.logger.warn(`missed to pass in variable ${p} for interpolating ${e}`), o = "";
+				} else !V(o) && !this.useRawValueToEscape && (o = a(o));
+				let g = a(t.safeValue(o));
+				if (e = e.slice(0, i.index) + g + e.slice(i.index + i[0].length), f ? (t.regex === this.regexpUnescape ? m.push([i.index, i.index + g.length]) : h += g.length - i[0].length, t.regex.lastIndex += g.length, t.regex.lastIndex -= i[0].length) : t.regex.lastIndex = 0, ++s >= this.maxReplaces) break;
 			}
 		}), e;
 	}
 	nest(e, t, n = {}) {
-		let i, o, s, c = (e, t) => {
+		let r, i, o, s = (e, t) => {
 			let n = this.nestingOptionsSeparator;
 			if (!e.includes(n)) return e;
-			let r = e.split(RegExp(`${v(n)}[ ]*{`)), i = `{${r[1]}`;
-			e = r[0], i = this.interpolate(i, s);
-			let a = i.match(/'/g), o = i.match(/"/g);
-			((a?.length ?? 0) % 2 == 0 && !o || (o?.length ?? 0) % 2 != 0) && (i = i.replace(/'/g, "\""));
+			let r = e.split(RegExp(`${_(n)}[ ]*{`)), i = `{${r[1]}`;
+			e = r[0], i = this.interpolate(i, o);
+			let a = i.match(/'/g), s = i.match(/"/g);
+			((a?.length ?? 0) % 2 == 0 && !s || (s?.length ?? 0) % 2 != 0) && (i = i.replace(/'/g, "\""));
 			try {
-				s = JSON.parse(i), t && (s = {
+				o = JSON.parse(i), t && (o = {
 					...t,
-					...s
+					...o
 				});
 			} catch (t) {
 				return this.logger.warn(`failed parsing options string in nesting for key ${e}`, t), `${e}${n}${i}`;
 			}
-			return s.defaultValue && s.defaultValue.includes(this.prefix) && delete s.defaultValue, e;
-		}, l = new RegExp(this.nestingRegexp), u = "", d = 0;
-		for (; i = l.exec(e);) {
-			let f = [];
-			s = { ...n }, s = s.replace && !r(s.replace) ? s.replace : s, s.applyPostProcessor = !1, delete s.defaultValue;
-			let p = /{.*}/s.test(i[1]) ? i[1].lastIndexOf("}") + 1 : i[1].indexOf(this.formatSeparator);
-			if (p !== -1 && (f = i[1].slice(p).split(this.formatSeparator).map((e) => e.trim()).filter(Boolean), i[1] = i[1].slice(0, p)), o = t(c.call(this, i[1].trim(), s), s), o && i[0] === e && !r(o)) return o;
-			r(o) || (o = a(o)), o ||= (this.logger.warn(`missed to resolve ${i[1]} for nesting ${e}`), ""), f.length && (o = f.reduce((e, t) => this.format(e, t, n.lng, {
+			return o.defaultValue && o.defaultValue.includes(this.prefix) && delete o.defaultValue, e;
+		}, c = new RegExp(this.nestingRegexp), l = "", u = 0;
+		for (; r = c.exec(e);) {
+			let d = [];
+			o = { ...n }, o = o.replace && !V(o.replace) ? o.replace : o, o.applyPostProcessor = !1, delete o.defaultValue;
+			let f = /{.*}/s.test(r[1]) ? r[1].lastIndexOf("}") + 1 : r[1].indexOf(this.formatSeparator);
+			if (f !== -1 && (d = r[1].slice(f).split(this.formatSeparator).map((e) => e.trim()).filter(Boolean), r[1] = r[1].slice(0, f)), (i = t(s.call(this, r[1].trim(), o), o)) && r[0] === e && !V(i)) return i;
+			V(i) || (i = a(i)), i ||= (this.logger.warn(`missed to resolve ${r[1]} for nesting ${e}`), ""), d.length && (i = d.reduce((e, t) => this.format(e, t, n.lng, {
 				...n,
-				interpolationkey: i[1].trim()
-			}), o.trim())), u += e.slice(d, i.index) + a(o), d = l.lastIndex, this.regexp.lastIndex = 0;
+				interpolationkey: r[1].trim()
+			}), i.trim())), l += e.slice(u, r.index) + a(i), u = c.lastIndex, this.regexp.lastIndex = 0;
 		}
-		return d ? u + e.slice(d) : e;
+		return u ? l + e.slice(u) : e;
 	}
-}, de = (e) => {
+}, ue = (e) => {
 	let t = e.toLowerCase().trim(), n = {};
 	if (e.includes("(")) {
 		let r = e.split("(");
@@ -770,30 +763,29 @@ var M = (e) => !r(e) && typeof e != "boolean" && typeof e != "number", ie = clas
 		formatName: t,
 		formatOptions: n
 	};
-}, fe = (e) => {
+}, de = (e) => {
 	let t = {};
 	return (n, r, i) => {
-		let a = i;
+		let a = i, o;
 		i && i.interpolationkey && i.formatParams && i.formatParams[i.interpolationkey] && i[i.interpolationkey] && (a = {
 			...a,
 			[i.interpolationkey]: void 0
 		});
-		let o;
 		try {
 			o = r + JSON.stringify(a);
 		} catch {
-			return e(E(r), i)(n);
+			return e(T(r), i)(n);
 		}
 		let s = t[o];
-		return s || (s = e(E(r), i), t[o] = s), s(n);
+		return s || (s = e(T(r), i), t[o] = s), s(n);
 	};
-}, pe = (e) => (t, n, r) => e(E(n), r)(t), me = class {
+}, et = (e) => (t, n, r) => e(T(n), r)(t), tt = class {
 	constructor(e = {}) {
-		this.logger = O.create("formatter"), this.options = e, this.init(e);
+		this.logger = D.create("formatter"), this.options = e, this.init(e);
 	}
 	init(e, t = { interpolation: {} }) {
 		this.formatSeparator = t.interpolation.formatSeparator || ",";
-		let n = t.cacheInBuiltFormats ? fe : pe;
+		let n = t.cacheInBuiltFormats ? de : et;
 		this.formats = {
 			number: n((e, t) => {
 				let n = new Intl.NumberFormat(e, { ...t });
@@ -824,7 +816,7 @@ var M = (e) => !r(e) && typeof e != "boolean" && typeof e != "number", ie = clas
 		this.formats[e.toLowerCase().trim()] = t;
 	}
 	addCached(e, t) {
-		this.formats[e.toLowerCase().trim()] = fe(t);
+		this.formats[e.toLowerCase().trim()] = de(t);
 	}
 	format(e, t, n, r = {}) {
 		if (!t || e == null) return e;
@@ -835,7 +827,7 @@ var M = (e) => !r(e) && typeof e != "boolean" && typeof e != "number", ie = clas
 			a.push(t);
 		}
 		return a.reduce((e, t) => {
-			let { formatName: i, formatOptions: a } = de(t);
+			let { formatName: i, formatOptions: a } = ue(t);
 			if (this.formats[i]) {
 				let t = e;
 				try {
@@ -853,11 +845,11 @@ var M = (e) => !r(e) && typeof e != "boolean" && typeof e != "number", ie = clas
 			return this.logger.warn(`there was no format function for ${i}`), e;
 		}, e);
 	}
-}, he = (e, t) => {
+}, nt = (e, t) => {
 	e.pending[t] !== void 0 && (delete e.pending[t], e.pendingCount--);
-}, ge = class extends k {
+}, rt = class extends O {
 	constructor(e, t, n, r = {}) {
-		super(), this.backend = e, this.store = t, this.services = n, this.languageUtils = n.languageUtils, this.options = r, this.logger = O.create("backendConnector"), this.waitingReads = [], this.maxParallelReads = r.maxParallelReads || 10, this.readingCalls = 0, this.maxRetries = r.maxRetries >= 0 ? r.maxRetries : 5, this.retryTimeout = r.retryTimeout >= 1 ? r.retryTimeout : 350, this.state = {}, this.queue = [], this.backend?.init?.(n, r.backend, r), this.callbackApi = s(this.backend), this.backend && this.callbackApi === void 0 && (this.backend.read || this.backend.create) && this.logger.deprecate("backend: set callbackApi to declare the calling convention (true: read(language, namespace, callback) and create(languages, namespace, key, fallbackValue, callback, options); false: both return a promise or a value); guessing it from the number of parameters is deprecated");
+		super(), this.backend = e, this.store = t, this.services = n, this.languageUtils = n.languageUtils, this.options = r, this.logger = D.create("backendConnector"), this.waitingReads = [], this.maxParallelReads = r.maxParallelReads || 10, this.readingCalls = 0, this.maxRetries = r.maxRetries >= 0 ? r.maxRetries : 5, this.retryTimeout = r.retryTimeout >= 1 ? r.retryTimeout : 350, this.state = {}, this.queue = [], this.backend?.init?.(n, r.backend, r), this.callbackApi = o(this.backend), this.backend && this.callbackApi === void 0 && (this.backend.read || this.backend.create) && this.logger.deprecate("backend: set callbackApi to declare the calling convention (true: read(language, namespace, callback) and create(languages, namespace, key, fallbackValue, callback, options); false: both return a promise or a value); guessing it from the number of parameters is deprecated");
 	}
 	queueLoad(e, t, n, r) {
 		let i = {}, a = {}, o = {}, s = {};
@@ -885,7 +877,7 @@ var M = (e) => !r(e) && typeof e != "boolean" && typeof e != "number", ie = clas
 		t && this.emit("failedLoading", i, a, t), !t && n && this.store.addResourceBundle(i, a, n, void 0, void 0, { skipCopy: !0 }), this.state[e] = t ? -1 : 2, t && n && (this.state[e] = 0);
 		let o = {};
 		this.queue.forEach((n) => {
-			m(n.loaded, [i], a), he(n, e), t && n.errors.push(t), n.pendingCount === 0 && !n.done && (Object.keys(n.loaded).forEach((e) => {
+			p(n.loaded, [i], a), nt(n, e), t && n.errors.push(t), n.pendingCount === 0 && !n.done && (Object.keys(n.loaded).forEach((e) => {
 				o[e] || (o[e] = {});
 				let t = n.loaded[e];
 				t.length && t.forEach((t) => {
@@ -925,12 +917,12 @@ var M = (e) => !r(e) && typeof e != "boolean" && typeof e != "number", ie = clas
 		}
 		else return s(e, t, o);
 	}
-	prepareLoading(e, t, n = {}, i) {
-		if (!this.backend) return this.logger.warn("No backend was added via i18next.use. Will not load resources."), i && i();
-		r(e) && (e = this.languageUtils.toResolveHierarchy(e)), r(t) && (t = [t]);
-		let a = this.queueLoad(e, t, n, i);
-		if (!a.toLoad.length) return a.pending.length || i(), null;
-		a.toLoad.forEach((e) => {
+	prepareLoading(e, t, n = {}, r) {
+		if (!this.backend) return this.logger.warn("No backend was added via i18next.use. Will not load resources."), r && r();
+		V(e) && (e = this.languageUtils.toResolveHierarchy(e)), V(t) && (t = [t]);
+		let i = this.queueLoad(e, t, n, r);
+		if (!i.toLoad.length) return i.pending.length || r(), null;
+		i.toLoad.forEach((e) => {
 			this.loadOne(e);
 		});
 	}
@@ -960,7 +952,7 @@ var M = (e) => !r(e) && typeof e != "boolean" && typeof e != "number", ie = clas
 				}, c = this.backend.create.bind(this.backend);
 				if (this.callbackApi === !1 || this.callbackApi === void 0 && c.length < 6) try {
 					let i;
-					i = this.callbackApi === !1 || c.length === 5 ? c(e, t, n, r, s) : c(e, t, n, r), i && typeof i.then == "function" ? i.then((e) => o(null, e)).catch(o) : o(null, i);
+					(i = this.callbackApi === !1 || c.length === 5 ? c(e, t, n, r, s) : c(e, t, n, r)) && typeof i.then == "function" ? i.then((e) => o(null, e)).catch(o) : o(null, i);
 				} catch (e) {
 					o(e);
 				}
@@ -969,7 +961,7 @@ var M = (e) => !r(e) && typeof e != "boolean" && typeof e != "number", ie = clas
 			e && e[0] && this.store.addResource(e[0], t, n, r);
 		}
 	}
-}, N = () => ({
+}, M = () => ({
 	debug: !1,
 	initAsync: !0,
 	ns: ["translation"],
@@ -1004,7 +996,7 @@ var M = (e) => !r(e) && typeof e != "boolean" && typeof e != "number", ie = clas
 	appendNamespaceToCIMode: !1,
 	overloadTranslationOptionHandler: (e) => {
 		let t = {};
-		if (typeof e[1] == "object" && (t = e[1]), r(e[1]) && (t.defaultValue = e[1]), r(e[2]) && (t.tDescription = e[2]), typeof e[2] == "object" || typeof e[3] == "object") {
+		if (typeof e[1] == "object" && (t = e[1]), V(e[1]) && (t.defaultValue = e[1]), V(e[2]) && (t.tDescription = e[2]), typeof e[2] == "object" || typeof e[3] == "object") {
 			let n = e[3] || e[2];
 			Object.keys(n).forEach((e) => {
 				t[e] = n[e];
@@ -1025,13 +1017,13 @@ var M = (e) => !r(e) && typeof e != "boolean" && typeof e != "number", ie = clas
 		skipOnVariables: !0
 	},
 	cacheInBuiltFormats: !0
-}), _e = (e) => (r(e.ns) && (e.ns = [e.ns]), r(e.fallbackLng) && (e.fallbackLng = [e.fallbackLng]), r(e.fallbackNS) && (e.fallbackNS = [e.fallbackNS]), e.supportedLngs && !e.supportedLngs.includes("cimode") && (e.supportedLngs = e.supportedLngs.concat(["cimode"])), e), P = () => {}, F, ve = (e) => {
+}), it = (e) => (V(e.ns) && (e.ns = [e.ns]), V(e.fallbackLng) && (e.fallbackLng = [e.fallbackLng]), V(e.fallbackNS) && (e.fallbackNS = [e.fallbackNS]), e.supportedLngs && !e.supportedLngs.includes("cimode") && (e.supportedLngs = e.supportedLngs.concat(["cimode"])), e), N = () => {}, P, at = (e) => {
 	Object.getOwnPropertyNames(Object.getPrototypeOf(e)).forEach((t) => {
 		typeof e[t] == "function" && (e[t] = e[t].bind(e));
 	});
-}, I = class e extends k {
+}, F = class e extends O {
 	constructor(e = {}, t) {
-		if (super(), this.options = _e(e), this.services = { ownPostProcessors: /* @__PURE__ */ new Set() }, this.logger = O, this.modules = { external: [] }, ve(this), t && !this.isInitialized && !e.isClone) {
+		if (super(), this.options = it(e), this.services = { ownPostProcessors: /* @__PURE__ */ new Set() }, this.logger = D, this.modules = { external: [] }, at(this), t && !this.isInitialized && !e.isClone) {
 			if (!this.options.initAsync) return this.init(e, t), this;
 			setTimeout(() => {
 				this.init(e, t);
@@ -1039,36 +1031,36 @@ var M = (e) => !r(e) && typeof e != "boolean" && typeof e != "number", ie = clas
 		}
 	}
 	init(e = {}, t) {
-		this.isInitializing = !0, typeof e == "function" && (t = e, e = {}), e.defaultNS == null && e.ns && (r(e.ns) ? e.defaultNS = e.ns : e.ns.includes("translation") || (e.defaultNS = e.ns[0]));
-		let n = e.fallbackLng === void 0 && this.options.fallbackLng === void 0, a = N();
+		this.isInitializing = !0, typeof e == "function" && (t = e, e = {}), e.defaultNS == null && e.ns && (V(e.ns) ? e.defaultNS = e.ns : e.ns.includes("translation") || (e.defaultNS = e.ns[0]));
+		let n = e.fallbackLng === void 0 && this.options.fallbackLng === void 0, r = M();
 		this.options = {
-			...a,
+			...r,
 			...this.options,
-			..._e(e)
+			...it(e)
 		}, this.options.interpolation = {
-			...a.interpolation,
+			...r.interpolation,
 			...this.options.interpolation
-		}, e.keySeparator !== void 0 && (this.options.userDefinedKeySeparator = e.keySeparator), e.nsSeparator !== void 0 && (this.options.userDefinedNsSeparator = e.nsSeparator), typeof this.options.overloadTranslationOptionHandler != "function" && (this.options.overloadTranslationOptionHandler = a.overloadTranslationOptionHandler);
-		let o = (e) => e ? typeof e == "function" ? new e() : e : null;
+		}, e.keySeparator !== void 0 && (this.options.userDefinedKeySeparator = e.keySeparator), e.nsSeparator !== void 0 && (this.options.userDefinedNsSeparator = e.nsSeparator), typeof this.options.overloadTranslationOptionHandler != "function" && (this.options.overloadTranslationOptionHandler = r.overloadTranslationOptionHandler);
+		let a = (e) => e ? typeof e == "function" ? new e() : e : null;
 		if (!this.options.isClone) {
-			F && F !== this && F.modules.logger !== this.modules.logger && O.deprecate("init: this init() replaces the logger another i18next instance set with use(), as the logger is shared in v26; from v27 each instance keeps its own logger"), F = this.modules.logger ? this : void 0, this.modules.logger ? O.init(o(this.modules.logger), this.options) : O.init(null, this.options), this.pendingWarnings?.forEach((e) => this.logger.warn(e)), this.pendingWarnings = void 0;
+			P && P !== this && P.modules.logger !== this.modules.logger && D.deprecate("init: this init() replaces the logger another i18next instance set with use(), as the logger is shared in v26; from v27 each instance keeps its own logger"), P = this.modules.logger ? this : void 0, this.modules.logger ? D.init(a(this.modules.logger), this.options) : D.init(null, this.options), this.pendingWarnings?.forEach((e) => this.logger.warn(e)), this.pendingWarnings = void 0;
 			let e;
-			e = this.modules.formatter ? this.modules.formatter : me;
-			let t = new ae(this.options);
+			e = this.modules.formatter ? this.modules.formatter : tt;
+			let t = new ie(this.options);
 			this.store = new te(this.options.resources, this.options);
 			let r = this.services;
-			r.logger = O, r.resourceStore = this.store, r.languageUtils = t, r.pluralResolver = new ce(t, { prepend: this.options.pluralSeparator }), e && (r.formatter = o(e), r.formatter.init && r.formatter.init(r, this.options), this.options.interpolation.format = r.formatter.format.bind(r.formatter)), r.interpolator = new ue(this.options), r.utils = {
+			r.logger = D, r.resourceStore = this.store, r.languageUtils = t, r.pluralResolver = new se(t, { prepend: this.options.pluralSeparator }), e && (r.formatter = a(e), r.formatter.init && r.formatter.init(r, this.options), this.options.interpolation.format = r.formatter.format.bind(r.formatter)), r.interpolator = new le(this.options), r.utils = {
 				hasLoadedNamespace: this.hasLoadedNamespace.bind(this),
 				reloadResources: this.reloadResources.bind(this)
-			}, r.backendConnector = new ge(o(this.modules.backend), r.resourceStore, r, this.options), r.backendConnector.devIsDefaultFallback = n, r.backendConnector.on("*", (e, ...t) => {
+			}, r.backendConnector = new rt(a(this.modules.backend), r.resourceStore, r, this.options), r.backendConnector.devIsDefaultFallback = n, r.backendConnector.on("*", (e, ...t) => {
 				this.emit(e, ...t);
-			}), this.modules.languageDetector && (r.languageDetector = o(this.modules.languageDetector), r.languageDetector.init && r.languageDetector.init(r, this.options.detection, this.options), r.languageDetector.async && s(r.languageDetector) === void 0 && this.logger.deprecate("languageDetector: set callbackApi to declare how the async detect() answers (true: detect(callback); false: detect() returns a promise); guessing it from the number of parameters is deprecated")), this.modules.i18nFormat && (r.i18nFormat = o(this.modules.i18nFormat), r.i18nFormat.init && r.i18nFormat.init(this)), this.translator = new ie(this.services, this.options), this.translator.on("*", (e, ...t) => {
+			}), this.modules.languageDetector && (r.languageDetector = a(this.modules.languageDetector), r.languageDetector.init && r.languageDetector.init(r, this.options.detection, this.options), r.languageDetector.async && o(r.languageDetector) === void 0 && this.logger.deprecate("languageDetector: set callbackApi to declare how the async detect() answers (true: detect(callback); false: detect() returns a promise); guessing it from the number of parameters is deprecated")), this.modules.i18nFormat && (r.i18nFormat = a(this.modules.i18nFormat), r.i18nFormat.init && r.i18nFormat.init(this)), this.translator = new re(this.services, this.options), this.translator.on("*", (e, ...t) => {
 				this.emit(e, ...t);
 			}), this.modules.external.forEach((e) => {
 				e.init && e.init(this);
 			});
 		}
-		if (this.format = this.options.interpolation.format, t ||= P, this.options.fallbackLng && !this.services.languageDetector && !this.options.lng) {
+		if (this.format = this.options.interpolation.format, t ||= N, this.options.fallbackLng && !this.services.languageDetector && !this.options.lng) {
 			let e = this.services.languageUtils.getFallbackCodes(this.options.fallbackLng);
 			e.length > 0 && e[0] !== "dev" && (this.options.lng = e[0]);
 		}
@@ -1087,25 +1079,25 @@ var M = (e) => !r(e) && typeof e != "boolean" && typeof e != "number", ie = clas
 		].forEach((e) => {
 			this[e] = (...t) => (this.store[e](...t), this);
 		});
-		let c = i(), l = () => {
+		let s = i(), c = () => {
 			let e = (e, n) => {
-				this.isInitializing = !1, this.isInitialized && !this.initializedStoreOnce && this.logger.warn("init: i18next is already initialized. You should call init just once!"), this.isInitialized = !0, this.options.isClone || this.logger.log("initialized", this.options), this.emit("initialized", this.options), c.resolve(n), t(e, n);
+				this.isInitializing = !1, this.isInitialized && !this.initializedStoreOnce && this.logger.warn("init: i18next is already initialized. You should call init just once!"), this.isInitialized = !0, this.options.isClone || this.logger.log("initialized", this.options), this.emit("initialized", this.options), s.resolve(n), t(e, n);
 			};
 			if ((this.languages || this.isLanguageChangingTo) && !this.isInitialized) return e(null, this.t.bind(this));
 			this.changeLanguage(this.options.lng, e);
 		};
-		return this.options.resources || !this.options.initAsync ? l() : setTimeout(l, 0), c;
+		return this.options.resources || !this.options.initAsync ? c() : setTimeout(c, 0), s;
 	}
-	loadResources(e, t = P) {
-		let n = t, i = r(e) ? e : this.language;
+	loadResources(e, t = N) {
+		let n = t, r = V(e) ? e : this.language;
 		if (typeof e == "function" && (n = e), !this.options.resources || this.options.partialBundledLanguages) {
-			if (i?.toLowerCase() === "cimode" && (!this.options.preload || this.options.preload.length === 0)) return n();
+			if (r?.toLowerCase() === "cimode" && (!this.options.preload || this.options.preload.length === 0)) return n();
 			let e = [], t = (t) => {
 				t && t !== "cimode" && this.services.languageUtils.toResolveHierarchy(t).forEach((t) => {
 					t !== "cimode" && (e.includes(t) || e.push(t));
 				});
 			};
-			i ? t(i) : this.services.languageUtils.getFallbackCodes(this.options.fallbackLng).forEach((e) => t(e)), this.options.preload?.forEach?.((e) => t(e)), this.services.backendConnector.load(e, this.options.ns, (e) => {
+			r ? t(r) : this.services.languageUtils.getFallbackCodes(this.options.fallbackLng).forEach((e) => t(e)), this.options.preload?.forEach?.((e) => t(e)), this.services.backendConnector.load(e, this.options.ns, (e) => {
 				!e && !this.resolvedLanguage && this.language && this.setResolvedLanguage(this.language), n(e);
 			});
 		} else n(null);
@@ -1116,7 +1108,7 @@ var M = (e) => !r(e) && typeof e != "boolean" && typeof e != "number", ie = clas
 			let t = Object.keys(this.services.backendConnector.state).map((e) => e.split("|")[0]);
 			e = [.../* @__PURE__ */ new Set([...this.languages || [], ...t])].filter((e) => e !== "cimode");
 		}
-		return t ||= this.options.ns, n ||= P, this.services.backendConnector.reload(e, t, (e) => {
+		return t ||= this.options.ns, n ||= N, this.services.backendConnector.reload(e, t, (e) => {
 			r.resolve(), n(e);
 		}), r;
 	}
@@ -1130,14 +1122,14 @@ var M = (e) => !r(e) && typeof e != "boolean" && typeof e != "number", ie = clas
 			}
 			this.modules[t] = e;
 		};
-		return e.type === "backend" && t("backend"), (e.type === "logger" || e.log && e.warn && e.error) && (this.modules.logger = e), e.type === "languageDetector" && t("languageDetector"), e.type === "i18nFormat" && t("i18nFormat"), e.type === "postProcessor" && (A.addPostProcessor(e), this.services.ownPostProcessors?.add(e.name)), e.type === "formatter" && t("formatter"), e.type === "3rdParty" && this.modules.external.push(e), this;
+		return e.type === "backend" && t("backend"), (e.type === "logger" || e.log && e.warn && e.error) && (this.modules.logger = e), e.type === "languageDetector" && t("languageDetector"), e.type === "i18nFormat" && t("i18nFormat"), e.type === "postProcessor" && (k.addPostProcessor(e), this.services.ownPostProcessors?.add(e.name)), e.type === "formatter" && t("formatter"), e.type === "3rdParty" && this.modules.external.push(e), this;
 	}
 	hydrate(e, t) {
-		return this.options.isClone ? this : this.services.resourceStore ? (e && !this.initializedStoreOnce && (this.services.resourceStore.data = e, Object.values(e).forEach((e) => {
+		return this.options.isClone || (this.services.resourceStore ? (e && !this.initializedStoreOnce && (this.services.resourceStore.data = e, Object.values(e).forEach((e) => {
 			Object.keys(e).forEach((e) => {
 				this.options.ns.includes(e) || this.options.ns.push(e);
 			});
-		}), this.initializedStoreOnce = !0, this.isInitialized = !0), t && !this.initializedLanguageOnce && (this.changeLanguage(t), this.initializedLanguageOnce = !0), this) : (this.logger.warn("hydrate: call init() first, the instance has no resource store yet"), this);
+		}), this.initializedStoreOnce = !0, this.isInitialized = !0), t && !this.initializedLanguageOnce && (this.changeLanguage(t), this.initializedLanguageOnce = !0)) : this.logger.warn("hydrate: call init() first, the instance has no resource store yet")), this;
 	}
 	setResolvedLanguage(e) {
 		if (e && this.languages && !["cimode", "dev"].includes(e)) {
@@ -1155,39 +1147,43 @@ var M = (e) => !r(e) && typeof e != "boolean" && typeof e != "number", ie = clas
 		this.isLanguageChangingTo = e;
 		let n = i();
 		this.emit("languageChanging", e);
-		let a = (e) => {
+		let r = (e) => {
 			this.language = e, this.languages = this.services.languageUtils.toResolveHierarchy(e), this.resolvedLanguage = void 0, this.setResolvedLanguage(e);
-		}, c = (r, i) => {
-			i ? this.isLanguageChangingTo === e && (a(i), this.translator.changeLanguage(i), this.isLanguageChangingTo = void 0, this.emit("languageChanged", i), this.logger.log("languageChanged", i)) : this.isLanguageChangingTo = void 0, n.resolve((...e) => this.t(...e)), t && t(r, (...e) => this.t(...e));
-		}, l = (t) => {
+		}, a = (i, a) => {
+			a ? this.isLanguageChangingTo === e && (r(a), this.translator.changeLanguage(a), this.isLanguageChangingTo = void 0, this.emit("languageChanged", a), this.logger.log("languageChanged", a)) : this.isLanguageChangingTo = void 0, n.resolve((...e) => this.t(...e)), t && t(i, (...e) => this.t(...e));
+		}, s = (t) => {
 			!e && !t && this.services.languageDetector && (t = []);
-			let n = r(t) ? t : t && t[0], i = this.store.hasLanguageSomeTranslations(n) ? n : this.services.languageUtils.getBestMatchFromCodes(r(t) ? [t] : t);
-			i && this.logger.debug && !o(i) && ![].concat(this.options.supportedLngs || [], this.services.languageUtils.getFallbackCodes(this.options.fallbackLng, i), this.options.preload || []).includes(i) && !Object.prototype.hasOwnProperty.call(this.store.data, i) && this.logger.once(`lng:${i}`, "deprecate", `changeLanguage: the language code '${i.slice(0, 64)}' comes from lng, changeLanguage() or the language detector and is not configured; from v27 such a code is refused unless it has only letters, digits, '-', '_', '@' and '.' (no '..'), at most 128 characters. Set supportedLngs, or check the code before passing it on`), i && (this.language || a(i), this.translator.language || this.translator.changeLanguage(i), this.services.languageDetector?.cacheUserLanguage?.(i)), this.loadResources(i, (e) => {
-				c(e, i);
+			let n = V(t) ? t : t && t[0], i = this.store.hasLanguageSomeTranslations(n) ? n : this.services.languageUtils.getBestMatchFromCodes(V(t) ? [t] : t);
+			i && this.logger.debug && (!V(i) || !/^[A-Za-z0-9_@.-]{1,128}$/.test(i) || i.includes("..") || [
+				"__proto__",
+				"constructor",
+				"prototype"
+			].includes(i)) && ![].concat(this.options.supportedLngs || [], this.services.languageUtils.getFallbackCodes(this.options.fallbackLng, i), this.options.preload || []).includes(i) && !Object.prototype.hasOwnProperty.call(this.store.data, i) && this.logger.once(`lng:${i}`, "deprecate", `changeLanguage: the language code '${i.slice(0, 64)}' comes from lng, changeLanguage() or the language detector and is not configured; from v27 such a code is refused unless it has only letters, digits, '-', '_', '@' and '.' (no '..'), at most 128 characters. Set supportedLngs, or check the code before passing it on`), i && (this.language || r(i), this.translator.language || this.translator.changeLanguage(i), this.services.languageDetector?.cacheUserLanguage?.(i)), this.loadResources(i, (e) => {
+				a(e, i);
 			});
 		};
-		if (!e && this.services.languageDetector && !this.services.languageDetector.async) l(this.services.languageDetector.detect());
+		if (!e && this.services.languageDetector && !this.services.languageDetector.async) s(this.services.languageDetector.detect());
 		else if (!e && this.services.languageDetector && this.services.languageDetector.async) {
-			let e = s(this.services.languageDetector);
-			e === !1 || e === void 0 && this.services.languageDetector.detect.length === 0 ? this.services.languageDetector.detect().then(l) : this.services.languageDetector.detect(l);
-		} else l(e);
+			let e = o(this.services.languageDetector);
+			e === !1 || e === void 0 && this.services.languageDetector.detect.length === 0 ? this.services.languageDetector.detect().then(s) : this.services.languageDetector.detect(s);
+		} else s(e);
 		return n;
 	}
-	getFixedT(e, t, n, i) {
-		let a = i?.scopeNs, o = (e, t, ...r) => {
-			let i;
-			i = typeof t == "object" ? { ...t } : this.options.overloadTranslationOptionHandler([e, t].concat(r)), i.lng = i.lng || o.lng, i.lngs = i.lngs || o.lngs;
-			let s = i.ns !== void 0 && i.ns !== null;
-			i.ns = i.ns || o.ns, i.keyPrefix !== "" && (i.keyPrefix = i.keyPrefix || n || o.keyPrefix);
+	getFixedT(e, t, n, r) {
+		let i = r?.scopeNs, a = (e, t, ...r) => {
+			let o;
+			o = typeof t == "object" ? { ...t } : this.options.overloadTranslationOptionHandler([e, t].concat(r)), o.lng = o.lng || a.lng, o.lngs = o.lngs || a.lngs;
+			let s = o.ns !== void 0 && o.ns !== null;
+			o.ns = o.ns || a.ns, o.keyPrefix !== "" && (o.keyPrefix = o.keyPrefix || n || a.keyPrefix);
 			let c = {
 				...this.options,
-				...i
+				...o
 			};
-			Array.isArray(a) && !s && (c.ns = a), typeof i.keyPrefix == "function" && (i.keyPrefix = j(i.keyPrefix, c));
+			Array.isArray(i) && !s && (c.ns = i), typeof o.keyPrefix == "function" && (o.keyPrefix = A(o.keyPrefix, c));
 			let l = this.options.keySeparator || ".", u;
-			return i.keyPrefix && Array.isArray(e) ? u = e.map((e) => (typeof e == "function" && (e = j(e, c)), `${i.keyPrefix}${l}${e}`)) : (typeof e == "function" && (e = j(e, c)), u = i.keyPrefix ? `${i.keyPrefix}${l}${e}` : e), this.t(u, i);
+			return o.keyPrefix && Array.isArray(e) ? u = e.map((e) => (typeof e == "function" && (e = A(e, c)), `${o.keyPrefix}${l}${e}`)) : (typeof e == "function" && (e = A(e, c)), u = o.keyPrefix ? `${o.keyPrefix}${l}${e}` : e), this.t(u, o);
 		};
-		return r(e) ? o.lng = e : o.lngs = e, o.ns = t, o.keyPrefix = n, o;
+		return V(e) ? a.lng = e : a.lngs = e, a.ns = t, a.keyPrefix = n, a;
 	}
 	t(...e) {
 		return this.translator ? this.translator.translate(...e) : (this.logger.warn("t: called before init(); returning an empty string"), "");
@@ -1217,7 +1213,7 @@ var M = (e) => !r(e) && typeof e != "boolean" && typeof e != "number", ie = clas
 	}
 	loadNamespaces(e, t) {
 		let n = i();
-		return this.options.ns ? (r(e) && (e = [e]), e.forEach((e) => {
+		return this.options.ns ? (V(e) && (e = [e]), e.forEach((e) => {
 			this.options.ns.includes(e) || this.options.ns.push(e);
 		}), this.loadResources((e) => {
 			n.resolve(), t && t(e);
@@ -1225,14 +1221,14 @@ var M = (e) => !r(e) && typeof e != "boolean" && typeof e != "number", ie = clas
 	}
 	loadLanguages(e, t) {
 		let n = i();
-		r(e) && (e = [e]);
-		let a = this.options.preload || [], o = e.filter((e) => !a.includes(e) && this.services.languageUtils.isSupportedCode(e));
-		return o.length ? (this.options.preload = a.concat(o), this.loadResources((e) => {
+		V(e) && (e = [e]);
+		let r = this.options.preload || [], a = e.filter((e) => !r.includes(e) && this.services.languageUtils.isSupportedCode(e));
+		return a.length ? (this.options.preload = r.concat(a), this.loadResources((e) => {
 			n.resolve(), t && t(e);
 		}), n) : (t && t(), Promise.resolve());
 	}
 	dir(e) {
-		if (e ||= this.resolvedLanguage || (this.languages?.length > 0 ? this.languages[0] : this.language), !e) return "ltr";
+		if (!(e ||= this.resolvedLanguage || (this.languages?.length > 0 ? this.languages[0] : this.language))) return "ltr";
 		try {
 			let t = new Intl.Locale(e);
 			if (t && t.getTextInfo) {
@@ -1240,14 +1236,14 @@ var M = (e) => !r(e) && typeof e != "boolean" && typeof e != "number", ie = clas
 				if (e && e.direction) return e.direction;
 			}
 		} catch {}
-		let t = /* @__PURE__ */ "ar.shu.sqr.ssh.xaa.yhd.yud.aao.abh.abv.acm.acq.acw.acx.acy.adf.ads.aeb.aec.afb.ajp.apc.apd.arb.arq.ars.ary.arz.auz.avl.ayh.ayl.ayn.ayp.bbz.pga.he.iw.ps.pbt.pbu.pst.prp.prd.ug.ur.ydd.yds.yih.ji.yi.hbo.men.xmn.fa.jpr.peo.pes.prs.dv.sam.ckb".split("."), n = this.services?.languageUtils || new ae(N());
+		let t = /* @__PURE__ */ "ar.shu.sqr.ssh.xaa.yhd.yud.aao.abh.abv.acm.acq.acw.acx.acy.adf.ads.aeb.aec.afb.ajp.apc.apd.arb.arq.ars.ary.arz.auz.avl.ayh.ayl.ayn.ayp.bbz.pga.he.iw.ps.pbt.pbu.pst.prp.prd.ug.ur.ydd.yds.yih.ji.yi.hbo.men.xmn.fa.jpr.peo.pes.prs.dv.sam.ckb".split("."), n = this.services?.languageUtils || new ie(M());
 		return e.toLowerCase().indexOf("-latn") > 1 ? "ltr" : t.includes(n.getLanguagePartFromCode(e)) || e.toLowerCase().indexOf("-arab") > 1 ? "rtl" : "ltr";
 	}
 	static createInstance(t = {}, n) {
 		let r = new e(t, n);
 		return r.createInstance = e.createInstance, r;
 	}
-	cloneInstance(t = {}, n = P) {
+	cloneInstance(t = {}, n = N) {
 		let r = t.forkResourceStore;
 		r && (t = { ...t }, delete t.forkResourceStore);
 		let i = {
@@ -1277,16 +1273,16 @@ var M = (e) => !r(e) && typeof e != "boolean" && typeof e != "number", ie = clas
 		}
 		if (t.interpolation) {
 			let e = {
-				...N().interpolation,
+				...M().interpolation,
 				...this.options.interpolation,
 				...t.interpolation
 			}, n = {
 				...i,
 				interpolation: e
 			};
-			a.services.interpolator = new ue(n);
+			a.services.interpolator = new le(n);
 		}
-		return a.translator = new ie(a.services, i), a.translator.on("*", (e, ...t) => {
+		return a.translator = new re(a.services, i), a.translator.on("*", (e, ...t) => {
 			a.emit(e, ...t);
 		}), a.init(i, n), a.translator.options = i, a.translator.backendConnector.newestCloneHasLoadedNamespace = a.hasLoadedNamespace.bind(a), a;
 	}
@@ -1300,18 +1296,18 @@ var M = (e) => !r(e) && typeof e != "boolean" && typeof e != "number", ie = clas
 		};
 	}
 }.createInstance();
-I.createInstance, I.dir, I.init, I.loadResources, I.reloadResources, I.use, I.changeLanguage, I.getFixedT, I.t, I.exists, I.setDefaultNamespace, I.hasLoadedNamespace, I.loadNamespaces, I.loadLanguages;
+F.createInstance, F.dir, F.init, F.loadResources, F.reloadResources, F.use, F.changeLanguage, F.getFixedT, F.t, F.exists, F.setDefaultNamespace, F.hasLoadedNamespace, F.loadNamespaces, F.loadLanguages;
 // node_modules/react-i18next/dist/es/utils.js
-var L = /* @__PURE__ */ e(t()), ye = (e, t, n, r) => {
+var I = /* @__PURE__ */ e(b()), L = /* @__PURE__ */ e(b(), 1), ot = (e, t, n, r) => {
 	let i = [n, {
 		code: t,
 		...r || {}
 	}];
 	if (e?.services?.logger?.forward) return e.services.logger.forward(i, "warn", "react-i18next::", !0);
 	B(i[0]) && (i[0] = `react-i18next:: ${i[0]}`), e?.services?.logger?.warn ? e.services.logger.warn(...i) : console?.warn && console.warn(...i);
-}, be = {}, R = (e, t, n, r) => {
-	B(n) && be[n] || (B(n) && (be[n] = /* @__PURE__ */ new Date()), ye(e, t, n, r));
-}, xe = (e, t) => () => {
+}, st = {}, R = (e, t, n, r) => {
+	B(n) && st[n] || (B(n) && (st[n] = /* @__PURE__ */ new Date()), ot(e, t, n, r));
+}, ct = (e, t) => () => {
 	if (e.isInitialized) t();
 	else {
 		let n = () => {
@@ -1322,34 +1318,36 @@ var L = /* @__PURE__ */ e(t()), ye = (e, t, n, r) => {
 		e.on("initialized", n);
 	}
 }, z = (e, t, n) => {
-	e.loadNamespaces(t, xe(e, n));
-}, Se = (e, t, n, r) => {
+	e.loadNamespaces(t, ct(e, n));
+}, lt = (e, t, n, r) => {
 	if (B(n) && (n = [n]), e.options.preload && e.options.preload.indexOf(t) > -1) return z(e, n, r);
 	n.forEach((t) => {
 		e.options.ns.indexOf(t) < 0 && e.options.ns.push(t);
-	}), e.loadLanguages(t, xe(e, r));
-}, Ce = (e, t, n = {}) => !t.languages || !t.languages.length ? (R(t, "NO_LANGUAGES", "i18n.languages were undefined or empty", { languages: t.languages }), !0) : t.hasLoadedNamespace(e, {
+	}), e.loadLanguages(t, ct(e, r));
+}, ut = (e, t, n = {}) => !t.languages || !t.languages.length ? (R(t, "NO_LANGUAGES", "i18n.languages were undefined or empty", { languages: t.languages }), !0) : t.hasLoadedNamespace(e, {
 	lng: n.lng,
 	precheck: (t, r) => {
 		if (n.bindI18n && n.bindI18n.indexOf("languageChanging") > -1 && t.services.backendConnector.backend && t.isLanguageChangingTo && !r(t.isLanguageChangingTo, e)) return !1;
 	}
-}), B = (e) => typeof e == "string", we = (e) => typeof e == "object" && !!e, Te = (e) => {
+}), B = (e) => typeof e == "string", dt = (e) => typeof e == "object" && !!e, r = (e) => {
 	let t = e?.services?.i18nFormat;
 	return typeof t?.parse == "function" ? t : void 0;
-}, Ee = {
+}, en = {
 	"&": "&amp;",
 	"<": "&lt;",
 	">": "&gt;",
 	"\"": "&quot;",
 	"'": "&#39;"
-}, De = (e) => {
+}, tn = (e) => {
 	if (!e) return e;
 	let t = {};
 	return Object.keys(e).forEach((n) => {
 		let r = e[n];
-		t[n] = B(r) ? r.replace(/[&<>"']/g, (e) => Ee[e]) : r;
+		t[n] = B(r) ? r.replace(/[&<>"']/g, (e) => en[e]) : r;
 	}), t;
-}, Oe = /&(?:amp|#38|lt|#60|gt|#62|apos|#39|quot|#34|nbsp|#160|copy|#169|reg|#174|hellip|#8230|#x2F|#47);/g, ke = {
+}, 
+// node_modules/react-i18next/dist/es/unescape.js
+nn = /&(?:amp|#38|lt|#60|gt|#62|apos|#39|quot|#34|nbsp|#160|copy|#169|reg|#174|hellip|#8230|#x2F|#47);/g, rn = {
 	"&amp;": "&",
 	"&#38;": "&",
 	"&lt;": "<",
@@ -1370,7 +1368,9 @@ var L = /* @__PURE__ */ e(t()), ye = (e, t, n, r) => {
 	"&#8230;": "…",
 	"&#x2F;": "/",
 	"&#47;": "/"
-}, Ae = (e) => ke[e], je = (e) => e.replace(Oe, Ae), V = {
+}, an = (e) => rn[e], on = (e) => e.replace(nn, an), 
+// node_modules/react-i18next/dist/es/defaults.js
+H = {
 	bindI18n: "languageChanged",
 	bindI18nStore: "",
 	transEmptyNodeValue: "",
@@ -1383,21 +1383,27 @@ var L = /* @__PURE__ */ e(t()), ye = (e, t, n, r) => {
 		"p"
 	],
 	useSuspense: !0,
-	unescape: je,
+	unescape: on,
 	transDefaultProps: void 0
-}, Me = (e = {}) => {
-	V = {
-		...V,
+}, sn = (e = {}) => {
+	H = {
+		...H,
 		...e
 	};
-}, Ne = () => V, Pe, Fe = (e) => {
-	Pe = e;
-}, Ie = () => Pe, Le = {
+}, cn = () => H, 
+// node_modules/react-i18next/dist/es/i18nInstance.js
+ln, un = (e) => {
+	ln = e;
+}, dn = () => ln, 
+// node_modules/react-i18next/dist/es/initReactI18next.js
+er = {
 	type: "3rdParty",
 	init(e) {
-		Me(e.options.react), Fe(e);
+		sn(e.options.react), un(e);
 	}
-}, Re = (0, L.createContext)(), ze = class {
+}, 
+// node_modules/react-i18next/dist/es/context.js
+tr = I.createContext(), nr = class {
 	constructor() {
 		this.usedNamespaces = {};
 	}
@@ -1409,50 +1415,50 @@ var L = /* @__PURE__ */ e(t()), ye = (e, t, n, r) => {
 	getUsedNamespaces() {
 		return Object.keys(this.usedNamespaces);
 	}
-}, Be = /* @__PURE__ */ n(((e) => {
-	var n = t();
-	function r(e, t) {
+}, 
+// node_modules/use-sync-external-store/cjs/use-sync-external-store-shim.production.js
+rr = /* @__PURE__ */ t(((e) => {
+	var t = b(), n = typeof Object.is == "function" ? Object.is : function(e, t) {
 		return e === t && (e !== 0 || 1 / e == 1 / t) || e !== e && t !== t;
-	}
-	var i = typeof Object.is == "function" ? Object.is : r, a = n.useState, o = n.useEffect, s = n.useLayoutEffect, c = n.useDebugValue;
-	function l(e, t) {
-		var n = t(), r = a({ inst: {
-			value: n,
-			getSnapshot: t
-		} }), i = r[0].inst, l = r[1];
-		return s(function() {
-			i.value = n, i.getSnapshot = t, u(i) && l({ inst: i });
-		}, [
-			e,
-			n,
-			t
-		]), o(function() {
-			return u(i) && l({ inst: i }), e(function() {
-				u(i) && l({ inst: i });
-			});
-		}, [e]), c(n), n;
-	}
-	function u(e) {
+	}, r = t.useState, i = t.useEffect, a = t.useLayoutEffect, o = t.useDebugValue;
+	function s(e) {
 		var t = e.getSnapshot;
 		e = e.value;
 		try {
-			var n = t();
-			return !i(e, n);
+			var r = t();
+			return !n(e, r);
 		} catch {
 			return !0;
 		}
 	}
-	function d(e, t) {
+	var c = typeof window > "u" || window.document === void 0 || window.document.createElement === void 0 ? function(e, t) {
 		return t();
-	}
-	var f = typeof window > "u" || window.document === void 0 || window.document.createElement === void 0 ? d : l;
-	e.useSyncExternalStore = n.useSyncExternalStore === void 0 ? f : n.useSyncExternalStore;
-})), Ve = (/* @__PURE__ */ n(((e, t) => {
-	t.exports = Be();
-})))(), He = {
+	} : function(e, t) {
+		var n = t(), c = r({ inst: {
+			value: n,
+			getSnapshot: t
+		} }), l = c[0].inst, u = c[1];
+		return a(function() {
+			l.value = n, l.getSnapshot = t, s(l) && u({ inst: l });
+		}, [
+			e,
+			n,
+			t
+		]), i(function() {
+			return s(l) && u({ inst: l }), e(function() {
+				s(l) && u({ inst: l });
+			});
+		}, [e]), o(n), n;
+	};
+	e.useSyncExternalStore = t.useSyncExternalStore === void 0 ? c : t.useSyncExternalStore;
+})), 
+// node_modules/react-i18next/dist/es/useTranslation.js
+ir = (/* @__PURE__ */ t(((e, t) => {
+	t.exports = rr();
+})))(), ar = {
 	t: (e, t) => {
 		if (B(t)) return t;
-		if (we(t) && B(t.defaultValue)) return t.defaultValue;
+		if (dt(t) && B(t.defaultValue)) return t.defaultValue;
 		if (typeof e == "function") return "";
 		if (Array.isArray(e)) {
 			let t = e[e.length - 1];
@@ -1461,17 +1467,17 @@ var L = /* @__PURE__ */ e(t()), ye = (e, t, n, r) => {
 		return e;
 	},
 	ready: !1
-}, Ue = () => () => {}, We = (e, t = {}) => {
-	let { i18n: n } = t, { i18n: r, defaultNS: i } = (0, L.useContext)(Re) || {}, a = n || r || Ie();
-	a && !a.reportNamespaces && (a.reportNamespaces = new ze()), a || R(a, "NO_I18NEXT_INSTANCE", "useTranslation: You will need to pass in an i18next instance by using initReactI18next or by passing it via props or context. In monorepo setups, make sure there is only one instance of react-i18next.");
-	let o = (0, L.useMemo)(() => ({
-		...Ne(),
+}, or = () => () => {}, sr = (e, t = {}) => {
+	let { i18n: n } = t, { i18n: r, defaultNS: i } = I.useContext(tr) || {}, a = n || r || dn();
+	a && !a.reportNamespaces && (a.reportNamespaces = new nr()), a || R(a, "NO_I18NEXT_INSTANCE", "useTranslation: You will need to pass in an i18next instance by using initReactI18next or by passing it via props or context. In monorepo setups, make sure there is only one instance of react-i18next.");
+	let o = I.useMemo(() => ({
+		...cn(),
 		...a?.options?.react,
 		...t
-	}), [a, t]), { useSuspense: s, keyPrefix: c, bindI18n: l, bindI18nStore: u } = o, d = e || i || a?.options?.defaultNS, f = B(d) ? [d] : d || ["translation"], p = JSON.stringify(f), m = (0, L.useMemo)(() => f, [p]);
+	}), [a, t]), { useSuspense: s, keyPrefix: c, bindI18n: l, bindI18nStore: u } = o, d = e || i || a?.options?.defaultNS, f = B(d) ? [d] : d || ["translation"], p = JSON.stringify(f), m = I.useMemo(() => f, [p]);
 	a?.reportNamespaces?.addUsedNamespaces?.(m);
-	let h = (0, L.useRef)(0), g = (0, L.useCallback)((e) => {
-		if (!a) return Ue;
+	let h = I.useRef(0), g = I.useCallback((e) => {
+		if (!a) return or;
 		let t = () => {
 			h.current += 1, e();
 		};
@@ -1482,9 +1488,9 @@ var L = /* @__PURE__ */ e(t()), ye = (e, t, n, r) => {
 		a,
 		l,
 		u
-	]), _ = (0, L.useRef)(), v = (0, L.useCallback)(() => {
-		if (!a) return He;
-		let e = !!(a.isInitialized || a.initializedStoreOnce) && m.every((e) => Ce(e, a, o)), n = t.lng || a.language, r = h.current, i = typeof c == "function" ? j(c, {
+	]), _ = I.useRef(), v = I.useCallback(() => {
+		if (!a) return ar;
+		let e = !!(a.isInitialized || a.initializedStoreOnce) && m.every((e) => ut(e, a, o)), n = t.lng || a.language, r = h.current, i = typeof c == "function" ? A(c, {
 			...a.options,
 			ns: m
 		}) : c, s = _.current;
@@ -1505,14 +1511,14 @@ var L = /* @__PURE__ */ e(t()), ye = (e, t, n, r) => {
 		c,
 		o,
 		t.lng
-	]), [y, b] = (0, L.useState)(0), { t: x, ready: S } = (0, Ve.useSyncExternalStore)(g, v, v), C;
+	]), [y, b] = I.useState(0), { t: x, ready: S } = (0, ir.useSyncExternalStore)(g, v, v), C;
 	a && s && !S && (C = new Promise((e) => {
 		let n = () => e();
-		t.lng ? Se(a, t.lng, m, n) : z(a, m, n);
-	}), {t: x, ready: S} = v()), (0, L.useEffect)(() => {
+		t.lng ? lt(a, t.lng, m, n) : z(a, m, n);
+	}), {t: x, ready: S} = v()), I.useEffect(() => {
 		if (a && !S && !s) {
 			let e = () => b((e) => e + 1);
-			t.lng ? Se(a, t.lng, m, e) : z(a, m, e);
+			t.lng ? lt(a, t.lng, m, e) : z(a, m, e);
 		}
 	}, [
 		a,
@@ -1522,7 +1528,7 @@ var L = /* @__PURE__ */ e(t()), ye = (e, t, n, r) => {
 		s,
 		y
 	]);
-	let w = a || {}, T = (0, L.useRef)(null), E = (0, L.useRef)(), D = (e) => `${e.language}|${e.resolvedLanguage}|${e.languages?.join(",")}`, O = (e) => {
+	let w = a || {}, T = I.useRef(null), E = I.useRef(), D = (e) => {
 		let t = Object.getOwnPropertyDescriptors(e);
 		t.__original && delete t.__original;
 		let n = Object.create(Object.getPrototypeOf(e), t);
@@ -1535,9 +1541,9 @@ var L = /* @__PURE__ */ e(t()), ye = (e, t, n, r) => {
 			});
 		} catch {}
 		return n;
-	}, k = (0, L.useMemo)(() => {
-		let e = w, t = e && D(e), n = e;
-		e && (T.current && T.current.__original === e && E.current === t ? n = T.current : (n = O(e), T.current = n, E.current = t));
+	}, O = I.useMemo(() => {
+		let e = w, t = e && `${e.language}|${e.resolvedLanguage}|${e.languages?.join(",")}`, n = e;
+		e && (T.current && T.current.__original === e && E.current === t ? n = T.current : (n = D(e), T.current = n, E.current = t));
 		let r = !S && !s ? (...e) => (R(a, "USE_T_BEFORE_READY", "useTranslation: t was called before ready. When using useSuspense: false, make sure to check the ready flag before using t."), x(...e)) : x, i = [
 			r,
 			n,
@@ -1559,8 +1565,8 @@ var L = /* @__PURE__ */ e(t()), ye = (e, t, n, r) => {
 		} catch {}
 		throw e && R(a, "SUSPENDED_WHILE_LOADING", "useTranslation: suspended while translations are loading (useSuspense is true by default). Add a <Suspense> boundary above this component, or set react.useSuspense: false in the i18next init options. https://react.i18next.com/latest/usetranslation-hook"), C;
 	}
-	return k;
-}, Ge = {
+	return O;
+}, cr = {
 	common: {
 		back: "Retour",
 		continue: "Continuer",
@@ -1571,7 +1577,7 @@ var L = /* @__PURE__ */ e(t()), ye = (e, t, n, r) => {
 		retry: "Réessayer",
 		none: "Aucun",
 		tryAgainSoon: "Réessaie dans un instant.",
-		tooManyAttempts: "Trop de tentatives. Réessaie dans {{minutes}} min.",
+		tooManyAttempts: "Trop de tentatives. Réessaie dans {{minutes}}\xA0min.",
 		unreachable: "Impossible de joindre Hodi pour le moment.",
 		help: "Aide : {{title}}",
 		licence: "Logiciel libre (AGPL-3.0)",
@@ -1599,7 +1605,7 @@ var L = /* @__PURE__ */ e(t()), ye = (e, t, n, r) => {
 		email: "E-mail",
 		emailOrHandle: "E-mail ou identifiant",
 		password: "Mot de passe",
-		wrongCredentials: "E-mail ou mot de passe incorrect, réessaie.",
+		wrongCredentials: "Identifiants incorrects, réessaie.",
 		failed: "Une erreur est survenue. Réessaie dans un instant.",
 		signingIn: "Connexion…",
 		enter: "Entrer",
@@ -1614,8 +1620,8 @@ var L = /* @__PURE__ */ e(t()), ye = (e, t, n, r) => {
 			intro: "Les 8 caractères que l’admin du serveur t’a donnés, ou le lien qui va avec.",
 			label: "Code",
 			helpTitle: "D’où vient ce code ?",
-			help: "L’admin du serveur le crée dans <i>Serveur › Comptes</i>, pour inviter quelqu’un ou pour un mot de passe oublié. Il sert une seule fois, pendant 24 h.",
-			wrong: "Ce code ne marche pas : il a peut-être déjà servi, ou ses 24 h sont passées. Demandes-en un nouveau."
+			help: "L’admin du serveur le crée dans <i>Serveur › Comptes</i>, pour inviter quelqu’un ou pour un mot de passe oublié. Il sert une seule fois, pendant 24\xA0h.",
+			wrong: "Ce code ne marche pas : il a peut-être déjà servi, ou ses 24\xA0h sont passées. Demandes-en un nouveau."
 		},
 		invite: {
 			title: "Bienvenue sur Hodi",
@@ -1623,17 +1629,17 @@ var L = /* @__PURE__ */ e(t()), ye = (e, t, n, r) => {
 			introNoName: "Crée un compte : avec un e-mail et un mot de passe, tu te connectes sur chacun des appareils."
 		},
 		profile: {
-			title: "Dernière étape : le profil",
+			title: "Ton profil t’attend",
 			intro: "Crée un compte : ce profil y sera lié, avec ses lectures."
 		},
 		who: { intro: "Un prénom et une couleur, que les autres verront. Tu pourras les changer dans <i>Mon compte</i>." },
 		age: "J’ai au moins 13 ans",
-		create: "Créer mon compte",
-		emailTaken: "Cette adresse a déjà un compte : connecte-toi avec elle.",
+		emailTaken: "Cette adresse a déjà un compte.",
+		handleTaken: "Cet identifiant vient d’être pris : choisis-en un autre.",
 		failed: "Le compte n’a pas pu être créé. Réessaie dans un instant.",
 		reset: {
 			title: "Nouveau mot de passe",
-			intro: "Choisis le nouveau mot de passe du compte de <b>{{name}}</b>. Les autres appareils se déconnectent\xA0: tu t’y reconnecteras avec lui.",
+			intro: "Choisis le nouveau mot de passe du compte {{name, deBefore}}<b>{{name}}</b>. Les autres appareils se déconnectent\xA0: tu t’y reconnecteras avec lui.",
 			button: "Valider"
 		}
 	},
@@ -1667,7 +1673,7 @@ var L = /* @__PURE__ */ e(t()), ye = (e, t, n, r) => {
 		failed: "La vérification a échoué. Réessaie dans un instant.",
 		label: "Clé d’API {{provider}}",
 		check: "Vérifier",
-		console: "Créer une clé sur la console {{provider}}"
+		where: "Crée-la sur la <a>console {{provider}}</a>, puis colle-la ici."
 	},
 	regions: {
 		timeZone: "Fuseau horaire",
@@ -1691,13 +1697,15 @@ var L = /* @__PURE__ */ e(t()), ye = (e, t, n, r) => {
 			sport: "Orange",
 			music: "Violet"
 		},
-		photoTooBig: "Cette photo dépasse 20 Mo. Choisis-en une plus légère.",
+		photoTooBig: "Cette photo dépasse 20\xA0Mo. Choisis-en une plus légère.",
 		photoUnreadable: "Cette image ne peut pas être lue. Essaie une autre photo.",
 		saveFailed: "Le profil n’a pas pu être enregistré. Réessaie dans un instant.",
 		changePhoto: "Changer la photo",
 		addPhoto: "Ajouter une photo",
-		photoMax: "20 Mo max",
-		removePhoto: "Retirer la photo",
+		photoFormats: "JPEG, PNG ou WebP",
+		photoMax: "20\xA0Mo max",
+		editPhoto: "Modifier",
+		removePhoto: "Retirer",
 		name: "Prénom",
 		namePlaceholder: "Ex. Léa",
 		color: "Couleur",
@@ -1730,15 +1738,17 @@ var L = /* @__PURE__ */ e(t()), ye = (e, t, n, r) => {
 			reporter: "Reporter",
 			scientist: "Scientifique"
 		},
+		byParents: "Tes parents choisissent ton prénom et ton identifiant.",
 		childSoon: {
 			title: "Bientôt, une app rien que pour lui",
-			text: "Le profil Enfant est en préparation. En attendant, choisis Ado ou Adulte."
+			text: "Le profil Enfant est en préparation. En attendant, choisis Ado."
 		},
 		connect: "Connecter un appareil",
 		handle: "Identifiant",
 		handleFree: "@{{handle}} est libre.",
+		handleFreeOnce: "@{{handle}} est libre. Une fois enregistré, il ne change plus pendant 30 jours.",
 		handleTaken: "@{{handle}} est déjà pris. Essaie @{{other}}.",
-		handleRules: "De 3 à 20 caractères : lettres, chiffres, point ou tiret bas.",
+		handleRules: "3 à 20 lettres, chiffres, points ou _",
 		handleLocked: "Tu pourras le changer le {{date}}.",
 		handleEvery: "Tu peux le changer une fois tous les 30 jours."
 	},
@@ -1751,9 +1761,9 @@ var L = /* @__PURE__ */ e(t()), ye = (e, t, n, r) => {
 		start: {
 			kicker: "Bienvenue dans Hodi",
 			title: "L’actu de toute la maison",
-			lead: "Les sites d’info que tu préfères, <b>rangés par thème</b>, et lus <b>sans pub ni pistage</b>. Chacun a son compte, et on se partage ce qui vaut la peine d’être lu.",
+			lead: "Les sites d’info que tu préfères, <b>rangés par thème</b> et lus <b>sans pub ni pistage</b>. Chacun son compte, et on partage ce qui vaut la peine d’être lu.",
 			codeNoticeTitle: "Le code est dans le journal du serveur",
-			codeNoticeText: "Prends la dernière ligne <i>Setup code</i> de <code>docker compose logs app</code>.",
+			codeNoticeText: "Prends la dernière ligne <i>Setup code</i> de <code>docker compose logs app</code>",
 			code: "Code d’installation",
 			button: "Installer Hodi",
 			length: "Quelques minutes · tout dans le navigateur"
@@ -1782,7 +1792,7 @@ var L = /* @__PURE__ */ e(t()), ye = (e, t, n, r) => {
 			unsigned: "Non vérifié : ses pages ne s’afficheront pas.",
 			failed: "Le choix des plugins n’a pas pu être enregistré. Réessaie."
 		},
-		pluginStep: { failed: "Cette étape de {{name}} n’a pas pu s’afficher. Continue : elle se règle aussi dans l’espace Serveur." },
+		pluginStep: { failed: "Cette étape {{name, de}} n’a pas pu s’afficher. Continue : elle se règle aussi dans l’espace Serveur." },
 		mail: {
 			title: "E-mail du serveur",
 			intro: "Hodi s’en sert pour envoyer les liens <i>Mot de passe oublié</i> et les e-mails des plugins. Il se règle aussi plus tard, dans <i>Serveur › E-mail</i>.",
@@ -1841,12 +1851,13 @@ var L = /* @__PURE__ */ e(t()), ye = (e, t, n, r) => {
 		openFailed: "Impossible d’ouvrir ce profil pour le moment.",
 		switch: "Changer de profil",
 		switchFrom: "{{name}}, changer de profil",
-		create: "Créer un profil",
+		create: "Ajouter un enfant",
 		yours: "{{name}}, mon profil",
-		of: "Profil de {{name}}",
+		of: "Profil {{name, de}}",
 		loadFailed: "Impossible de charger les profils. Recharge la page dans un instant.",
 		who: "Qui lit ?",
 		locked: "Protégé par un mot de passe",
+		lockedCode: "Protégé par le code parental",
 		add: "Ajouter",
 		admin: "Admin",
 		code: {
@@ -1857,7 +1868,7 @@ var L = /* @__PURE__ */ e(t()), ye = (e, t, n, r) => {
 			connectIntro: "Avec ce code, {{name}} se connecte à son profil avec son propre compte. Sur son appareil, {{name}} ouvre Hodi, choisit <i>J’ai un code</i> sur la page Connexion et tape ces 8 caractères, puis choisit son e-mail et son mot de passe. <b>Le profil devient le sien</b>, avec toutes ses lectures.",
 			label: "Code",
 			qr: "QR du lien d’invitation",
-			scan: "Ou scanne ce QR avec l’appareil photo du téléphone : Hodi s’ouvre avec le code déjà rempli. Valable 24 h, une seule fois.",
+			scan: "Ou scanne ce QR avec l’appareil photo du téléphone\xA0: Hodi s’ouvre avec le code déjà rempli. Valable 24\xA0h, une seule fois.",
 			copy: "Copier le lien",
 			copied: "Lien copié",
 			copiedButton: "Copié",
@@ -1879,7 +1890,7 @@ var L = /* @__PURE__ */ e(t()), ye = (e, t, n, r) => {
 		addAccount: {
 			title: "Ajouter mon compte",
 			intro: "Connecte-toi pour ajouter un compte à cet appareil. Les comptes déjà ajoutés à <i>Qui lit ?</i> restent comme ils sont.",
-			submit: "Se connecter",
+			submit: "Entrer",
 			recovery: "Code de secours",
 			app: "Code de l’app"
 		},
@@ -1896,8 +1907,9 @@ var L = /* @__PURE__ */ e(t()), ye = (e, t, n, r) => {
 		before: "Tu pourras lire à partir de {{time}}.",
 		switch: "Changer de profil",
 		timeUpTomorrow: "Le temps de lecture du jour est fini. Tu pourras relire demain.",
-		meHint: "Nom, photo, langue, temps du jour",
-		meIntro: "Le prénom, la photo, la langue et le temps de lecture du jour. Tu peux aussi revoir la visite guidée, ou remettre les réglages à zéro.",
+		meHint: "Temps du jour, visite guidée, remise à zéro",
+		meIntro: "Le temps de lecture du jour, la visite guidée et la remise à zéro. Le prénom, la photo et la langue sont dans <i>Mon compte</i>.",
+		meIntroUntimed: "La visite guidée et la remise à zéro. Le prénom, la photo et la langue sont dans <i>Mon compte</i>.",
 		today: "Aujourd’hui",
 		readingTime: "Temps d’écran restant",
 		readingHint: "{{time}} / jour · réglé par les parents",
@@ -1911,7 +1923,7 @@ var L = /* @__PURE__ */ e(t()), ye = (e, t, n, r) => {
 		edit: "Modifier",
 		perDay: "{{time}} par jour",
 		noLimit: "Temps illimité",
-		hm: "{{h}} h {{m}}",
+		hm: "{{h}}\xA0h {{m}}",
 		range: "{{start}} – {{end}}",
 		notFound: "Ce profil n’existe plus.",
 		loadFailed: "Ses réglages n’ont pas pu être chargés. Réessaie dans un instant.",
@@ -1973,15 +1985,13 @@ var L = /* @__PURE__ */ e(t()), ye = (e, t, n, r) => {
 		editTitle: "Modifier {{name}}",
 		profileSaved: "Profil enregistré",
 		deleted: "{{name}} supprimé",
-		deleteFailed: "La suppression a échoué. Réessaie dans un instant.",
 		backToProfiles: "Retour aux profils",
 		perDayCount: "{{count}} / jour",
 		channels: "Chaînes YouTube",
-		devices: "Appareils",
+		devices: "Connexion",
 		removeDevice: "Retirer",
 		removeDeviceLabel: "Retirer {{device}}",
 		deviceRemoved: "{{device}} retiré",
-		deviceRemoveFailed: "Impossible de retirer cet appareil.",
 		deleteTwoParents: "{{name}} a deux parents : l’un des deux doit d’abord ne plus être parent."
 	},
 	requests: {
@@ -1991,9 +2001,7 @@ var L = /* @__PURE__ */ e(t()), ye = (e, t, n, r) => {
 		placeholder: "Ex. numerama.com",
 		send: "Demander",
 		sent: "Demande envoyée",
-		mine: "Mes demandes",
 		pending: "En attente",
-		pendingLabel: "En attente des parents",
 		byParents: "Ajoutées par les parents",
 		count_one: "{{count}} demande",
 		count_other: "{{count}} demandes",
@@ -2015,18 +2023,15 @@ var L = /* @__PURE__ */ e(t()), ye = (e, t, n, r) => {
 		waiting_one: "{{count}} en attente",
 		waiting_other: "{{count}} en attente",
 		asks: "{{name}} demande {{source}}",
-		dialogTitle: "Demande de source",
 		topic: "Thème",
 		accept: "Accepter",
 		refuse: "Refuser",
 		accepted: "{{source}} ajoutée pour {{name}}",
 		refused: "Demande refusée",
 		answerFailed: "La réponse n’a pas pu être envoyée. Réessaie dans un instant.",
-		gone: "Cette demande a déjà reçu une réponse.",
 		fiche: "Demandes",
 		ficheNone: "Aucune en attente",
 		see: "Voir",
-		changeTopic: "Changer",
 		asksRow: "<b>{{name}}</b> demande une source",
 		answerAccepted: "<b>Les parents</b> ont accepté",
 		answerRefused: "<b>Les parents</b> ont refusé",
@@ -2140,11 +2145,6 @@ var L = /* @__PURE__ */ e(t()), ye = (e, t, n, r) => {
 				enjoy: "Bonne lecture.",
 				go: "C’est parti"
 			}
-		},
-		catalogue: {
-			title: "Le catalogue",
-			what: "Les sources du serveur, rangées par thème.",
-			open: "Ouvre le catalogue."
 		}
 	},
 	offline: {
@@ -2267,8 +2267,8 @@ var L = /* @__PURE__ */ e(t()), ye = (e, t, n, r) => {
 	},
 	resume: {
 		title: "Reprendre",
-		left_one: "Il reste {{count}} min",
-		left_other: "Il reste {{count}} min",
+		left_one: "Il reste {{count}}\xA0min",
+		left_other: "Il reste {{count}}\xA0min",
 		remove: "Retirer de Reprendre"
 	},
 	saved: {
@@ -2299,8 +2299,8 @@ var L = /* @__PURE__ */ e(t()), ye = (e, t, n, r) => {
 		},
 		shares: {
 			title: "Partages",
-			desktop: ["Ce que d’autres personnes t’ont envoyé avec <i>Pour…</i>, pendant 7 jours. Un article lu ou masqué s’en va. En fin d’article, réagis d’un emoji : l’expéditeur le voit en haut de ses Partages."],
-			phone: ["Ce que d’autres personnes t’ont envoyé avec <i>Pour…</i>, pendant 7 jours. Un article lu, ou glissé vers la gauche, s’en va. En fin d’article, réagis d’un emoji : l’expéditeur le voit en haut de ses Partages."]
+			desktop: ["Ce que d’autres personnes t’ont envoyé avec <i>Pour…</i>, pendant 7 jours. Un article lu reste, en gris : <i>Masquer</i> l’enlève. En fin d’article, réagis d’un emoji : l’expéditeur le voit en haut de ses Partages."],
+			phone: ["Ce que d’autres personnes t’ont envoyé avec <i>Pour…</i>, pendant 7 jours. Un article lu reste, en gris : glisse-le vers la gauche pour l’enlever. En fin d’article, réagis d’un emoji : l’expéditeur le voit en haut de ses Partages."]
 		},
 		videos: {
 			title: "Vidéos",
@@ -2326,7 +2326,7 @@ var L = /* @__PURE__ */ e(t()), ye = (e, t, n, r) => {
 		sourceDown: "{{source}} ne répond pas pour le moment",
 		notInHodi: "{{source}} ne se lit pas dans Hodi",
 		readOn: "Lire sur {{source}}",
-		attribution: "Article de <b>{{source}}</b>, remis en page par Hodi pour une lecture sans publicité. Le texte n’est pas réécrit, et les commentaires restent sur le site.",
+		attribution: "Article {{source, deBefore}}<b>{{source}}</b>, remis en page par Hodi pour une lecture sans publicité. Le texte n’est pas réécrit, et les commentaires restent sur le site.",
 		readOriginal: "Lire l’original",
 		externalText: "Le résumé vient du flux. L’article complet s’ouvre sur le site.",
 		embed: {
@@ -2589,14 +2589,14 @@ var L = /* @__PURE__ */ e(t()), ye = (e, t, n, r) => {
 		stars_one: "{{count}} étoile sur 3",
 		badges: {
 			"early-bird": {
-				rule: "Lu avant 7 h",
-				text: "Les articles que tu lis avant 7 h du matin.",
+				rule: "Lu avant 7\xA0h",
+				text: "Les articles que tu lis avant 7\xA0h du matin.",
 				unit_one: "lecture",
 				unit_other: "lectures"
 			},
 			"night-owl": {
-				rule: "Lu après 23 h",
-				text: "Les articles que tu lis après 23 h.",
+				rule: "Lu après 23\xA0h",
+				text: "Les articles que tu lis après 23\xA0h.",
 				unit_one: "lecture",
 				unit_other: "lectures"
 			},
@@ -2652,7 +2652,7 @@ var L = /* @__PURE__ */ e(t()), ye = (e, t, n, r) => {
 		newGrade: "Nouveau grade",
 		newBadge: "Nouveau badge",
 		levelN: "Niveau {{level}}",
-		gradeText: "Tu passes au grade <b>{{name}}</b>. Le prochain, <b>{{next}}</b>, est dans {{points}} pts.",
+		gradeText: "Tu passes au grade <b>{{name}}</b>. Le prochain, <b>{{next}}</b>, est dans {{points}}\xA0pts.",
 		gradeTop: "Tu atteins <b>{{name}}</b>, le plus haut grade.",
 		next: "Suivant",
 		great: "Super !",
@@ -2663,13 +2663,13 @@ var L = /* @__PURE__ */ e(t()), ye = (e, t, n, r) => {
 		refused: "Un changement n’a pas pu être enregistré sur le serveur."
 	},
 	toast: { saved: "Réglage enregistré" },
-	settings: /* @__PURE__ */ JSON.parse("{\"logout\":\"Se déconnecter\",\"groups\":{\"reading\":\"Lecture\",\"subjects\":\"Sujets\",\"you\":\"Toi\",\"household\":\"Famille\",\"device\":\"Cet appareil\",\"about\":\"Hodi\"},\"nav\":{\"reading\":\"Lecture et affichage\",\"themes\":\"Thèmes\",\"sources\":\"Sources\",\"followed\":\"Sujets suivis\",\"muted\":\"Sujets masqués\",\"stats\":\"Statistiques\",\"sharing\":\"Partage\",\"profiles\":\"Ados et enfants\",\"ai\":\"IA et crédits\",\"notifications\":\"Notifications\",\"account\":\"Mon compte\",\"shortcuts\":\"Raccourcis clavier\",\"server\":\"Serveur\",\"about\":\"À propos\",\"general\":\"Général\"},\"hints\":{\"history\":\"Lus et vus, 7 jours\",\"reading\":\"Apparence, taille du texte\",\"themes\":\"Ordre et visibilité\",\"sources\":\"État des flux\",\"failing\":\"{{count}} en erreur\",\"none\":\"Aucun\",\"stats\":\"Lectures et vidéos\",\"on\":\"Activé\",\"off\":\"Désactivé\",\"callsUsed_one\":\"{{count}} appel sur 24 heures\",\"callsUsed_other\":\"{{count}} appels sur 24 heures\",\"aiOff\":\"Non activée\",\"ai\":\"Appels du jour\",\"onPlural\":\"Activées\",\"offPlural\":\"Désactivées\",\"account\":\"Profil, connexion, région, données\",\"shortcuts\":\"Touche ?\",\"server\":\"Plugins, pour tout le serveur\",\"about\":\"Version, code source, crédits\",\"plugins\":\"Ajouter des fonctions\",\"general\":\"Visite guidée, remise à zéro\"},\"titles\":{\"reading\":\"Lecture\",\"themes\":\"Thèmes\",\"sources\":\"Sources\",\"followed\":\"Sujets suivis\",\"muted\":\"Sujets masqués\",\"notifications\":\"Notifications\",\"stats\":\"Statistiques\",\"ai\":\"IA et crédits\",\"profiles\":\"Ados et enfants\",\"sharing\":\"Partage\",\"account\":\"Mon compte\",\"shortcuts\":\"Raccourcis\",\"about\":\"À propos\",\"plugins\":\"Plugins\",\"plugin\":\"Plugin\",\"general\":\"Général\"},\"themes\":{\"intro\":\"Les rubriques du fil, dans l’ordre du menu. Glisse-les pour changer cet ordre. Un thème masqué quitte le fil et le menu, mais reste visible pour les autres profils. Un thème sans aucune source n’apparaît pas.\",\"move\":\"Déplacer {{name}} (flèches haut et bas)\",\"hidden\":\"masqué\",\"show\":\"Afficher {{name}}\"},\"reading\":{\"intro\":\"La langue de Hodi, ses couleurs et la taille du texte des articles. Ces réglages sont à toi seul et te suivent sur tous les appareils. Masquer ce que tu as lu garde le fil court : tout reste dans la recherche, les stats et l’<i>Historique</i>.\",\"appearance\":\"Apparence\",\"appearanceHint\":\"Poudré : le thème sombre, en rose\",\"themes\":{\"system\":\"Système\",\"light\":\"Clair\",\"dark\":\"Sombre\",\"powder\":\"Poudré\"},\"accent\":\"Couleur d’accent\",\"accentHint\":\"Logo, onglet actif, compteurs, progression\",\"accents\":{\"auto\":\"Rouille (celle du thème)\",\"autoPowder\":\"Rose poudré (celle du thème)\",\"rose\":\"Rose\",\"corail\":\"Corail\",\"ocre\":\"Ocre\",\"vert\":\"Vert\",\"turquoise\":\"Turquoise\",\"bleu\":\"Bleu\",\"lavande\":\"Lavande\"},\"textSize\":\"Taille du texte\",\"textSizeHint\":\"S’applique au texte des articles\",\"sizes\":[\"Très petit\",\"Normal\",\"Grand\",\"Très grand\",\"Énorme\"],\"hideRead\":\"Masquer les articles lus et les vidéos vues\",\"hideReadHint\":\"Ils restent dans les recherches, les stats et l’historique\",\"history\":\"Historique\"},\"followed\":{\"intro\":\"Un mot ou une expression. Les articles et les vidéos qui en parlent prennent une étoile et vont dans <i>Suivis</i>. Avec son alerte, un sujet t’envoie une notification quand un nouvel article en parle, au plus une toutes les 3 heures.\",\"placeholder\":\"Ajouter un sujet, ex. « Silksong »\",\"field\":\"Sujet à suivre\",\"add\":\"Suivre\",\"emptyTitle\":\"Aucun sujet suivi\",\"emptyHint\":\"Ajoute un mot au-dessus : ses articles iront dans Suivis.\",\"searching\":\"Recherche…\",\"nothingThisWeek\":\"Rien cette semaine\",\"thisWeek\":\"{{count}} cette semaine\",\"alert\":\"Alerte\",\"alertFor\":\"Alerte pour « {{word}} »\",\"unfollow\":\"Ne plus suivre « {{word}} »\",\"pausedTitle\":\"Alertes en pause\",\"paused\":\"Les alertes demandent d’activer les notifications sur cet appareil : <link>Notifications</link>.\"},\"muted\":{\"intro\":\"Les articles et les vidéos dont le titre ou le résumé contient un de ces mots disparaissent du fil, des stories et de <i>Vidéos</i>, mais restent dans la recherche. <i>foot</i> masque aussi <i>football</i>.\",\"placeholder\":\"Ajouter un mot, ex. « Kardashian »\",\"field\":\"Mot à masquer\",\"add\":\"Masquer\",\"emptyTitle\":\"Aucun sujet masqué\",\"emptyHint\":\"Ajoute un mot au-dessus : ses articles quitteront le fil.\",\"hiddenToday_zero\":\"Aucun article masqué aujourd’hui\",\"hiddenToday_one\":\"{{count}} article masqué aujourd’hui\",\"hiddenToday_other\":\"{{count}} articles masqués aujourd’hui\",\"unmute\":\"Ne plus masquer « {{word}} »\"},\"sharing\":{\"intro\":\"Envoie des articles aux autres comptes, et reçois les leurs. Dans le lecteur, <i>Pour…</i> envoie l’article à quelqu’un, avec un mot si tu veux. Ce qu’on t’envoie arrive dans <i>Partages</i>, jamais dans le fil.\",\"toggle\":\"Partager avec les autres\",\"onHint\":\"Tu envoies et tu reçois des articles\",\"offHint\":\"Ni envoi ni réception, Partages est caché\",\"receiveFrom\":\"Recevoir de\",\"mutedHint\":\"Tu ne reçois plus ses articles\",\"receivingHint\":\"Tu reçois ses articles\",\"receive\":\"Recevoir les partages de {{name}}\"},\"account\":{\"browser\":\"Navigateur\",\"sessionHint\":\"Connecté pour 90 jours, puis le mot de passe est redemandé\",\"thisDevice\":\"Cet appareil\",\"offline\":\"Hors ligne\",\"offlineReading\":\"Lecture hors ligne\",\"ready_one\":\"{{count}} prêt ici\",\"ready_other\":\"{{count}} prêts ici\",\"offlineHint\":\"Le texte des articles du fil pas encore lus, gardé quand l’app est ouverte\",\"deviceIntro\":\"Ce que cet appareil garde de Hodi, et pour combien de temps. La connexion dure 90 jours, puis le mot de passe est redemandé. Le texte des articles pas encore lus est gardé ici, pour les lire sans réseau.\",\"timeZone\":\"Fuseau horaire\",\"timeZoneValue\":\"{{zone}} · {{offset}}\",\"regionFailed\":\"Le fuseau horaire n’a pas pu être enregistré. Réessaie dans un instant.\",\"email\":\"E-mail\",\"password\":\"Mot de passe\",\"passwordChanged\":\"Changé le {{date}}\",\"change\":\"Changer\",\"devices\":\"Appareils\",\"used\":\"Utilisé {{when}}\",\"signOut\":\"Déconnecter\",\"signOutLabel\":\"Déconnecter {{device}}\",\"signedOut\":\"{{device}} déconnecté\",\"signOutFailed\":\"L’appareil n’a pas pu être déconnecté. Réessaie dans un instant.\",\"yourData\":\"Données\",\"copy\":\"Télécharger une copie\",\"copyHint\":\"Le compte, le profil, les sources, enregistrés, lus, partages et statistiques, dans un fichier JSON\",\"download\":\"Télécharger\",\"delete\":\"Supprimer mon compte\",\"deleteHint\":\"Effacé tout de suite, avec tout ce qu’il contient\",\"deleteHandOver\":\"Nomme d’abord un autre admin du serveur dans Serveur › Comptes\",\"deleteButton\":\"Supprimer\",\"deleteFailed\":\"Le compte n’a pas pu être supprimé. Réessaie dans un instant.\",\"emailTitle\":\"Changer d’e-mail\",\"emailIntro\":\"La nouvelle adresse remplace l’ancienne dès que tu l’enregistres.\",\"newEmail\":\"Nouvelle adresse\",\"yourPassword\":\"Mot de passe\",\"emailTaken\":\"Cette adresse a déjà un compte.\",\"emailFailed\":\"L’e-mail n’a pas pu être changé. Réessaie dans un instant.\",\"emailSaved\":\"E-mail changé\",\"passwordIntro\":\"Les autres appareils devront se reconnecter, celui-ci reste connecté.\",\"passwordSaved\":\"Mot de passe changé\",\"wrongPassword\":\"Ce mot de passe n’est pas le bon.\",\"loadFailed\":\"Le compte n’a pas pu être chargé.\",\"noPassword\":\"Aucun, tu te connectes sans\",\"choose\":\"Choisir\",\"choosePasswordTitle\":\"Choisir un mot de passe\",\"choosePasswordIntro\":\"Tu pourras te connecter avec l’e-mail du compte et ce mot de passe, en plus de l’autre façon.\",\"signInAgain\":\"Pour confirmer que c’est toi, reconnecte-toi juste avant (il y a moins de 5 minutes), puis reviens ici.\",\"noWayIn\":\"Pour confirmer que c’est toi, il faut t’être connecté il y a moins de 5 minutes, mais la façon de te connecter n’est plus là. Utilise <i>Mot de passe oublié</i> ou demande un code à l’admin du serveur.\",\"sessionHintNoPassword\":\"Connecté pour 90 jours, puis il faut se reconnecter\",\"moreDevices_one\":\"Voir l’autre\",\"moreDevices_other\":\"Voir les {{count}} autres\",\"private\":\"Profil privé\",\"privateHint\":\"Le mot de passe du compte, pour ouvrir ce profil\",\"trusted\":\"S’ouvre sans mot de passe\",\"askAgain\":\"Redemander\",\"trustedDevices\":\"Appareils de confiance\",\"privateFailed\":\"Le profil privé n’a pas pu être changé. Réessaie dans un instant.\"},\"edit\":\"Modifier\",\"editName\":\"Modifier {{name}}\",\"editProfileTitle\":\"Modifier le profil\",\"profileSaved\":\"Profil enregistré\",\"me\":{\"intro\":\"Revoir la visite guidée, ou remettre les réglages par défaut. Le prénom, la photo, la langue et les statistiques sont dans <i>Mon compte</i>.\",\"help\":\"Aide\",\"tour\":\"Visite guidée\",\"tourHint\":\"Ajouter une source pas à pas, comme au premier jour\",\"replay\":\"Revoir\",\"reset\":\"Remise à zéro\",\"resetSettingsHint\":\"Thèmes, sources, sujets, apparence : tout revient par défaut\",\"resetSettingsTitle\":\"Réinitialiser mes réglages ?\",\"resetSettingsMessage\":\"Thèmes, sources, sujets et apparence reviennent par défaut.\",\"resetAction\":\"Réinitialiser\",\"resetSettingsDone\":\"Réglages réinitialisés\",\"clearStats\":\"Statistiques de lecture\",\"clearStatsHint\":\"Avec les badges et les niveaux, sur tous les appareils\",\"clearStatsTitle\":\"Effacer les stats de lecture ?\",\"clearStatsMessage\":\"Les lectures sont effacées sur tous les appareils. Ça ne se récupère pas.\",\"clearAction\":\"Effacer\",\"clearStatsDone\":\"Statistiques effacées\",\"tourHintTeen\":\"Le fil et comment demander une source, pas à pas\"},\"profiles\":{\"intro\":\"Les ados et les enfants, chacun avec ses sources, ses horaires et son temps par jour. Chacun a son compte, géré par ses parents dans <i>Mon compte › Mes enfants</i>.\",\"deleteTitle\":\"Supprimer {{name}} ?\",\"deleteMessage\":\"Ses enregistrés, ses lectures et ses réglages sont supprimés aussi. Impossible d’annuler.\",\"active\":\"Actif\",\"groups\":{\"teens\":\"Ados\",\"children\":\"Enfants\"}},\"notifications\":{\"errors\":{\"denied\":\"Les notifications sont refusées pour Hodi. Autorise-les dans les réglages de l’appareil, puis réessaie.\",\"unavailable\":\"Les notifications ne sont pas encore activées sur le serveur.\",\"brave\":\"Brave bloque les notifications par défaut. Dans brave://settings/privacy, active « Utiliser les services Google pour la messagerie push », relance Brave puis réessaie.\",\"failed\":\"L’activation n’a pas marché. Réessaie dans un instant.\"},\"disabled\":\"Notifications désactivées\",\"enabled\":\"Notifications activées\",\"unsupportedTitle\":\"Pas disponibles dans ce navigateur\",\"unsupported\":\"Sur iPhone, ajoute Hodi à l’écran d’accueil (iOS 16.4 ou plus) et ouvre-le de là.\",\"onHere\":\"Activées sur cet appareil\",\"offHere\":\"Désactivées sur cet appareil\",\"perDevice\":\"Chaque appareil s’active séparément.\",\"toggle\":\"Notifications sur cet appareil\",\"intro\":\"Hodi peut te prévenir d’un nouvel article sur un sujet suivi avec alerte, d’un article qu’on t’envoie, ou d’une réaction aux partages. Chaque appareil s’active à part, rien n’est envoyé sans accord, et rien n’arrive pendant les heures de silence.\",\"test\":\"Notification de test\",\"testHint\":\"Pour vérifier qu’elles arrivent bien.\",\"testAction\":\"Tester\",\"triggers\":\"Ce qui déclenche une notification\",\"noSubject\":\"Tu ne suis encore aucun sujet.\",\"subjects\":\"Un nouvel article sur un sujet avec alerte : {{alerts}} sur {{total}}. Une par sujet toutes les 3 heures, 12 par jour au plus.\",\"shares\":\"Articles partagés\",\"sharesHint\":\"Quand quelqu’un t’envoie un article ou une vidéo avec <i>Pour…</i>.\",\"reactions\":\"Réactions aux partages\",\"reactionsHint\":\"Quand quelqu’un réagit d’un emoji à un article que tu lui as envoyé.\",\"badge\":\"Pastille sur l’icône\",\"badgeHint\":\"Le nombre de nouveaux articles. Revient à zéro à l’ouverture de Suivis.\",\"silence\":\"Silence\",\"dnd\":\"Ne pas déranger\",\"dndHint\":\"Aucune notification pendant ces heures.\",\"hours\":\"Plage horaire\",\"start\":\"Début du silence\",\"end\":\"Fin du silence\",\"testBody\":\"Les notifications arrivent bien sur cet appareil.\",\"plugins\":\"Plugins\",\"pluginsHint\":\"Ce que les plugins t’envoient, comme la réponse à une demande.\"},\"data\":{\"kb\":\"{{value}} Ko\",\"mb\":\"{{value}} Mo\",\"clearedFreed\":\"Textes vidés ({{size}} libérés)\",\"cleared\":\"Textes vidés\",\"clearFailed\":\"Impossible de vider les textes. Réessaie dans un instant.\",\"server\":\"Serveur\",\"database\":\"Base de données\",\"articles_one\":\"{{total}} article, dont {{texts}} avec son texte\",\"articles_other\":\"{{total}} articles, dont {{texts}} avec leur texte\",\"databaseHint\":\"Articles, réglages, lectures et résumés IA\",\"texts\":\"Texte des articles\",\"textsHint\":\"Gardé pour les relire hors des flux ; au-delà, le titre et le lien restent\",\"days_one\":\"{{count}} jour\",\"days_other\":\"{{count}} jours\",\"kept\":\"Textes gardés\",\"keptHint\":\"Sauf ceux des Enregistrés ; un article rouvert est relu sur son site\",\"clearTitle\":\"Vider les textes ?\",\"clearMessage\":\"Les textes d’articles gardés sur le serveur sont effacés. Les Enregistrés gardent les leurs.\",\"clear\":\"Vider\",\"clearing\":\"Vidage…\",\"backups\":\"Sauvegardes\",\"backupsHint\":\"Une copie de la base chaque nuit, les 7 dernières gardées\",\"backupsCount_one\":\"{{count}} copie\",\"backupsCount_other\":\"{{count}} copies\",\"sevenKept\":\"7 gardées\"},\"household\":{\"wrongPassword\":\"Le mot de passe actuel n’est pas le bon.\",\"passwordFailed\":\"Le mot de passe n’a pas pu être changé. Réessaie dans un instant.\",\"passwordTitle\":\"Changer le mot de passe\",\"currentPassword\":\"Mot de passe actuel\",\"newPassword\":\"Nouveau mot de passe\",\"game\":\"Jeu\",\"gameToggle\":\"Niveaux et badges\",\"gameHint\":\"Des points pour chaque lecture, des niveaux et des badges\"},\"proposals\":{\"inLanguage\":{\"fr\":\"En français\",\"en\":\"En anglais\"}},\"addSource\":{\"replace\":\"Remplacer {{name}}\",\"replaceTitle\":\"Remplacer la source\",\"title\":\"Ajouter une source\",\"how\":\"Comment ajouter\",\"byLink\":\"Par un lien\",\"forTopic\":\"Pour un thème\",\"pickTopic\":\"Choisis un thème\",\"changeTopic\":\"Changer de thème\"},\"about\":{\"intro\":\"Hodi est un logiciel libre, sous licence AGPL-3.0 : son code est ouvert à tous, et chacun peut l’installer chez lui. Ici, la version de cette installation et les crédits de ceux qui l’ont rendu possible.\",\"app\":\"Hodi\",\"version\":\"Version\",\"versionHint\":\"Le numéro de cette installation\",\"licence\":\"Licence\",\"licenceHint\":\"Logiciel libre, sous licence AGPL-3.0\",\"source\":\"Code source\",\"support\":\"Soutenir Hodi\",\"supportHint\":\"Gratuit et sans pub, grâce à ceux qui donnent\",\"supportButton\":\"Patreon\",\"credits\":\"Crédits\",\"people\":{\"antho\":{\"name\":\"Antho\",\"role\":\"Idée, design et direction du projet\"},\"claude\":{\"name\":\"Claude, d’Anthropic\",\"role\":\"L’IA qui a écrit le code avec Antho\"},\"gptImage\":{\"name\":\"GPT Image, d’OpenAI\",\"role\":\"Les avatars des profils Enfant\"},\"lucide\":{\"name\":\"Lucide\",\"role\":\"Les icônes, sous licence ISC\"},\"fonts\":{\"name\":\"Bebas Neue, Archivo et Geist\",\"role\":\"Les polices, sous licence SIL OFL\"}}}}"),
+	settings: /*#__PURE__*/ JSON.parse("{\"logout\":\"Se déconnecter\",\"groups\":{\"reading\":\"Lecture\",\"subjects\":\"Sujets\",\"you\":\"Compte\",\"household\":\"Famille\",\"device\":\"Cet appareil\",\"about\":\"Hodi\"},\"nav\":{\"themes\":\"Thèmes\",\"sources\":\"Sources\",\"followed\":\"Sujets suivis\",\"muted\":\"Sujets masqués\",\"stats\":\"Statistiques\",\"sharing\":\"Partage\",\"profiles\":\"Ados et enfants\",\"ai\":\"IA et crédits\",\"notifications\":\"Notifications\",\"account\":\"Mon compte\",\"shortcuts\":\"Raccourcis clavier\",\"server\":\"Serveur\",\"about\":\"À propos\",\"general\":\"Général\",\"report\":\"Signaler un problème\"},\"hints\":{\"history\":\"Lus et vus, 7 jours\",\"themes\":\"Ordre et visibilité\",\"sources\":\"État des flux\",\"failing\":\"{{count}} en erreur\",\"none\":\"Aucun\",\"stats\":\"Lectures et vidéos\",\"on\":\"Activé\",\"off\":\"Désactivé\",\"callsUsed_one\":\"{{count}} appel sur 24 heures\",\"callsUsed_other\":\"{{count}} appels sur 24 heures\",\"aiOff\":\"Non activée\",\"ai\":\"Appels du jour\",\"onPlural\":\"Activées\",\"offPlural\":\"Désactivées\",\"account\":\"Profil, connexion, région, données\",\"shortcuts\":\"Touche ?\",\"server\":\"Plugins, pour tout le serveur\",\"about\":\"Version, code source, crédits\",\"plugins\":\"Ajouter des fonctions\",\"general\":\"Visite guidée, remise à zéro\",\"display\":\"Thème, taille du texte\",\"report\":\"Un bug, quelque chose qui ne marche pas\"},\"titles\":{\"reading\":\"Lecture\",\"themes\":\"Thèmes\",\"sources\":\"Sources\",\"followed\":\"Sujets suivis\",\"muted\":\"Sujets masqués\",\"notifications\":\"Notifications\",\"stats\":\"Statistiques\",\"ai\":\"IA et crédits\",\"profiles\":\"Ados et enfants\",\"sharing\":\"Partage\",\"account\":\"Mon compte\",\"shortcuts\":\"Raccourcis\",\"about\":\"À propos\",\"plugins\":\"Plugins\",\"plugin\":\"Plugin\",\"general\":\"Général\",\"report\":\"Signaler un problème\"},\"themes\":{\"intro\":\"Les rubriques du fil, dans l’ordre du menu. Glisse-les pour changer cet ordre. Un thème masqué quitte le fil et le menu, mais reste visible pour les autres profils. Un thème sans aucune source n’apparaît pas.\",\"move\":\"Déplacer {{name}} (flèches haut et bas)\",\"hidden\":\"masqué\",\"show\":\"Afficher {{name}}\"},\"reading\":{\"appearance\":\"Apparence\",\"appearanceHint\":\"Poudré : le thème sombre, en rose\",\"themes\":{\"system\":\"Système\",\"light\":\"Clair\",\"dark\":\"Sombre\",\"powder\":\"Poudré\"},\"textSize\":\"Taille du texte\",\"textSizeHint\":\"S’applique au texte des articles\",\"sizes\":[\"Très petit\",\"Normal\",\"Grand\",\"Très grand\",\"Énorme\"],\"hideRead\":\"Masquer les articles lus et les vidéos vues\",\"hideReadHint\":\"Ils restent dans les recherches, les stats et l’historique\",\"history\":\"Historique\"},\"followed\":{\"intro\":\"Un mot ou une expression. Les articles et les vidéos qui en parlent prennent une étoile et vont dans <i>Suivis</i>. Avec son alerte, un sujet t’envoie une notification quand un nouvel article en parle, au plus une toutes les 3 heures.\",\"placeholder\":\"Ajouter un sujet, ex. « Silksong »\",\"field\":\"Sujet à suivre\",\"add\":\"Suivre\",\"emptyTitle\":\"Aucun sujet suivi\",\"emptyHint\":\"Ajoute un mot au-dessus : ses articles iront dans Suivis.\",\"searching\":\"Recherche…\",\"nothingThisWeek\":\"Rien cette semaine\",\"thisWeek\":\"{{count}} cette semaine\",\"alert\":\"Alerte\",\"alertFor\":\"Alerte pour « {{word}} »\",\"unfollow\":\"Ne plus suivre « {{word}} »\",\"pausedTitle\":\"Alertes en pause\",\"paused\":\"Les alertes demandent d’activer les notifications sur cet appareil : <link>Notifications</link>.\"},\"muted\":{\"intro\":\"Les articles et les vidéos dont le titre ou le résumé contient un de ces mots disparaissent du fil, des stories et de <i>Vidéos</i>, mais restent dans la recherche. <i>foot</i> masque aussi <i>football</i>.\",\"placeholder\":\"Ajouter un mot, ex. « Kardashian »\",\"field\":\"Mot à masquer\",\"add\":\"Masquer\",\"emptyTitle\":\"Aucun sujet masqué\",\"emptyHint\":\"Ajoute un mot au-dessus : ses articles quitteront le fil.\",\"hiddenToday_zero\":\"Aucun article masqué aujourd’hui\",\"hiddenToday_one\":\"{{count}} article masqué aujourd’hui\",\"hiddenToday_other\":\"{{count}} articles masqués aujourd’hui\",\"unmute\":\"Ne plus masquer « {{word}} »\"},\"sharing\":{\"intro\":\"Envoie des articles aux autres comptes, et reçois les leurs. Dans le lecteur, <i>Pour…</i> envoie l’article à quelqu’un, avec un mot si tu veux. Ce qu’on t’envoie arrive dans <i>Partages</i>, jamais dans le fil.\",\"toggle\":\"Partager avec les autres\",\"onHint\":\"Tu envoies et tu reçois des articles\",\"offHint\":\"Ni envoi ni réception, Partages est caché\",\"receiveFrom\":\"Recevoir de\",\"mutedHint\":\"Tu ne reçois plus ses articles\",\"receivingHint\":\"Tu reçois ses articles\",\"receive\":\"Recevoir les partages {{name, de}}\"},\"account\":{\"browser\":\"Navigateur\",\"sessionHint\":\"Connecté pour 90 jours, puis le mot de passe est redemandé\",\"thisDevice\":\"Cet appareil\",\"offline\":\"Hors ligne\",\"offlineReading\":\"Lecture hors ligne\",\"ready_one\":\"{{count}} prêt ici\",\"ready_other\":\"{{count}} prêts ici\",\"offlineHint\":\"Le texte des articles du fil pas encore lus, gardé quand l’app est ouverte\",\"deviceIntro\":\"Ce que cet appareil garde de Hodi, et pour combien de temps. La connexion dure 90 jours, puis le mot de passe est redemandé. Le texte des articles pas encore lus est gardé ici, pour les lire sans réseau.\",\"timeZone\":\"Fuseau horaire\",\"timeZoneValue\":\"{{zone}} · {{offset}}\",\"regionFailed\":\"Le fuseau horaire n’a pas pu être enregistré. Réessaie dans un instant.\",\"email\":\"E-mail\",\"password\":\"Mot de passe\",\"passwordChanged\":\"Changé le {{date}}\",\"change\":\"Changer\",\"devices\":\"Appareils\",\"used\":\"Utilisé {{when}}\",\"signOut\":\"Déconnecter\",\"signOutLabel\":\"Déconnecter {{device}}\",\"signedOut\":\"{{device}} déconnecté\",\"yourData\":\"Données\",\"copy\":\"Télécharger une copie\",\"copyHint\":\"Le compte, le profil, les sources, enregistrés, lus, partages et statistiques, dans un fichier JSON\",\"download\":\"Télécharger\",\"delete\":\"Supprimer mon compte\",\"deleteHint\":\"Effacé tout de suite, avec tout ce qu’il contient\",\"deleteHandOver\":\"Nomme d’abord un autre admin du serveur dans Serveur › Comptes\",\"deleteButton\":\"Supprimer\",\"deleteFailed\":\"Le compte n’a pas pu être supprimé. Réessaie dans un instant.\",\"emailTitle\":\"Changer d’e-mail\",\"emailIntro\":\"La nouvelle adresse remplace l’ancienne dès que tu l’enregistres.\",\"newEmail\":\"Nouvelle adresse\",\"yourPassword\":\"Mot de passe\",\"emailTaken\":\"Cette adresse a déjà un compte.\",\"emailFailed\":\"L’e-mail n’a pas pu être changé. Réessaie dans un instant.\",\"emailSaved\":\"E-mail changé\",\"passwordIntro\":\"Les autres appareils devront se reconnecter, celui-ci reste connecté.\",\"passwordSaved\":\"Mot de passe changé\",\"wrongPassword\":\"Ce mot de passe n’est pas le bon.\",\"loadFailed\":\"Le compte n’a pas pu être chargé.\",\"noPassword\":\"Aucun, tu te connectes sans\",\"choose\":\"Choisir\",\"choosePasswordTitle\":\"Choisir un mot de passe\",\"choosePasswordIntro\":\"Tu pourras te connecter avec l’e-mail du compte et ce mot de passe, en plus de l’autre façon.\",\"signInAgain\":\"Pour confirmer que c’est toi, reconnecte-toi juste avant (il y a moins de 5 minutes), puis reviens ici.\",\"noWayIn\":\"Pour confirmer que c’est toi, il faut t’être connecté il y a moins de 5 minutes, mais la façon de te connecter n’est plus là. Utilise <i>Mot de passe oublié</i> ou demande un code à l’admin du serveur.\",\"sessionHintNoPassword\":\"Connecté pour 90 jours, puis il faut se reconnecter\",\"moreDevices_one\":\"Voir l’autre\",\"moreDevices_other\":\"Voir les {{count}} autres\",\"private\":\"Profil privé\",\"privateHint\":\"Le mot de passe du compte, pour ouvrir ce profil\",\"trusted\":\"S’ouvre sans mot de passe\",\"askAgain\":\"Redemander\",\"trustedDevices\":\"Appareils de confiance\",\"privateFailed\":\"Le profil privé n’a pas pu être changé. Réessaie dans un instant.\"},\"edit\":\"Modifier\",\"editName\":\"Modifier {{name}}\",\"editProfileTitle\":\"Modifier le profil\",\"profileSaved\":\"Profil enregistré\",\"me\":{\"intro\":\"Revoir la visite guidée, ou remettre les réglages par défaut. Le prénom, la photo, la langue et les statistiques sont dans <i>Mon compte</i>.\",\"help\":\"Aide\",\"tour\":\"Visite guidée\",\"tourHint\":\"Ajouter une source pas à pas, comme au premier jour\",\"replay\":\"Revoir\",\"reset\":\"Remise à zéro\",\"resetSettingsHint\":\"Thèmes, sources, sujets, apparence : tout revient par défaut\",\"resetSettingsTitle\":\"Réinitialiser mes réglages ?\",\"resetSettingsMessage\":\"Thèmes, sources, sujets et apparence reviennent par défaut.\",\"resetAction\":\"Réinitialiser\",\"resetSettingsDone\":\"Réglages réinitialisés\",\"clearStats\":\"Statistiques de lecture\",\"clearStatsHint\":\"Avec les badges et les niveaux, sur tous les appareils\",\"clearStatsTitle\":\"Effacer les stats de lecture ?\",\"clearStatsMessage\":\"Les lectures sont effacées sur tous les appareils. Ça ne se récupère pas.\",\"clearAction\":\"Effacer\",\"clearStatsDone\":\"Statistiques effacées\",\"tourHintTeen\":\"Le fil et comment demander une source, pas à pas\"},\"profiles\":{\"intro\":\"Les ados et les enfants, chacun avec ses sources, ses horaires et son temps par jour. Chacun a son compte, géré par ses parents dans <i>Mon compte › Mes enfants</i>.\",\"deleteTitle\":\"Supprimer {{name}} ?\",\"deleteMessage\":\"Ses enregistrés, ses lectures et ses réglages sont supprimés aussi. Impossible d’annuler.\",\"active\":\"Actif\",\"groups\":{\"teens\":\"Ados\",\"children\":\"Enfants\"}},\"notifications\":{\"errors\":{\"denied\":\"Les notifications sont refusées pour Hodi. Autorise-les dans les réglages de l’appareil, puis réessaie.\",\"unavailable\":\"Les notifications ne sont pas encore activées sur le serveur.\",\"brave\":\"Brave bloque les notifications par défaut. Dans brave://settings/privacy, active « Utiliser les services Google pour la messagerie push », relance Brave puis réessaie.\",\"failed\":\"L’activation n’a pas marché. Réessaie dans un instant.\"},\"disabled\":\"Notifications désactivées\",\"enabled\":\"Notifications activées\",\"unsupportedTitle\":\"Pas disponibles dans ce navigateur\",\"unsupported\":\"Sur iPhone, ajoute Hodi à l’écran d’accueil (iOS 16.4 ou plus) et ouvre-le de là.\",\"onHere\":\"Activées sur cet appareil\",\"offHere\":\"Désactivées sur cet appareil\",\"perDevice\":\"Chaque appareil s’active séparément.\",\"toggle\":\"Notifications sur cet appareil\",\"intro\":\"Hodi peut te prévenir d’un nouvel article sur un sujet suivi avec alerte, d’un article qu’on t’envoie, ou d’une réaction aux partages. Chaque appareil s’active à part, rien n’est envoyé sans accord, et rien n’arrive pendant les heures de silence.\",\"test\":\"Notification de test\",\"testHint\":\"Pour vérifier qu’elles arrivent bien.\",\"testAction\":\"Tester\",\"triggers\":\"Ce qui déclenche une notification\",\"noSubject\":\"Tu ne suis encore aucun sujet.\",\"subjects\":\"Un nouvel article sur un sujet avec alerte : {{alerts}} sur {{total}}. Une par sujet toutes les 3 heures, 12 par jour au plus.\",\"shares\":\"Articles partagés\",\"sharesHint\":\"Quand quelqu’un t’envoie un article ou une vidéo avec <i>Pour…</i>.\",\"reactions\":\"Réactions aux partages\",\"reactionsHint\":\"Quand quelqu’un réagit d’un emoji à un article que tu lui as envoyé.\",\"badge\":\"Pastille sur l’icône\",\"badgeHint\":\"Le nombre de nouveaux articles. Revient à zéro à l’ouverture de Suivis.\",\"silence\":\"Silence\",\"dnd\":\"Ne pas déranger\",\"dndHint\":\"Aucune notification pendant ces heures.\",\"hours\":\"Plage horaire\",\"start\":\"Début du silence\",\"end\":\"Fin du silence\",\"testBody\":\"Les notifications arrivent bien sur cet appareil.\",\"plugins\":\"Plugins\",\"pluginsHint\":\"Ce que les plugins t’envoient, comme la réponse à une demande.\"},\"data\":{\"kb\":\"{{value}}\xA0Ko\",\"mb\":\"{{value}}\xA0Mo\",\"clearedFreed\":\"Textes vidés ({{size}} libérés)\",\"cleared\":\"Textes vidés\",\"server\":\"Serveur\",\"database\":\"Base de données\",\"articles_one\":\"{{total}} article, dont {{texts}} avec son texte\",\"articles_other\":\"{{total}} articles, dont {{texts}} avec leur texte\",\"databaseHint\":\"Articles, réglages, lectures et résumés IA\",\"texts\":\"Texte des articles\",\"textsHint\":\"Gardé pour les relire hors des flux ; au-delà, le titre et le lien restent\",\"days_one\":\"{{count}} jour\",\"days_other\":\"{{count}} jours\",\"kept\":\"Textes gardés\",\"keptHint\":\"Sauf ceux des Enregistrés ; un article rouvert est relu sur son site\",\"clearTitle\":\"Vider les textes ?\",\"clearMessage\":\"Les textes d’articles gardés sur le serveur sont effacés. Les Enregistrés gardent les leurs.\",\"clear\":\"Vider\",\"clearing\":\"Vidage…\",\"backups\":\"Sauvegardes\",\"backupsHint\":\"Une copie de la base chaque nuit, les 7 dernières gardées\",\"backupsCount_one\":\"{{count}} copie\",\"backupsCount_other\":\"{{count}} copies\",\"sevenKept\":\"7 gardées\"},\"household\":{\"wrongPassword\":\"Le mot de passe actuel n’est pas le bon.\",\"passwordFailed\":\"Le mot de passe n’a pas pu être changé. Réessaie dans un instant.\",\"passwordTitle\":\"Changer le mot de passe\",\"currentPassword\":\"Mot de passe actuel\",\"newPassword\":\"Nouveau mot de passe\",\"game\":\"Jeu\",\"gameToggle\":\"Niveaux et badges\",\"gameHint\":\"Des points pour chaque lecture, des niveaux et des badges\"},\"proposals\":{\"inLanguage\":{\"fr\":\"En français\",\"en\":\"En anglais\"}},\"addSource\":{\"replace\":\"Remplacer {{name}}\",\"replaceTitle\":\"Remplacer la source\",\"title\":\"Ajouter une source\",\"how\":\"Comment ajouter\",\"byLink\":\"Par un lien\",\"forTopic\":\"Pour un thème\",\"pickTopic\":\"Choisis un thème\",\"changeTopic\":\"Changer de thème\",\"inCatalogue\":\"Dans le catalogue\",\"allMine\":\"Toutes les sources du catalogue pour ce thème sont déjà dans Mes sources.\",\"seeCatalogue\":\"Voir plus dans le catalogue\"},\"about\":{\"intro\":\"Hodi est un logiciel libre, sous licence AGPL-3.0 : son code est ouvert à tous, et chacun peut l’installer chez lui. Ici, la version de cette installation et les crédits de ceux qui l’ont rendu possible.\",\"app\":\"Hodi\",\"version\":\"Version\",\"versionHint\":\"Le numéro de cette installation\",\"licence\":\"Licence\",\"licenceHint\":\"Logiciel libre, sous licence AGPL-3.0\",\"source\":\"Code source\",\"support\":\"Soutenir Hodi\",\"supportHint\":\"Gratuit et sans pub, grâce à ceux qui donnent\",\"supportButton\":\"Patreon\",\"credits\":\"Crédits\",\"people\":{\"antho\":{\"name\":\"Antho\",\"role\":\"Idée, design et direction du projet\"},\"claude\":{\"name\":\"Claude, d’Anthropic\",\"role\":\"L’IA qui a écrit le code avec Antho\"},\"gptImage\":{\"name\":\"GPT Image, d’OpenAI\",\"role\":\"Les avatars des profils Enfant\"},\"lucide\":{\"name\":\"Lucide\",\"role\":\"Les icônes, sous licence ISC\"},\"fonts\":{\"name\":\"Bebas Neue, Archivo et Geist\",\"role\":\"Les polices, sous licence SIL OFL\"}}},\"report\":{\"intro\":\"Quelque chose ne marche pas comme prévu ? Décris-le ici : le message part chez <b>{{admin}}</b>, qui gère ce serveur, avec les infos techniques si tu les joins.\",\"introAdmin\":\"Tu gères ce serveur : le message part directement vers l’équipe de Hodi, en ticket sur GitHub ou par e-mail, avec les infos techniques si tu les joins.\",\"message\":\"Ce qui se passe\",\"placeholder\":\"Ce que tu faisais, ce qui s’est passé, ce que tu attendais…\",\"detailsLabel\":\"Infos techniques\",\"join\":\"Joindre les infos techniques\",\"joinHint\":\"Rien d’autre ne part : ni article, ni mot de passe\",\"details\":{\"version\":\"Version de Hodi\",\"browser\":\"Navigateur\",\"screen\":\"Écran et langue\",\"errors\":\"Dernières erreurs\",\"noErrors\":\"Aucune\"},\"send\":\"Signaler\",\"sent\":\"Message envoyé à {{admin}}\",\"failed\":\"Le message n’est pas parti. Réessaie dans un instant.\",\"publicNote\":\"Un ticket sur GitHub est public : n’y mets ni nom, ni e-mail, ni adresse de serveur. Pour un message privé, écris un e-mail.\",\"mail\":\"Écrire un e-mail\",\"github\":\"Ouvrir sur GitHub\",\"mine\":\"Mes signalements\",\"states\":{\"sent\":\"Envoyé\",\"read\":\"Lu\",\"handled\":\"Traité\"},\"tooMany\":\"Tu as déjà envoyé plusieurs signalements aujourd’hui. Réessaie demain.\"}}"),
 	addSource: {
 		videos: "Ses vidéos arrivent dans Vidéos.",
 		readable_one: "{{count}} article sur {{tried}} s’ouvre dans Hodi.",
 		readable_other: "{{count}} articles sur {{tried}} s’ouvrent dans Hodi.",
 		notReadable: "Ses articles ne s’ouvrent pas dans Hodi : leur résumé s’affiche, avec un lien vers le site.",
-		seeSite: "Voir le site de {{name}}",
+		seeSite: "Voir le site {{name, de}}",
 		added: "Ajoutée",
 		removeTopic: "Retirer {{name}}",
 		anotherTopic: "Un autre thème ?",
@@ -2697,7 +2697,7 @@ var L = /* @__PURE__ */ e(t()), ye = (e, t, n, r) => {
 		trying: "Hodi cherche le flux et essaie trois articles. Ça prend quelques secondes.",
 		followedAs: "Déjà suivie sous le nom « {{name}} ».",
 		whichTopics: "Dans quels thèmes ?",
-		whichSection: "Dans quelle section de Vidéos ?",
+		whichTopic: "Dans quel thème ?",
 		topics: "Thèmes de la source",
 		count: "{{added}} / {{limit}} sources sur le serveur",
 		adding: "Ajout…",
@@ -2726,7 +2726,6 @@ var L = /* @__PURE__ */ e(t()), ye = (e, t, n, r) => {
 	},
 	sources: {
 		deleted: "{{name}} supprimée",
-		deleteFailed: "La source n’a pas pu être supprimée. Réessaie dans un instant.",
 		hideLowTitle_one: "Masquer la source peu ouverte ?",
 		hideLowTitle_other: "Masquer les {{count}} sources peu ouvertes ?",
 		hideOneTitle: "Masquer {{name}} ?",
@@ -2746,7 +2745,7 @@ var L = /* @__PURE__ */ e(t()), ye = (e, t, n, r) => {
 		errorTitle: "Erreur : {{error}}",
 		readers_one: "{{formatted}} lecteurs",
 		readers_other: "{{formatted}} lecteurs",
-		changeTopicsOf: "Changer les thèmes de {{name}}",
+		changeTopicsOf: "Changer les thèmes {{name, de}}",
 		changeTopics: "Changer les thèmes",
 		intro: "Les sites et les chaînes qui remplissent le fil, vérifiés toutes les 15 minutes. Une source ajoutée ici ne va que dans les sources de ce compte. Les sources de base se retirent mais ne se suppriment pas.",
 		search: "Chercher une source ou un thème",
@@ -2761,7 +2760,7 @@ var L = /* @__PURE__ */ e(t()), ye = (e, t, n, r) => {
 		allTopics: "Tous les thèmes",
 		loadFailed: "Impossible de charger les sources. Réessaie dans un instant.",
 		noMatch: "Aucune source ne correspond.",
-		topicsOf: "Thèmes de {{name}}",
+		topicsOf: "Thèmes {{name, de}}",
 		replace: "Remplacer par une autre",
 		delete: "Supprimer la source",
 		filterValue: "Filtrer les sources : {{value}}",
@@ -2783,7 +2782,6 @@ var L = /* @__PURE__ */ e(t()), ye = (e, t, n, r) => {
 		on: "IA activée",
 		removed: "IA retirée",
 		remove: "Retirer",
-		removeFailed: "La clé n’a pas pu être retirée. Réessaie dans un instant.",
 		provider: "Fournisseur",
 		model: "Modèle {{model}}",
 		key: "Clé d’API",
@@ -2816,10 +2814,10 @@ var L = /* @__PURE__ */ e(t()), ye = (e, t, n, r) => {
 	hourCycle: {
 		label: "Format des heures",
 		hint: "Réglages, notifications, horaires",
-		option24: "24 h",
-		option12: "12 h",
+		option24: "24\xA0h",
+		option12: "12\xA0h",
 		example24: "21:00",
-		example12: "9:00 PM"
+		example12: "09:00 PM"
 	},
 	confirm: {
 		history: {
@@ -2829,7 +2827,7 @@ var L = /* @__PURE__ */ e(t()), ye = (e, t, n, r) => {
 		},
 		deleteProfile: {
 			title: "Supprimer ce profil ?",
-			message: "Le profil de <b>{{name}}</b> est supprimé avec ses enregistrés, ses lectures, ses points et ses réglages. <b>Il n’y a pas de retour en arrière.</b>",
+			message: "Le profil {{name, deBefore}}<b>{{name}}</b> est supprimé avec ses enregistrés, ses lectures, ses points et ses réglages. <b>Il n’y a pas de retour en arrière.</b>",
 			button: "Supprimer le profil"
 		},
 		deleteSource: {
@@ -2839,7 +2837,7 @@ var L = /* @__PURE__ */ e(t()), ye = (e, t, n, r) => {
 		},
 		hideSource: {
 			title: "Retirer la source ?",
-			message: "Les articles de <b>{{name}}</b> quittent le fil et les thèmes. Tu pourras la reprendre dans le <i>Catalogue</i>.",
+			message: "Les articles {{name, deBefore}}<b>{{name}}</b> quittent le fil et les thèmes. Tu pourras la reprendre dans le <i>Catalogue</i>.",
 			button: "Retirer la source"
 		},
 		hideSources: {
@@ -2873,7 +2871,8 @@ var L = /* @__PURE__ */ e(t()), ye = (e, t, n, r) => {
 			messageServer: "<b>{{email}}</b> et tout ce qu’il contient sont effacés tout de suite\xA0: le profil, les enregistrés, les lectures, les partages et les statistiques. <b>Aucun autre adulte n’a de compte sur ce serveur\xA0: tout le serveur est effacé, avec tous les profils, et repart de zéro.</b> Les copies de sauvegarde l’oublient au plus tard dans {{days}}.",
 			messageServerWith: "<b>{{email}}</b> et tout ce qu’il contient sont effacés tout de suite\xA0: le profil, les enregistrés, les lectures, les partages et les statistiques. <b>Aucun autre adulte n’a de compte sur ce serveur\xA0: tout le serveur est effacé, avec les profils de {{profiles}}, et repart de zéro.</b> Les copies de sauvegarde l’oublient au plus tard dans {{days}}.",
 			button: "Supprimer",
-			messageChildren: "<b>{{email}}</b> et tout ce qu’il contient sont effacés tout de suite : le profil, les enregistrés, les lectures, les partages et les statistiques. <b>Tu es le seul parent de {{children}} : leurs comptes partent aussi.</b> Les copies de sauvegarde l’oublient au plus tard dans {{days}}."
+			messageChildren_one: "<b>{{email}}</b> et tout ce qu’il contient sont effacés tout de suite : le profil, les enregistrés, les lectures, les partages et les statistiques. <b>Tu es le seul parent de {{children}} : son compte part aussi.</b> Les copies de sauvegarde l’oublient au plus tard dans {{days}}.",
+			messageChildren_other: "<b>{{email}}</b> et tout ce qu’il contient sont effacés tout de suite : le profil, les enregistrés, les lectures, les partages et les statistiques. <b>Tu es le seul parent de {{children}} : leurs comptes partent aussi.</b> Les copies de sauvegarde l’oublient au plus tard dans {{days}}."
 		},
 		signOutDevice: {
 			title: "Déconnecter {{device}}\xA0?",
@@ -2882,7 +2881,7 @@ var L = /* @__PURE__ */ e(t()), ye = (e, t, n, r) => {
 		},
 		removeYoungDevice: {
 			title: "Retirer {{device}}\xA0?",
-			message: "Cet appareil n’ouvrira plus le profil de <b>{{name}}</b>. Pour le relier à nouveau, il faudra un nouveau code.",
+			message: "Cet appareil n’ouvrira plus le profil {{name, deBefore}}<b>{{name}}</b>. Pour le relier à nouveau, il faudra un nouveau code.",
 			button: "Retirer"
 		},
 		removeMail: {
@@ -2904,12 +2903,12 @@ var L = /* @__PURE__ */ e(t()), ye = (e, t, n, r) => {
 		},
 		resetPassword: {
 			title: "Nouveau mot de passe\xA0?",
-			message: "Le code qui suit permet de choisir un nouveau mot de passe pour le compte de <b>{{name}}</b>, et donc d’y entrer. Confirme avec le mot de passe pour le créer.",
+			message: "Le code qui suit permet de choisir un nouveau mot de passe pour le compte {{name, deBefore}}<b>{{name}}</b>, et donc d’y entrer. Confirme avec le mot de passe pour le créer.",
 			button: "Créer le code"
 		},
 		cancelInvitation: {
 			title: "Annuler l’invitation ?",
-			message: "Le code de <b>{{name}}</b> ne marchera plus. Tu pourras l’inviter à nouveau.",
+			message: "Le code {{name, deBefore}}<b>{{name}}</b> ne marchera plus. Tu pourras l’inviter à nouveau.",
 			button: "Annuler l’invitation"
 		},
 		privateOn: {
@@ -2922,8 +2921,8 @@ var L = /* @__PURE__ */ e(t()), ye = (e, t, n, r) => {
 			message_one: "Le profil part de <i>Qui lit ?</i> sur cet appareil, mais le compte et les lectures restent intacts. <b>{{others}}</b> reste ici. Pour revenir plus tard, touche <i>Ajouter</i> et entre l’e-mail et le mot de passe du compte.",
 			message_other: "Le profil part de <i>Qui lit ?</i> sur cet appareil, mais le compte et les lectures restent intacts. <b>{{others}}</b> restent ici. Pour revenir plus tard, touche <i>Ajouter</i> et entre l’e-mail et le mot de passe du compte.",
 			messageAlone: "Cet appareil revient à la connexion. Le compte et les lectures restent intacts.",
-			messageLast_one: "Plus aucun adulte ne sera connecté sur cet appareil : <b>{{young}}</b> quitte aussi <i>Qui lit ?</i>, faute de compte. L’appareil revient à la connexion, et les lectures restent intactes. Un adulte pourra le reconnecter quand il veut.",
-			messageLast_other: "Plus aucun adulte ne sera connecté sur cet appareil : <b>{{young}}</b> quittent aussi <i>Qui lit ?</i>, faute de compte. L’appareil revient à la connexion, et les lectures restent intactes. Un adulte pourra le reconnecter quand il veut.",
+			messageLast_one: "Plus aucun adulte ne sera connecté sur cet appareil : <b>{{young}}</b> quitte aussi <i>Qui lit ?</i> et se reconnectera avec son identifiant. L’appareil revient à la connexion, et les lectures restent intactes. Un adulte pourra le reconnecter quand il veut.",
+			messageLast_other: "Plus aucun adulte ne sera connecté sur cet appareil : <b>{{young}}</b> quittent aussi <i>Qui lit ?</i> et se reconnecteront avec leur identifiant. L’appareil revient à la connexion, et les lectures restent intactes. Un adulte pourra le reconnecter quand il veut.",
 			button: "Se déconnecter"
 		}
 	},
@@ -2934,8 +2933,8 @@ var L = /* @__PURE__ */ e(t()), ye = (e, t, n, r) => {
 		timeZone: "Il fixe <b>le début de chaque jour</b> : nouveau fil, <i>Résumé du jour</i>, heures calmes et temps d’écran des jeunes.",
 		country: "Il situe les <b>recherches web de l’IA</b> : <i>il fera beau demain ?</i> cherche près de chez toi.",
 		share: "Le <b>lien d’origine</b>, vers le site qui l’a publié, à envoyer où tu veux.",
-		addSource: "Colle le <b>lien d’un site</b>, ou choisis un thème pour que l’IA te propose des sites. La source arrive dans <i>Mes sources</i>.",
-		addSourceLink: "Colle le <b>lien d’un site</b>, d’un flux RSS ou d’une chaîne YouTube. La source arrive dans <i>Mes sources</i>.",
+		addSource: "Colle le <b>lien d’un site</b>, ou choisis un thème : ses sources du catalogue, puis celles que l’IA trouve. La source arrive dans <i>Mes sources</i>.",
+		addSourceTopic: "Colle le <b>lien d’un site</b>, ou choisis un thème pour voir ses sources du catalogue. La source arrive dans <i>Mes sources</i>.",
 		replaceSource: "Trouve une autre source pour remplacer <b>{{name}}</b>. Elle est masquée dès que la nouvelle est ajoutée.",
 		aiTurnOn: "Colle une <b>clé d’API</b> du fournisseur. Elle est vérifiée sans dépenser de crédits, puis gardée sur ce serveur.",
 		aiReplace: "La nouvelle clé remplace l’ancienne <b>pour ce compte</b>. Elle est vérifiée sans dépenser de crédits.",
@@ -2949,8 +2948,6 @@ var L = /* @__PURE__ */ e(t()), ye = (e, t, n, r) => {
 		sources: "Le catalogue jeunesse, rangé par thème. Les sources de base sont allumées au départ : garde celles qui lui conviennent. <b>Seules les sources allumées</b> arrivent dans son fil.",
 		shareTo: "Choisis une ou plusieurs personnes. L’article arrive dans leurs <i>Partages</i>, avec un mot si tu en écris un.",
 		ask: "Colle le lien d’un site ou d’une chaîne YouTube. <b>Les parents</b> reçoivent la demande : s’ils l’acceptent, elle arrive dans le fil ou dans <i>Vidéos</i>.",
-		request: "<b>{{name}}</b> aimerait ajouter cette source à son fil. Acceptée, elle n’apparaît <b>que pour {{name}}</b>, rangée dans le thème ci-dessous.",
-		requestChannel: "<b>{{name}}</b> aimerait suivre cette chaîne. Acceptée, elle n’apparaît <b>que pour {{name}}</b>, dans ses <i>Vidéos</i>.",
 		passwordOpen: "<b>{{name}}</b> a son propre compte. Tape son mot de passe pour ouvrir son profil sur cet appareil.",
 		shareToHandle: "Choisis une ou plusieurs personnes, ou ajoute quelqu’un par son <b>@identifiant</b>. L’article arrive dans leurs <i>Partages</i>, avec un mot si tu en écris un."
 	},
@@ -3002,9 +2999,11 @@ var L = /* @__PURE__ */ e(t()), ye = (e, t, n, r) => {
 			install: "Autoriser et installer",
 			installAnyway: "Installer quand même",
 			errors: {
-				too_big: "Ce fichier est trop gros (50 Mo au plus).",
+				too_big: "Ce fichier est trop gros (50\xA0Mo au plus).",
 				not_a_package: "Ce fichier n’est pas un plugin Hodi.",
 				invalid_manifest: "Ce plugin est mal décrit, il ne peut pas être installé.",
+				outdated_api: "Ce plugin a été fait pour une ancienne version de Hodi : installe sa nouvelle version.",
+				newer_sdk: "Ce plugin a été fait pour une version plus récente de Hodi : mets Hodi à jour d’abord.",
 				not_found: "Le fichier a expiré, choisis-le à nouveau.",
 				failed: "L’envoi a échoué. Réessaie.",
 				signed_only: "Ce plugin n’est pas vérifié et demande des accès réservés aux plugins vérifiés."
@@ -3012,15 +3011,15 @@ var L = /* @__PURE__ */ e(t()), ye = (e, t, n, r) => {
 			forAllHint: "Tous les profils peuvent s’en servir",
 			forAdminHint: "Les autres profils ne le voient pas",
 			dropHere: "Dépose le fichier ici",
-			dropHint: ".hodi-plugin · 50 Mo max",
+			dropHint: ".hodi-plugin · 50\xA0Mo max",
 			update: "Mise à jour",
 			fromFile: "Installer depuis un fichier"
 		},
 		restart: {
 			title: "Hodi redémarre",
 			text: "Ça prend quelques secondes. La page se recharge toute seule.",
-			installing: "Installation de {{name}}",
-			removing: "Suppression de {{name}}",
+			installing: "Installation {{name, de}}",
+			removing: "Suppression {{name, de}}",
 			slowTitle: "Hodi ne répond pas encore",
 			slowText: "Le redémarrage prend plus de temps que prévu."
 		},
@@ -3030,6 +3029,9 @@ var L = /* @__PURE__ */ e(t()), ye = (e, t, n, r) => {
 		outdated: "Il a été écrit pour une ancienne version de Hodi. Installe sa nouvelle version pour l’utiliser.",
 		outdatedHint: "Trop ancien pour cette version de Hodi",
 		outdatedToggleHint: "Impossible tant qu’il n’est pas à jour",
+		newerSdk: "Il a été fait pour une version plus récente de Hodi. Mets Hodi à jour pour l’utiliser.",
+		newerSdkHint: "Trop récent pour cette version de Hodi",
+		newerSdkToggleHint: "Impossible tant que Hodi n’est pas à jour",
 		installUpdate: "Mettre à jour",
 		unsignedChip: "Non vérifié",
 		unsignedTitle: "Personne n’a vérifié ce plugin",
@@ -3066,7 +3068,7 @@ var L = /* @__PURE__ */ e(t()), ye = (e, t, n, r) => {
 		plugin: "Plugin",
 		confirmUnsigned: {
 			title: "Installer ce code ?",
-			message: "Personne n’a vérifié le code de <b>{{name}}</b>. Il tourne à part et ne touche qu’à ses propres données et à ce qu’il annonce. <b>Ses pages ne s’afficheront pas</b> : seuls les plugins vérifiés en ajoutent à Hodi.",
+			message: "Personne n’a vérifié le code {{name, deBefore}}<b>{{name}}</b>. Il tourne à part et ne touche qu’à ses propres données et à ce qu’il annonce. <b>Ses pages ne s’afficheront pas</b> : seuls les plugins vérifiés en ajoutent à Hodi.",
 			button: "Installer quand même"
 		},
 		pageMissingTitle: "Page introuvable",
@@ -3124,12 +3126,14 @@ var L = /* @__PURE__ */ e(t()), ye = (e, t, n, r) => {
 				checksum_mismatch: "Le fichier téléchargé n’est pas celui de la liste : Hodi ne l’installe pas.",
 				not_a_package: "Ce fichier n’est pas un plugin Hodi.",
 				invalid_manifest: "Ce plugin est mal décrit, il ne peut pas être installé.",
+				outdated_api: "Ce plugin a été fait pour une ancienne version de Hodi : installe sa nouvelle version.",
+				newer_sdk: "Ce plugin a été fait pour une version plus récente de Hodi : mets Hodi à jour d’abord.",
 				signed_only: "Ce plugin n’est pas vérifié et demande des accès réservés aux plugins vérifiés.",
 				failed: "Le téléchargement a échoué. Réessaie."
 			}
 		}
 	},
-	server: /* @__PURE__ */ JSON.parse("{\"title\":\"Serveur\",\"nav\":\"Les sections du serveur\",\"backToApp\":\"Retour à Hodi\",\"support\":\"Soutenir Hodi\",\"supportHint\":\"Gratuit et sans pub\",\"backToServer\":\"Retour au serveur\",\"groups\":{\"settings\":\"Réglages\"},\"titles\":{\"overview\":\"Vue d’ensemble\",\"accounts\":\"Comptes\",\"general\":\"Général\",\"content\":\"Contenu\",\"backups\":\"Sauvegardes\",\"mail\":\"E-mail\",\"plugins\":\"Plugins\",\"notifications\":\"Alertes\",\"inbox\":\"À traiter\",\"blocks\":\"Blocages\"},\"pluginsIntro\":\"Des fonctions en plus, pour tout le serveur, depuis le registre de Hodi ou un fichier. Chaque plugin tourne à part, avec ses propres données. Seuls les plugins vérifiés ajoutent des pages à Hodi.\",\"hints\":{\"overview\":\"Totaux, qui est en ligne\",\"accounts\":\"Les e-mails et leurs profils\",\"general\":\"L’adresse de Hodi et la page d’accueil\",\"content\":\"Durées et sources\",\"backups\":\"Copies de toute la base de données\",\"mail\":\"Le serveur d’envoi des e-mails\",\"notifications\":\"E-mail et push, pour chaque type\",\"inbox\":\"Les demandes à régler\",\"inboxWaiting_one\":\"{{count}} demande à traiter\",\"inboxWaiting_other\":\"{{count}} demandes à traiter\",\"blocks\":\"Sources bloquées, adresses\"},\"overview\":{\"intro\":\"Le serveur en totaux, comparé à la période d’avant. Le serveur compte, il ne regarde pas : jamais ce qu’une personne lit.\",\"period\":\"Période\",\"span\":{\"days\":\"{{count}} j\",\"yearShort\":\"1 an\",\"all\":\"Tout\",\"year\":\"1 an\"},\"metrics\":{\"visits\":\"Visites / jour\",\"articles\":\"Articles lus\",\"hours\":\"Heures de lecture\",\"videos\":\"Vidéos vues\",\"shares\":\"Partages\"},\"hoursUnit\":\"h\",\"byDay\":\"{{metric}}, jour par jour\",\"legend\":{\"days_one\":\"Ce jour\",\"days_other\":\"Ces {{count}} jours\",\"daysBefore_one\":\"Le jour d’avant\",\"daysBefore_other\":\"Les {{count}} jours d’avant\",\"year\":\"Ces 12 mois\",\"yearBefore\":\"Les 12 mois d’avant\",\"all\":\"Depuis le début\"},\"online\":\"En ligne maintenant\",\"live\":\"Direct\",\"onlineEmpty\":\"Personne en ce moment\",\"device\":{\"phone\":\"Téléphone\",\"tablet\":\"Tablette\",\"computer\":\"Ordinateur\"},\"profiles_one\":\"Profil\",\"profiles_other\":\"Profils\",\"adults\":\"Adultes\",\"young\":\"Ados et enfants\",\"added\":\"+{{count}} en {{span}}\",\"addedAll\":\"+{{count}} au total\",\"top\":{\"topics\":\"Thèmes les plus lus\",\"sources\":\"Sources les plus lues\",\"share\":\"Part des lectures\",\"read\":\"Articles lus\"},\"nothing\":\"Rien de lu sur cette période\",\"health\":{\"title\":\"Santé du serveur\",\"sources\":\"Flux des sources\",\"sourcesOk\":\"{{count}} sur {{count}} à jour\",\"sourcesFailing\":\"{{failing}} en erreur sur {{count}}\",\"backup\":\"Dernière sauvegarde\",\"noBackup\":\"Aucune\",\"mail\":\"E-mail\",\"mailOn\":\"Configuré\",\"mailOff\":\"Pas configuré\",\"plugins\":\"Plugins\",\"pluginsOn_one\":\"{{count}} actif\",\"pluginsOn_other\":\"{{count}} actifs\",\"noPlugins\":\"Aucun\",\"version\":\"Version\"},\"dates\":{\"title\":\"Choisir les dates\",\"from\":\"Du\",\"to\":\"Au\",\"previous\":\"Mois précédent\",\"next\":\"Mois suivant\",\"apply\":\"Appliquer\",\"clear\":\"Revenir à 7 jours\"},\"pluginFailed\":\"Ce plugin n’a pas pu s’afficher.\"},\"people\":{\"searchAccounts\":\"Chercher un compte\",\"accountsMeta_one\":\"{{count}} compte\",\"accountsMeta_other\":\"{{count}} comptes\",\"noProfile\":\"Sans profil\",\"noMatchAccounts\":\"Aucun compte ne correspond.\",\"backToAccounts\":\"Retour aux comptes\",\"failed\":\"Impossible de charger la liste.\",\"account\":{\"intro\":\"Le serveur voit le compte, jamais ce qui y est lu ni ses réglages.\",\"section\":\"Compte\",\"email\":\"E-mail\",\"role\":\"Rôle\",\"roles\":{\"member\":\"Adulte\",\"none\":\"Sans profil\"},\"serverAdmin\":\"Admin du serveur\",\"lastSeen\":\"Dernière connexion\",\"never\":\"Jamais\",\"lastSeenValue\":\"{{date}} · {{time}}\",\"devices\":\"Appareils connectés\",\"created\":\"Créé le\",\"reset\":\"Mot de passe oublié\",\"resetLabel\":\"Faire un code\",\"resetOnRequest\":\"Seulement quand la personne en demande un.\",\"own\":\"Le tien se change dans Réglages › Mon compte\",\"deleteSection\":\"Supprimer ou bloquer\",\"serverAdminSection\":\"Admin du serveur\",\"makeServerAdmin\":\"Nommer admin du serveur\",\"serverAdminHint\":\"Gère Serveur comme toi : les comptes, les sauvegardes, les plugins\",\"serverAdminButton\":\"Nommer\",\"delete\":\"Supprimer ce compte\",\"deleteHint\":\"Son profil et tout ce qu’il contient partent avec lui\",\"deleteButton\":\"Supprimer\",\"confirmDelete\":{\"title\":\"Supprimer ce compte\xA0?\",\"message\":\"<b>{{email}}</b> est effacé tout de suite avec son profil, ses enregistrés, ses lectures, ses partages et ses statistiques. Les copies de sauvegarde l’oublient au plus tard dans {{days}}. <b>Il n’y a pas de retour en arrière.</b>\"},\"codeAsked\":\"Code demandé\",\"codeAskedTitle\":\"Code demandé le {{date}} à {{time}}\",\"codeAskedText\":\"{{name}} a oublié son mot de passe et ce serveur n’envoie pas d’e-mails. Fais-lui un code, puis transmets-le-lui de la main à la main ou par message.\",\"block\":\"Bloquer ce compte\",\"blockHint\":\"Supprimé, et son e-mail ne pourra plus revenir\",\"blockButton\":\"Bloquer\",\"confirmBlock\":{\"title\":\"Bloquer ce compte\xA0?\",\"message\":\"<b>{{email}}</b> est effacé tout de suite, comme avec <i>Supprimer</i>, et cette adresse ne pourra plus créer de compte sur ce serveur. À la connexion, la personne lit <i>Ce compte a été bloqué sur ce serveur</i>. <b>Il n’y a pas de retour en arrière.</b>\"}}},\"general\":{\"intro\":\"L’adresse de Hodi, que les liens des e-mails ouvrent, et la page d’accueil publique. Un navigateur qui n’a jamais ouvert Hodi arrive sur ce site, par exemple une page de présentation ; les autres arrivent sur <i>Connexion</i>.\",\"addresses\":\"Adresses\",\"invalid\":\"Écris une adresse complète, avec https://.\",\"saved\":\"Adresse enregistrée\",\"failed\":\"L’adresse n’a pas pu être enregistrée.\",\"loadFailed\":\"Ces réglages n’ont pas pu être chargés.\",\"appUrl\":{\"label\":\"Adresse de Hodi\",\"none\":\"Pas encore indiquée\",\"intro\":\"L’adresse à laquelle on ouvre Hodi, telle qu’on la tape dans un navigateur. Les liens des e-mails y mènent : sans elle, <i>Mot de passe oublié</i> n’apparaît pas sur <i>Connexion</i>.\",\"field\":\"Adresse de Hodi\",\"placeholder\":\"https://hodi.exemple.be\"},\"publicHome\":{\"label\":\"Page d’accueil publique\",\"none\":\"Aucune : Connexion s’ouvre\",\"intro\":\"Une personne qui n’a jamais ouvert Hodi sur son navigateur arrive sur ce site, par exemple une page de présentation. Laisse vide pour ouvrir <i>Connexion</i>.\",\"field\":\"Adresse du site\",\"placeholder\":\"https://exemple.be\"}},\"content\":{\"intro\":\"Combien de temps le serveur garde ce qu’il récupère, et combien de sources il peut suivre. Des durées courtes gardent la base légère ; un article enregistré garde toujours son texte.\",\"durations\":\"Durées\",\"sources\":\"Sources\",\"less\":\"Moins\",\"more\":\"Plus\",\"saved\":\"Réglage enregistré\",\"failed\":\"Impossible d’enregistrer le réglage.\",\"loadFailed\":\"Impossible de charger les réglages.\",\"bounds\":\"De {{min}} à {{max}} jours, {{byDefault}} par défaut.\",\"articleDays\":{\"label\":\"Articles\",\"title\":\"Durée des articles\",\"intro\":\"Combien de jours un article reste dans le fil, dans la recherche et dans les thèmes.\"},\"videoDays\":{\"label\":\"Vidéos\",\"title\":\"Durée des vidéos\",\"intro\":\"Combien de jours une vidéo ou un épisode reste dans <i>Vidéos</i>. Une vidéo ne prend presque pas de place : son titre et son image.\"},\"textDays\":{\"label\":\"Texte des articles\",\"title\":\"Durée des textes\",\"intro\":\"Combien de jours le serveur garde le texte d’un article lu dans Hodi, et ses images. Un article enregistré garde toujours les siens.\"},\"maxSources\":{\"label\":\"Sources du serveur\",\"title\":\"Sources du serveur\",\"intro\":\"Combien de sources le serveur peut suivre, tous les comptes ensemble : il récupère chacune d’elles. S’il en suit déjà plus, il les garde, mais personne ne peut plus en ajouter.\",\"toggle\":\"Limiter les sources\",\"toggleHint\":\"Sinon, chacun en ajoute autant qu’il veut.\",\"unlimited\":\"Illimité\"},\"validation\":{\"label\":\"Valider les sources\",\"hint\":\"Une source ajoutée attend dans À traiter avant d’entrer dans le catalogue\",\"failed\":\"Le réglage n’a pas pu être enregistré. Réessaie dans un instant.\"}},\"backups\":{\"intro\":\"Chaque nuit, une copie de toute la base et des données des plugins. Elle contient les données de tout le monde : un mot de passe la protège, et mieux vaut en garder une hors du serveur. La copie d’un seul compte est dans <i>Mon compte</i>.\",\"settings\":\"Réglages\",\"kept\":\"Copies gardées\",\"keptValue_one\":\"{{count}} copie\",\"keptValue_other\":\"{{count}} copies\",\"keptIntro\":\"Combien de copies le serveur garde : la plus ancienne part quand une nouvelle arrive. Une donnée supprimée reste au plus ce nombre de jours dans les copies.\",\"keptBounds\":\"De {{min}} à {{max}}, {{byDefault}} par défaut.\",\"now\":\"Sauvegarder maintenant\",\"nowHint\":\"Avant une mise à jour, par exemple\",\"nowButton\":\"Sauvegarder\",\"done\":\"Copie faite\",\"failed\":\"La copie n’a pas pu être faite.\",\"saved\":\"Réglage enregistré\",\"saveFailed\":\"Impossible d’enregistrer le réglage.\",\"loadFailed\":\"Impossible de charger les copies.\",\"list_one\":\"{{count}} copie · {{size}}\",\"list_other\":\"{{count}} copies · {{size}}\",\"empty\":\"Aucune copie pour l’instant\",\"when\":\"{{date}} · {{time}}\",\"download\":\"Télécharger\",\"downloadLabel\":\"Télécharger la copie du {{date}}\",\"downloadTitle\":\"Télécharger la copie\",\"downloadIntro\":\"La copie du <b>{{date}} à {{time}}</b> contient les données de tout le monde. Le mot de passe du compte la protège.\",\"downloadFailed\":\"La copie n’a pas pu être téléchargée.\",\"more_one\":\"Voir l’autre\",\"more_other\":\"Voir les {{count}} autres\",\"less\":\"Moins\",\"more2\":\"Plus\",\"restore\":\"Restaurer\",\"restoreLabel\":\"Restaurer la copie du {{date}}\",\"restoreTitle\":\"Restaurer la copie\",\"restoreIntro\":\"Tout le serveur revient au <b>{{date}} à {{time}}</b> : les comptes, les profils, les lectures, les données des plugins. Ce qui a changé depuis disparaît, mais Hodi garde d’abord une copie de l’état actuel. Ce qui a été supprimé depuis reste supprimé : un compte, un profil. Un plugin retiré depuis ne revient pas : ses données restent 30 jours, le temps de le réinstaller. Puis Hodi redémarre, et chacun se reconnecte si besoin.\",\"restoreFailed\":\"La copie n’a pas pu être restaurée.\",\"restoring\":\"Restauration de la copie du {{date}} à {{time}}\"},\"mail\":{\"intro\":\"Le serveur par lequel Hodi envoie ses e-mails : <i>Mot de passe oublié</i> et ceux des plugins. Tant qu’il n’est pas réglé, Hodi n’en envoie aucun et ce lien n’apparaît pas sur <i>Connexion</i>.\",\"server\":\"Serveur d’envoi\",\"notSet\":\"Pas encore réglé\",\"set\":\"Régler\",\"host\":\"Serveur\",\"hostValue\":\"{{host}}:{{port}} · {{security}}\",\"security\":\"Sécurité\",\"securities\":{\"starttls\":\"STARTTLS\",\"tls\":\"TLS\",\"none\":\"Aucune\"},\"port\":\"Port\",\"user\":\"Identifiant\",\"userPlaceholder\":\"Vide si le serveur n’en demande pas\",\"noUser\":\"Aucun\",\"password\":\"Mot de passe\",\"passwordKept\":\"Inchangé\",\"sender\":\"Expéditeur\",\"dialogTitle\":\"Serveur d’envoi\",\"dialogIntro\":\"Ces réglages viennent de l’hébergeur des e-mails (Gmail, OVH, Infomaniak…). STARTTLS va avec le port 587, TLS avec le 465.\",\"saved\":\"Réglages enregistrés\",\"saveFailed\":\"Impossible d’enregistrer les réglages.\",\"invalid\":\"Un champ n’est pas valable : vérifie le serveur, le port et l’adresse de l’expéditeur.\",\"loadFailed\":\"Impossible de charger les réglages.\",\"test\":\"Envoyer un essai\",\"testHint\":\"Un e-mail à l’adresse de ce compte\",\"testButton\":\"Envoyer\",\"testSent\":\"Essai envoyé à {{email}}\",\"failedUnreachable\":\"Le serveur ne répond pas : vérifie le serveur, le port et la sécurité.\",\"failedAuth\":\"Le serveur refuse l’identifiant ou le mot de passe.\",\"failedRefused\":\"Le serveur refuse l’e-mail : vérifie l’adresse de l’expéditeur.\",\"remove\":\"Ne plus envoyer d’e-mails\",\"removeHint\":\"Hodi oublie ces réglages\",\"removeButton\":\"Retirer\",\"removed\":\"Réglages retirés\",\"serverIntro\":\"L’adresse du serveur d’envoi et sa sécurité, données par l’hébergeur de l’adresse e-mail (Gmail, OVH, Infomaniak…). STARTTLS va avec le port 587, TLS avec le 465.\",\"loginIntro\":\"L’identifiant et le mot de passe du serveur d’envoi, souvent l’adresse e-mail et son mot de passe. Laisse vide si le serveur n’en demande pas. Une fois enregistré, le mot de passe n’est plus jamais affiché.\",\"senderIntro\":\"L’adresse d’où partent les e-mails de Hodi, par exemple no-reply@exemple.be. Le serveur d’envoi doit accepter de l’utiliser.\",\"toFill\":\"À remplir\"},\"notifications\":{\"title\":\"Alertes\",\"intro\":\"Comment le serveur te prévient de chaque chose : par e-mail, en push sur les appareils où tu es connecté, ou les deux. Tout reste aussi dans <i>Notifications</i>.\",\"core\":\"Serveur\",\"thisDevice\":\"Cet appareil\",\"device\":\"Push sur cet appareil\",\"deviceHint\":\"Les notifications en push arrivent ici\",\"email\":\"E-mail\",\"push\":\"Push\",\"choice\":\"{{kind}} : {{way}}\",\"noMailTitle\":\"L’e-mail du serveur n’est pas configuré\",\"noMailText\":\"Les notifications par e-mail restent désactivées jusque-là.\",\"configure\":\"Configurer\",\"emptyTitle\":\"Rien à signaler pour l’instant\",\"emptyText\":\"Les plugins installés ajoutent ici ce qu’ils peuvent te signaler.\",\"denied\":\"Les notifications sont bloquées pour Hodi dans ce navigateur.\",\"unsupported\":\"Ce navigateur ne reçoit pas de notifications. Sur iPhone, ajoute Hodi à l’écran d’accueil.\",\"failed\":\"Impossible d’activer le push sur cet appareil.\",\"loadFailed\":\"Impossible de charger les notifications.\",\"saveFailed\":\"Ce choix n’a pas pu être enregistré.\",\"weeklyReport\":{\"label\":\"Rapport de la semaine\",\"hint\":\"Le lundi à 08:00, les chiffres de la semaine\"},\"codeRequest\":{\"label\":\"Demandes de code\",\"hint\":\"Quand quelqu’un a oublié son mot de passe\"},\"sourceReview\":{\"label\":\"Sources à valider\",\"hint\":\"Quand une source ajoutée attend une décision\"},\"sourceReport\":{\"label\":\"Sources signalées\",\"hint\":\"Quand un compte signale une source\"},\"shareReport\":{\"label\":\"Partages signalés\",\"hint\":\"Quand un compte signale un partage reçu\"}},\"inbox\":{\"intro\":\"Ce que le serveur te demande de faire. Une demande réglée passe dans <i>Traité</i>, où elle reste 7 jours.\",\"emptyTitle\":\"Rien pour l’instant\",\"emptyHint\":\"Ce que le serveur te demande de faire arrive ici.\",\"handledEmptyTitle\":\"Rien de traité\",\"handledEmptyHint\":\"Une demande réglée reste ici 7 jours.\",\"choose\":\"Choisir comment être prévenu\",\"meta_one\":\"{{count}} à traiter\",\"meta_other\":\"{{count}} à traiter\",\"filter\":\"Filtrer par sorte\",\"kinds\":{\"all\":\"Tout\",\"source\":\"Sources\",\"code\":\"Mots de passe\",\"plugin\":\"Plugins\",\"handled\":\"Traité\",\"report\":\"Signalements\"},\"failed\":\"Impossible de charger À traiter\",\"back\":\"Retour à À traiter\",\"noneTitle\":\"Rien à traiter\",\"noneHint\":\"Choisis une demande dans la liste.\",\"handled\":\"Traité le {{date}}\",\"source\":{\"kinds\":{\"article\":\"Articles\",\"video\":\"Vidéos\",\"podcast\":\"Podcasts\"},\"topics\":\"Thèmes de {{name}}\",\"teen\":\"Convient aux ados\",\"teenHint\":\"Les parents peuvent la donner à un ado\",\"child\":\"Convient aux enfants\",\"childHint\":\"Les parents peuvent la donner à un enfant\",\"refuse\":\"Refuser\",\"refuseTitle\":\"Refuser {{name}} ?\",\"refuseText\":\"<b>{{name}}</b> n’entre pas dans le catalogue du serveur. Elle pourra être demandée de nouveau dans 30 jours.\",\"accept\":\"Accepter\",\"accepted\":\"{{name}} acceptée dans le catalogue\",\"refused\":\"{{name}} refusée\",\"failed\":\"La décision n’a pas pu être enregistrée. Réessaie dans un instant.\",\"what\":\"La source\",\"topicsLabel\":\"Ses thèmes\",\"young\":\"Pour les jeunes\"},\"report\":{\"what\":\"La source\",\"why\":\"Les motifs\",\"count_one\":\"{{count}} signalement\",\"count_other\":\"{{count}} signalements\",\"ignore\":\"Ignorer\",\"unlist\":\"Retirer du catalogue\",\"unlistTitle\":\"Retirer {{name}} du catalogue ?\",\"unlistText\":\"<b>{{name}}</b> n’est plus proposée. Ceux qui la lisent la gardent dans <i>Mes sources</i>.\",\"ignored\":\"Signalement ignoré\",\"unlisted\":\"{{name}} est retirée du catalogue\",\"failed\":\"Ce choix n’a pas pu être enregistré\"},\"share\":{\"what\":\"Le partage\",\"note\":\"Son mot\",\"why\":\"Le motif\",\"sender\":\"Envoyé par\",\"senderGone\":\"Compte supprimé depuis\",\"senderHint\":\"Bloque ou supprime son compte depuis sa page\",\"openAccount\":\"Voir le compte\",\"ignore\":\"Ignorer\",\"ignored\":\"Signalement ignoré\",\"failed\":\"Ce choix n’a pas pu être enregistré\"}},\"blocks\":{\"intro\":\"Les sites bloqués pour un contenu illégal, et le retour d’un compte bloqué par erreur.\",\"unblock\":\"Débloquer\",\"sources\":{\"section\":\"Sources bloquées\",\"search\":\"Chercher un domaine\",\"since\":\"Bloqué le {{date}}\",\"emptyTitle\":\"Aucune source bloquée\",\"emptyText\":\"Un site bloqué depuis À traiter arrive ici.\",\"confirmTitle\":\"Débloquer ce domaine\xA0?\",\"confirmText\":\"Quelqu’un pourra de nouveau ajouter <b>{{domain}}</b>. Rien de ce qui a été effacé ne revient.\",\"done\":\"{{domain}} est débloqué\"},\"emails\":{\"section\":\"Comptes bloqués\",\"title\":\"Débloquer une adresse\",\"hint\":\"Pour un compte bloqué par erreur\",\"intro\":\"Le serveur ne garde pas les adresses bloquées : tape celle du compte à laisser revenir.\",\"field\":\"Son e-mail\",\"confirmTitle\":\"Débloquer cette adresse\xA0?\",\"confirmText\":\"<b>{{email}}</b> pourra de nouveau créer un compte sur ce serveur. Le compte effacé ne revient pas.\",\"done\":\"Adresse débloquée\",\"notBlocked\":\"Cette adresse n’était pas bloquée.\"},\"block\":{\"section\":\"Contenu illégal\",\"label\":\"Bloquer ce site\",\"hint\":\"Partout, pour tout le monde\",\"short\":\"Bloquer\",\"button\":\"Bloquer partout\",\"title\":\"Bloquer {{name}}\xA0?\",\"done\":\"{{target}} est bloqué\",\"textDomain\":\"Tout le domaine <b>{{target}}</b> est bloqué : son flux n’est plus lu, et plus personne ne pourra l’ajouter.\",\"textFeed\":\"Ce flux de <b>{{host}}</b> est bloqué, seul : le reste du site n’est pas touché, et plus personne ne pourra l’ajouter.\",\"erased_one\":\"Sa source quitte les listes de tous les comptes, avec tout ce qui en a été lu sur le serveur.\",\"erased_other\":\"Ses {{count}} sources quittent les listes de tous les comptes, avec tout ce qui en a été lu sur le serveur.\",\"account\":\"Le compte qui l’a ajoutée est bloqué, sans que tu saches lequel.\",\"final\":\"<b>Il n’y a pas de retour en arrière.</b>\",\"failed\":\"Impossible de préparer le blocage. Réessaie dans un instant.\"}}}"),
+	server: /*#__PURE__*/ JSON.parse("{\"title\":\"Serveur\",\"nav\":\"Les sections du serveur\",\"backToApp\":\"Retour à Hodi\",\"support\":\"Soutenir Hodi\",\"supportHint\":\"Gratuit et sans pub\",\"backToServer\":\"Retour au serveur\",\"groups\":{\"settings\":\"Réglages\"},\"titles\":{\"overview\":\"Vue d’ensemble\",\"accounts\":\"Comptes\",\"general\":\"Général\",\"content\":\"Contenu\",\"backups\":\"Sauvegardes\",\"mail\":\"E-mail\",\"plugins\":\"Plugins\",\"notifications\":\"Alertes\",\"inbox\":\"À traiter\",\"blocks\":\"Blocages\"},\"pluginsIntro\":\"Des fonctions en plus, pour tout le serveur, depuis le registre de Hodi ou un fichier. Chaque plugin tourne à part, avec ses propres données. Seuls les plugins vérifiés ajoutent des pages à Hodi.\",\"hints\":{\"overview\":\"Totaux, qui est en ligne\",\"accounts\":\"Les e-mails et leurs profils\",\"general\":\"L’adresse de Hodi et la page d’accueil\",\"content\":\"Durées et sources\",\"backups\":\"Copies de toute la base de données\",\"mail\":\"Le serveur d’envoi des e-mails\",\"notifications\":\"E-mail et push, pour chaque type\",\"inbox\":\"Les demandes à régler\",\"inboxWaiting_one\":\"{{count}} demande à traiter\",\"inboxWaiting_other\":\"{{count}} demandes à traiter\",\"blocks\":\"Sources bloquées, adresses\"},\"overview\":{\"intro\":\"Le serveur en totaux, comparé à la période d’avant. Le serveur compte, il ne regarde pas : jamais ce qu’une personne lit.\",\"period\":\"Période\",\"span\":{\"days\":\"{{count}}\xA0j\",\"yearShort\":\"1 an\",\"all\":\"Tout\",\"year\":\"1 an\"},\"metrics\":{\"visits\":\"Visites / jour\",\"articles\":\"Articles lus\",\"hours\":\"Heures de lecture\",\"videos\":\"Vidéos vues\",\"shares\":\"Partages\"},\"hoursUnit\":\"h\",\"byDay\":\"{{metric}}, jour par jour\",\"legend\":{\"days_one\":\"Ce jour\",\"days_other\":\"Ces {{count}} jours\",\"daysBefore_one\":\"Le jour d’avant\",\"daysBefore_other\":\"Les {{count}} jours d’avant\",\"year\":\"Ces 12 mois\",\"yearBefore\":\"Les 12 mois d’avant\",\"all\":\"Depuis le début\"},\"online\":\"En ligne maintenant\",\"live\":\"Direct\",\"onlineEmpty\":\"Personne en ce moment\",\"device\":{\"phone\":\"Téléphone\",\"tablet\":\"Tablette\",\"computer\":\"Ordinateur\"},\"profiles_one\":\"Profil\",\"profiles_other\":\"Profils\",\"adults\":\"Adultes\",\"young\":\"Ados et enfants\",\"added\":\"+{{count}} en {{span}}\",\"addedAll\":\"+{{count}} au total\",\"top\":{\"topics\":\"Thèmes les plus lus\",\"sources\":\"Sources les plus lues\",\"share\":\"Part des lectures\",\"read\":\"Articles lus\"},\"nothing\":\"Rien de lu sur cette période\",\"health\":{\"title\":\"Santé du serveur\",\"sources\":\"Flux des sources\",\"sourcesOk\":\"{{count}} sur {{count}} à jour\",\"sourcesFailing\":\"{{failing}} en erreur sur {{count}}\",\"backup\":\"Dernière sauvegarde\",\"noBackup\":\"Aucune\",\"mail\":\"E-mail\",\"mailOn\":\"Configuré\",\"mailOff\":\"Pas configuré\",\"plugins\":\"Plugins\",\"pluginsOn_one\":\"{{count}} actif\",\"pluginsOn_other\":\"{{count}} actifs\",\"noPlugins\":\"Aucun\",\"version\":\"Version\"},\"dates\":{\"title\":\"Choisir les dates\",\"from\":\"Du\",\"to\":\"Au\",\"previous\":\"Mois précédent\",\"next\":\"Mois suivant\",\"apply\":\"Appliquer\",\"clear\":\"Revenir à 7 jours\"},\"pluginFailed\":\"Ce plugin n’a pas pu s’afficher.\"},\"people\":{\"searchAccounts\":\"Chercher un compte\",\"accountsMeta_one\":\"{{count}} compte\",\"accountsMeta_other\":\"{{count}} comptes\",\"noProfile\":\"Sans profil\",\"noMatchAccounts\":\"Aucun compte ne correspond.\",\"backToAccounts\":\"Retour aux comptes\",\"failed\":\"Impossible de charger la liste.\",\"account\":{\"intro\":\"Le serveur voit le compte, jamais ce qui y est lu ni ses réglages.\",\"section\":\"Compte\",\"email\":\"E-mail\",\"role\":\"Rôle\",\"roles\":{\"member\":\"Adulte\",\"none\":\"Sans profil\"},\"serverAdmin\":\"Admin du serveur\",\"lastSeen\":\"Dernière connexion\",\"never\":\"Jamais\",\"lastSeenValue\":\"{{date}} · {{time}}\",\"devices\":\"Appareils connectés\",\"created\":\"Créé le\",\"reset\":\"Mot de passe oublié\",\"resetLabel\":\"Faire un code\",\"resetOnRequest\":\"Seulement quand la personne en demande un.\",\"own\":\"Le tien se change dans Réglages › Mon compte\",\"deleteSection\":\"Supprimer ou bloquer\",\"serverAdminSection\":\"Admin du serveur\",\"makeServerAdmin\":\"Nommer admin du serveur\",\"serverAdminHint\":\"Gère Serveur comme toi : les comptes, les sauvegardes, les plugins\",\"serverAdminButton\":\"Nommer\",\"delete\":\"Supprimer ce compte\",\"deleteHint\":\"Son profil et tout ce qu’il contient partent avec lui\",\"deleteButton\":\"Supprimer\",\"confirmDelete\":{\"title\":\"Supprimer ce compte\xA0?\",\"message\":\"<b>{{email}}</b> est effacé tout de suite avec son profil, ses enregistrés, ses lectures, ses partages et ses statistiques. Les copies de sauvegarde l’oublient au plus tard dans {{days}}. <b>Il n’y a pas de retour en arrière.</b>\"},\"codeAsked\":\"Code demandé\",\"codeAskedTitle\":\"Code demandé le {{date}} à {{time}}\",\"codeAskedText\":\"{{name}} a oublié son mot de passe et ce serveur n’envoie pas d’e-mails. Fais-lui un code, puis transmets-le-lui de la main à la main ou par message.\",\"block\":\"Bloquer ce compte\",\"blockHint\":\"Supprimé, et son e-mail ne pourra plus revenir\",\"blockButton\":\"Bloquer\",\"confirmBlock\":{\"title\":\"Bloquer ce compte\xA0?\",\"message\":\"<b>{{email}}</b> est effacé tout de suite, comme avec <i>Supprimer</i>, et cette adresse ne peut plus créer de compte sur ce serveur tant qu’elle est bloquée. À la connexion, la personne lit <i>Ce compte a été bloqué sur ce serveur</i>. <b>Le compte effacé ne revient pas</b> : <i>Débloquer</i> permet seulement à l’adresse d’en créer un nouveau.\"}}},\"general\":{\"intro\":\"L’adresse de Hodi, que les liens des e-mails ouvrent, et la page d’accueil publique. Un navigateur qui n’a jamais ouvert Hodi arrive sur ce site, par exemple une page de présentation ; les autres arrivent sur <i>Connexion</i>.\",\"addresses\":\"Adresses\",\"invalid\":\"Écris une adresse complète, avec https://.\",\"saved\":\"Adresse enregistrée\",\"failed\":\"L’adresse n’a pas pu être enregistrée.\",\"loadFailed\":\"Ces réglages n’ont pas pu être chargés.\",\"appUrl\":{\"label\":\"Adresse de Hodi\",\"none\":\"Pas encore indiquée\",\"intro\":\"L’adresse à laquelle on ouvre Hodi, telle qu’on la tape dans un navigateur. Les liens des e-mails y mènent : sans elle, <i>Mot de passe oublié</i> n’apparaît pas sur <i>Connexion</i>.\",\"field\":\"Adresse de Hodi\",\"placeholder\":\"https://hodi.exemple.be\"},\"publicHome\":{\"label\":\"Page d’accueil publique\",\"none\":\"Aucune : Connexion s’ouvre\",\"intro\":\"Une personne qui n’a jamais ouvert Hodi sur son navigateur arrive sur ce site, par exemple une page de présentation. Laisse vide pour ouvrir <i>Connexion</i>.\",\"field\":\"Adresse du site\",\"placeholder\":\"https://exemple.be\"}},\"content\":{\"intro\":\"Combien de temps le serveur garde ce qu’il récupère, et combien de sources il peut suivre. Des durées courtes gardent la base légère ; un article enregistré garde toujours son texte.\",\"durations\":\"Durées\",\"sources\":\"Sources\",\"less\":\"Moins\",\"more\":\"Plus\",\"saved\":\"Réglage enregistré\",\"failed\":\"Impossible d’enregistrer le réglage.\",\"loadFailed\":\"Impossible de charger les réglages.\",\"bounds\":\"De {{min}} à {{max}} jours, {{byDefault}} par défaut.\",\"articleDays\":{\"label\":\"Articles\",\"title\":\"Durée des articles\",\"intro\":\"Combien de jours un article reste dans le fil, dans la recherche et dans les thèmes.\"},\"videoDays\":{\"label\":\"Vidéos\",\"title\":\"Durée des vidéos\",\"intro\":\"Combien de jours une vidéo ou un épisode reste dans <i>Vidéos</i>. Une vidéo ne prend presque pas de place : son titre et son image.\"},\"textDays\":{\"label\":\"Texte des articles\",\"title\":\"Durée des textes\",\"intro\":\"Combien de jours le serveur garde le texte d’un article lu dans Hodi, et ses images. Un article enregistré garde toujours les siens.\"},\"maxSources\":{\"label\":\"Sources du serveur\",\"title\":\"Sources du serveur\",\"intro\":\"Combien de sources le serveur peut suivre, tous les comptes ensemble : il récupère chacune d’elles. S’il en suit déjà plus, il les garde, mais personne ne peut plus en ajouter.\",\"toggle\":\"Limiter les sources\",\"toggleHint\":\"Sinon, chacun en ajoute autant qu’il veut.\",\"unlimited\":\"Illimité\"},\"validation\":{\"label\":\"Valider les sources\",\"hint\":\"Une source ajoutée attend dans À traiter avant d’entrer dans le catalogue\",\"failed\":\"Le réglage n’a pas pu être enregistré. Réessaie dans un instant.\"}},\"backups\":{\"intro\":\"Chaque nuit, une copie de toute la base et des données des plugins. Elle contient les données de tout le monde : un mot de passe la protège, et mieux vaut en garder une hors du serveur. La copie d’un seul compte est dans <i>Mon compte</i>.\",\"settings\":\"Réglages\",\"kept\":\"Copies gardées\",\"keptValue_one\":\"{{count}} copie\",\"keptValue_other\":\"{{count}} copies\",\"keptIntro\":\"Combien de copies le serveur garde : la plus ancienne part quand une nouvelle arrive. Une donnée supprimée reste au plus ce nombre de jours dans les copies.\",\"keptBounds\":\"De {{min}} à {{max}}, {{byDefault}} par défaut.\",\"now\":\"Sauvegarder maintenant\",\"nowHint\":\"Avant une mise à jour, par exemple\",\"nowButton\":\"Sauvegarder\",\"done\":\"Copie faite\",\"failed\":\"La copie n’a pas pu être faite.\",\"saved\":\"Réglage enregistré\",\"saveFailed\":\"Impossible d’enregistrer le réglage.\",\"loadFailed\":\"Impossible de charger les copies.\",\"list_one\":\"{{count}} copie · {{size}}\",\"list_other\":\"{{count}} copies · {{size}}\",\"empty\":\"Aucune copie pour l’instant\",\"when\":\"{{date}} · {{time}}\",\"download\":\"Télécharger\",\"downloadLabel\":\"Télécharger la copie du {{date}}\",\"downloadTitle\":\"Télécharger la copie\",\"downloadIntro\":\"La copie du <b>{{date}} à {{time}}</b> contient les données de tout le monde. Le mot de passe du compte la protège.\",\"downloadFailed\":\"La copie n’a pas pu être téléchargée.\",\"more_one\":\"Voir l’autre\",\"more_other\":\"Voir les {{count}} autres\",\"less\":\"Moins\",\"more2\":\"Plus\",\"restore\":\"Restaurer\",\"restoreLabel\":\"Restaurer la copie du {{date}}\",\"restoreTitle\":\"Restaurer la copie\",\"restoreIntro\":\"Tout le serveur revient au <b>{{date}} à {{time}}</b> : les comptes, les profils, les lectures, les données des plugins. Ce qui a changé depuis disparaît, mais Hodi garde d’abord une copie de l’état actuel. Ce qui a été supprimé depuis reste supprimé : un compte, un profil. Un plugin retiré depuis ne revient pas : ses données restent 30 jours, le temps de le réinstaller. Puis Hodi redémarre, et chacun se reconnecte si besoin.\",\"restoreFailed\":\"La copie n’a pas pu être restaurée.\",\"restoring\":\"Restauration de la copie du {{date}} à {{time}}\"},\"mail\":{\"intro\":\"Le serveur par lequel Hodi envoie ses e-mails : <i>Mot de passe oublié</i> et ceux des plugins. Tant qu’il n’est pas réglé, Hodi n’en envoie aucun et ce lien n’apparaît pas sur <i>Connexion</i>.\",\"server\":\"Serveur d’envoi\",\"notSet\":\"Pas encore réglé\",\"set\":\"Régler\",\"host\":\"Serveur\",\"hostValue\":\"{{host}}:{{port}} · {{security}}\",\"security\":\"Sécurité\",\"securities\":{\"starttls\":\"STARTTLS\",\"tls\":\"TLS\",\"none\":\"Aucune\"},\"port\":\"Port\",\"user\":\"Identifiant\",\"userPlaceholder\":\"Vide si le serveur n’en demande pas\",\"noUser\":\"Aucun\",\"password\":\"Mot de passe\",\"passwordKept\":\"Inchangé\",\"sender\":\"Expéditeur\",\"dialogTitle\":\"Serveur d’envoi\",\"dialogIntro\":\"Ces réglages viennent de l’hébergeur des e-mails (Gmail, OVH, Infomaniak…). STARTTLS va avec le port 587, TLS avec le 465.\",\"saved\":\"Réglages enregistrés\",\"saveFailed\":\"Impossible d’enregistrer les réglages.\",\"invalid\":\"Un champ n’est pas valable : vérifie le serveur, le port et l’adresse de l’expéditeur.\",\"loadFailed\":\"Impossible de charger les réglages.\",\"test\":\"Envoyer un essai\",\"testHint\":\"Un e-mail à l’adresse de ce compte\",\"testButton\":\"Envoyer\",\"testSent\":\"Essai envoyé à {{email}}\",\"failedUnreachable\":\"Le serveur ne répond pas : vérifie le serveur, le port et la sécurité.\",\"failedAuth\":\"Le serveur refuse l’identifiant ou le mot de passe.\",\"failedRefused\":\"Le serveur refuse l’e-mail : vérifie l’adresse de l’expéditeur.\",\"remove\":\"Ne plus envoyer d’e-mails\",\"removeHint\":\"Hodi oublie ces réglages\",\"removeButton\":\"Retirer\",\"removed\":\"Réglages retirés\",\"serverIntro\":\"L’adresse du serveur d’envoi et sa sécurité, données par l’hébergeur de l’adresse e-mail (Gmail, OVH, Infomaniak…). STARTTLS va avec le port 587, TLS avec le 465.\",\"loginIntro\":\"L’identifiant et le mot de passe du serveur d’envoi, souvent l’adresse e-mail et son mot de passe. Laisse vide si le serveur n’en demande pas. Une fois enregistré, le mot de passe n’est plus jamais affiché.\",\"senderIntro\":\"L’adresse d’où partent les e-mails de Hodi, par exemple no-reply@exemple.be. Le serveur d’envoi doit accepter de l’utiliser.\",\"toFill\":\"À remplir\"},\"notifications\":{\"title\":\"Alertes\",\"intro\":\"Comment le serveur te prévient de chaque chose : par e-mail, en push sur les appareils où tu es connecté, ou les deux. Tout reste aussi dans <i>À traiter</i>.\",\"core\":\"Serveur\",\"thisDevice\":\"Cet appareil\",\"device\":\"Push sur cet appareil\",\"deviceHint\":\"Les notifications en push arrivent ici\",\"email\":\"E-mail\",\"push\":\"Push\",\"choice\":\"{{kind}} : {{way}}\",\"noMailTitle\":\"L’e-mail du serveur n’est pas configuré\",\"noMailText\":\"Les notifications par e-mail restent désactivées jusque-là.\",\"configure\":\"Configurer\",\"emptyTitle\":\"Rien à signaler pour l’instant\",\"emptyText\":\"Les plugins installés ajoutent ici ce qu’ils peuvent te signaler.\",\"denied\":\"Les notifications sont bloquées pour Hodi dans ce navigateur.\",\"unsupported\":\"Ce navigateur ne reçoit pas de notifications. Sur iPhone, ajoute Hodi à l’écran d’accueil.\",\"failed\":\"Impossible d’activer le push sur cet appareil.\",\"loadFailed\":\"Impossible de charger les notifications.\",\"saveFailed\":\"Ce choix n’a pas pu être enregistré.\",\"weeklyReport\":{\"label\":\"Rapport de la semaine\",\"hint\":\"Le lundi à 08:00, les chiffres de la semaine\"},\"codeRequest\":{\"label\":\"Demandes de code\",\"hint\":\"Quand quelqu’un a oublié son mot de passe\"},\"sourceReview\":{\"label\":\"Sources à valider\",\"hint\":\"Quand une source ajoutée attend une décision\"},\"sourceReport\":{\"label\":\"Sources signalées\",\"hint\":\"Quand un compte signale une source\"},\"shareReport\":{\"label\":\"Partages signalés\",\"hint\":\"Quand un compte signale un partage reçu\"},\"bugReport\":{\"label\":\"Problèmes signalés\",\"hint\":\"Quand un compte signale un problème\"}},\"inbox\":{\"intro\":\"Ce que le serveur te demande de faire. Une demande réglée passe dans <i>Traité</i>, où elle reste 7 jours.\",\"emptyTitle\":\"Rien pour l’instant\",\"emptyHint\":\"Ce que le serveur te demande de faire arrive ici.\",\"handledEmptyTitle\":\"Rien de traité\",\"handledEmptyHint\":\"Une demande réglée reste ici 7 jours.\",\"choose\":\"Choisir comment être prévenu\",\"meta_one\":\"{{count}} à traiter\",\"meta_other\":\"{{count}} à traiter\",\"filter\":\"Filtrer par sorte\",\"kinds\":{\"all\":\"Tout\",\"source\":\"Sources\",\"code\":\"Mots de passe\",\"plugin\":\"Plugins\",\"handled\":\"Traité\",\"report\":\"Signalements\",\"bug\":\"Problèmes\"},\"failed\":\"Impossible de charger À traiter\",\"back\":\"Retour à À traiter\",\"noneTitle\":\"Rien à traiter\",\"noneHint\":\"Une nouvelle demande s’ouvre ici.\",\"pickTitle\":\"Choisis une demande\",\"pickHint\":\"Elle s’ouvre ici, avec ses boutons.\",\"handled\":\"Traité le {{date}}\",\"source\":{\"kinds\":{\"article\":\"Articles\",\"video\":\"Vidéos\",\"podcast\":\"Podcasts\"},\"topics\":\"Thèmes {{name, de}}\",\"teen\":\"Convient aux ados\",\"teenHint\":\"Les parents peuvent la donner à un ado\",\"child\":\"Convient aux enfants\",\"childHint\":\"Les parents peuvent la donner à un enfant\",\"refuse\":\"Refuser\",\"refuseTitle\":\"Refuser {{name}} ?\",\"refuseText\":\"<b>{{name}}</b> n’entre pas dans le catalogue du serveur. Elle pourra être demandée de nouveau dans 30 jours.\",\"accept\":\"Accepter\",\"accepted\":\"{{name}} acceptée dans le catalogue\",\"refused\":\"{{name}} refusée\",\"failed\":\"La décision n’a pas pu être enregistrée. Réessaie dans un instant.\",\"what\":\"La source\",\"topicsLabel\":\"Ses thèmes\",\"young\":\"Pour les jeunes\"},\"report\":{\"what\":\"La source\",\"why\":\"Les motifs\",\"count_one\":\"{{count}} signalement\",\"count_other\":\"{{count}} signalements\",\"ignore\":\"Ignorer\",\"unlist\":\"Retirer du catalogue\",\"unlistTitle\":\"Retirer {{name}} du catalogue ?\",\"unlistText\":\"<b>{{name}}</b> n’est plus proposée. Ceux qui la lisent la gardent dans <i>Mes sources</i>.\",\"ignored\":\"Signalement ignoré\",\"unlisted\":\"{{name}} est retirée du catalogue\",\"failed\":\"Ce choix n’a pas pu être enregistré\"},\"share\":{\"what\":\"Le partage\",\"note\":\"Son mot\",\"why\":\"Le motif\",\"sender\":\"Envoyé par\",\"senderGone\":\"Compte supprimé depuis\",\"senderHint\":\"Bloque ou supprime son compte depuis sa page\",\"openAccount\":\"Voir le compte\",\"ignore\":\"Ignorer\",\"ignored\":\"Signalement ignoré\",\"failed\":\"Ce choix n’a pas pu être enregistré\"},\"bug\":{\"message\":\"Le message\",\"details\":\"Infos jointes\",\"forward\":\"Le transmettre à l’équipe de Hodi\",\"github\":\"En ticket sur GitHub\",\"githubHint\":\"Public et prérempli, sans nom ni e-mail\",\"githubButton\":\"Ouvrir\",\"mail\":\"Par e-mail\",\"mailHint\":\"À {{email}}, prérempli\",\"mailButton\":\"Écrire\",\"done\":\"Marquer comme traité\",\"handled\":\"Signalement traité\",\"failed\":\"Ça n’a pas marché. Réessaie dans un instant.\"}},\"blocks\":{\"intro\":\"Les sites bloqués pour un contenu illégal, et le retour d’un compte bloqué par erreur.\",\"unblock\":\"Débloquer\",\"sources\":{\"section\":\"Sources bloquées\",\"search\":\"Chercher un domaine\",\"since\":\"Bloqué le {{date}}\",\"emptyTitle\":\"Aucune source bloquée\",\"emptyText\":\"Un site bloqué depuis À traiter arrive ici.\",\"confirmTitle\":\"Débloquer ce domaine\xA0?\",\"confirmText\":\"Quelqu’un pourra de nouveau ajouter <b>{{domain}}</b>. Rien de ce qui a été effacé ne revient.\",\"done\":\"{{domain}} est débloqué\"},\"emails\":{\"section\":\"Comptes bloqués\",\"title\":\"Débloquer une adresse\",\"hint\":\"Pour un compte bloqué par erreur\",\"intro\":\"Le serveur ne garde pas les adresses bloquées : tape celle du compte à laisser revenir.\",\"field\":\"Son e-mail\",\"confirmTitle\":\"Débloquer cette adresse\xA0?\",\"confirmText\":\"<b>{{email}}</b> pourra de nouveau créer un compte sur ce serveur. Le compte effacé ne revient pas.\",\"done\":\"Adresse débloquée\",\"notBlocked\":\"Cette adresse n’était pas bloquée.\"},\"block\":{\"section\":\"Contenu illégal\",\"label\":\"Bloquer ce site\",\"hint\":\"Partout, pour tout le monde\",\"short\":\"Bloquer\",\"button\":\"Bloquer partout\",\"title\":\"Bloquer {{name}}\xA0?\",\"done\":\"{{target}} est bloqué\",\"textDomain\":\"Tout le domaine <b>{{target}}</b> est bloqué : son flux n’est plus lu, et plus personne ne pourra l’ajouter.\",\"textFeed\":\"Ce flux de <b>{{host}}</b> est bloqué, seul : le reste du site n’est pas touché, et plus personne ne pourra l’ajouter.\",\"erased_one\":\"Sa source quitte les listes de tous les comptes, avec tout ce qui en a été lu sur le serveur.\",\"erased_other\":\"Ses {{count}} sources quittent les listes de tous les comptes, avec tout ce qui en a été lu sur le serveur.\",\"account\":\"Le compte qui l’a ajoutée est effacé avec tout ce qu’il contient et les ados et enfants dont il est le seul parent, et son adresse est bloquée, sans que tu saches lequel.\",\"final\":\"<b>Ce qui est effacé ne revient pas</b> : <i>Débloquer</i> permet seulement de rajouter le site plus tard.\",\"failed\":\"Impossible de préparer le blocage. Réessaie dans un instant.\"}}}"),
 	mail: {
 		linkFallback: "Le bouton ne marche pas ? Copie ce lien :",
 		sentBy: "Envoyé par Hodi",
@@ -3187,12 +3191,17 @@ var L = /* @__PURE__ */ e(t()), ye = (e, t, n, r) => {
 		sourceReport: {
 			eyebrow: "Serveur",
 			title: "Source signalée : {{name}}",
-			text: "Quelqu’un a signalé {{name}}. Garde-la ou retire-la du catalogue dans À traiter."
+			text: "Quelqu’un a signalé {{name}}. Garde-la ou retire-la du catalogue."
 		},
 		shareReport: {
 			eyebrow: "Serveur",
 			title: "Partage signalé",
-			text: "Quelqu’un a signalé un partage reçu. Ignore-le ou agis sur le compte qui l’a envoyé dans À traiter."
+			text: "Quelqu’un a signalé un partage reçu. Ignore-le ou agis sur le compte qui l’a envoyé."
+		},
+		bugReport: {
+			eyebrow: "Serveur",
+			title: "Problème signalé",
+			text: "Quelqu’un a signalé un problème dans Hodi. Lis son message et transmets-le à l’équipe de Hodi si besoin."
 		}
 	},
 	forgot: {
@@ -3282,7 +3291,7 @@ var L = /* @__PURE__ */ e(t()), ye = (e, t, n, r) => {
 		},
 		login: {
 			title: "Code de l’app",
-			intro: "Ouvre l’app d’authentification et tape le code à 6 chiffres de Hodi.",
+			intro: "Ouvre l’app d’authentification sur le téléphone et tape le code à 6 chiffres qu’elle affiche pour Hodi.",
 			code: "Code",
 			recovery: "Utiliser un code de secours",
 			recoveryLabel: "Code de secours",
@@ -3308,6 +3317,7 @@ var L = /* @__PURE__ */ e(t()), ye = (e, t, n, r) => {
 		sectionsButton: "Sections",
 		sections: {
 			profile: "Profil",
+			display: "Affichage",
 			"sign-in": "Connexion",
 			region: "Région",
 			ai: "IA et crédits",
@@ -3316,20 +3326,21 @@ var L = /* @__PURE__ */ e(t()), ye = (e, t, n, r) => {
 			children: "Mes enfants"
 		},
 		intros: {
-			profile: "Le prénom, la photo et la couleur que les autres voient, et la langue de Hodi.",
+			profile: "Le prénom, la photo et la couleur : celle que les autres voient, et celle de Hodi pour toi. Et la langue de Hodi.",
 			"sign-in": "Comment tu te connectes, et les appareils où le compte est ouvert.",
 			region: "Le fuseau horaire dit quand commence une journée : celle des statistiques, du <i>Résumé du jour</i> et des badges.",
 			data: "Une copie de tout ce que Hodi garde du compte, ou sa suppression.",
 			ai: "Chaque bouton violet est un appel à l’IA, payé avec la clé d’API de ce compte : rien ne part sans un clic. Les appels se comptent sur 24 heures glissantes, sans plafond : la clé est à toi.",
-			children: "Les comptes des ados et des enfants que tu gères : chacun se connecte avec son identifiant et le mot de passe que tu choisis."
+			children: "Les comptes des ados et des enfants que tu gères : chacun se connecte avec son identifiant et le mot de passe que tu choisis.",
+			display: "Le thème et la taille du texte des articles. Ces réglages te suivent sur tous les appareils. Masquer ce que tu as lu garde le fil court : tout reste dans la recherche, les stats et l’<i>Historique</i>."
 		}
 	},
 	children: {
 		create: {
 			title: "Ajouter un enfant",
-			passwordTitle: "Le mot de passe de {{name}}",
+			passwordTitle: "Le mot de passe {{name, de}}",
 			button: "Créer",
-			done: "Compte de {{name}} créé",
+			done: "Compte {{name, de}} créé",
 			handleTaken: "Cet identifiant est déjà pris : reviens en arrière pour en choisir un autre.",
 			failed: "Le compte n’a pas pu être créé. Réessaie."
 		},
@@ -3341,12 +3352,12 @@ var L = /* @__PURE__ */ e(t()), ye = (e, t, n, r) => {
 			none: "Pas encore de mot de passe pour @{{handle}}",
 			change: "Changer",
 			choose: "Choisir",
-			title: "Le mot de passe de {{name}}",
+			title: "Le mot de passe {{name, de}}",
 			intro: "Ses appareils se connectent avec <b>@{{handle}}</b> et ce mot de passe. Ceux qui utilisaient l’ancien devront se reconnecter.",
-			confirmTitle: "Changer le mot de passe de {{name}} ?",
+			confirmTitle: "Changer le mot de passe {{name, de}} ?",
 			confirmText: "Pour confirmer, tape le mot de passe avec lequel tu te connectes.",
-			saved: "Mot de passe de {{name}} enregistré",
-			actionLabel: "Mot de passe de {{name}}"
+			saved: "Mot de passe {{name, de}} enregistré",
+			actionLabel: "Mot de passe {{name, de}}"
 		},
 		loadFailed: "Impossible de charger les enfants.",
 		parents: {
@@ -3354,7 +3365,7 @@ var L = /* @__PURE__ */ e(t()), ye = (e, t, n, r) => {
 			leave: "Me retirer",
 			waiting: "Invitation envoyée, en attente de réponse",
 			cancel: "Annuler",
-			cancelLabel: "Annuler l’invitation de {{name}}",
+			cancelLabel: "Annuler l’invitation {{name, de}}",
 			second: "Inviter un second parent",
 			inviteTitle: "Inviter un parent",
 			inviteIntro: "Son identifiant, d’un compte qui existe déjà sur ce serveur. S’il accepte, il aura les mêmes droits que toi sur <b>{{name}}</b>.",
@@ -3367,27 +3378,26 @@ var L = /* @__PURE__ */ e(t()), ye = (e, t, n, r) => {
 			full: "Deux parents au plus.",
 			tooMany: "Trop d’essais : réessaie dans une minute.",
 			failed: "Ça n’a pas marché. Réessaie.",
-			leaveTitle: "Ne plus être parent de {{name}} ?",
+			leaveTitle: "Ne plus être parent {{name, de}} ?",
 			leaveText: "Tu ne gères plus <b>{{name}}</b> : son autre parent garde tout. Pour redevenir parent, il faudra qu’il t’invite.",
-			left: "Tu n’es plus parent de {{name}}",
+			left: "Tu n’es plus parent {{name, de}}",
 			since: "parent depuis le {{date}}",
-			leaveLabel: "Ne plus être parent de {{name}}"
+			leaveLabel: "Me retirer comme parent {{name, de}}"
 		},
 		invitations: {
-			title: "{{from}} te demande d’être parent de {{name}}",
-			text: "Si tu acceptes, tu as les mêmes droits que <b>{{from}}</b> sur <b>{{name}}</b> : ses sources, ses heures et son mot de passe.",
+			title: "{{from}} te demande d’être parent {{name, de}}",
+			text: "Si tu acceptes, tu as sur <b>{{name}}</b> les mêmes droits que son parent <b>{{from}}</b> : ses sources, ses heures et son mot de passe.",
 			accept: "Accepter",
 			refuse: "Refuser",
-			accepted: "Tu es parent de {{name}}",
+			accepted: "Tu es parent {{name, de}}",
 			refused: "Demande refusée",
 			failed: "Ça n’a pas marché. Réessaie.",
-			acceptLabel: "Accepter d’être parent de {{name}}",
-			refuseLabel: "Refuser d’être parent de {{name}}"
+			acceptLabel: "Accepter d’être parent {{name, de}}",
+			refuseLabel: "Refuser d’être parent {{name, de}}"
 		},
 		parentalCode: {
 			section: "Sur un appareil partagé",
 			title: "Code parental",
-			hintOff: "Pas encore choisi",
 			hintOn: "Demandé pour ouvrir ce profil sur un appareil partagé",
 			code: "Code",
 			codeValue: "Oublié ? Le mot de passe du compte le remplace",
@@ -3408,26 +3418,66 @@ var L = /* @__PURE__ */ e(t()), ye = (e, t, n, r) => {
 		title: "Catalogue",
 		parts: "Sections",
 		intro: "Les sources de ce thème sur le serveur, toutes validées par l’admin. <i>Ajouter</i> en met une dans <i>Mes sources</i>, où elle reste cochée ici ; <i>Retirer</i> l’en sort.",
-		mine: "dans Mes sources",
+		mine: { title: "Mes sources" },
 		add: "Ajouter {{name}} à Mes sources",
 		remove: "Retirer {{name}} de Mes sources",
 		openSite: "Ouvrir le site",
 		added: "{{name}} ajoutée à Mes sources",
 		removed: "{{name}} retirée de Mes sources",
 		addFailed: "La source n’a pas pu être ajoutée. Réessaie dans un instant.",
-		browse: "Parcourir le catalogue",
 		empty: {
 			title: "Aucune source",
 			text: "Rien ne correspond à cette recherche."
 		},
 		searchIn: "Chercher une source dans {{topic}}",
+		language: {
+			all: "Toutes les langues",
+			label: "Langue : {{language}}",
+			title: "Choisir une langue"
+		},
 		sort: {
 			title: "Trier les sources",
 			label: "Trier : {{sort}}",
 			az: "De A à Z",
 			za: "De Z à A",
 			popular: "Plus populaires",
-			unpopular: "Moins populaires"
+			unpopular: "Moins populaires",
+			topic: "Par thème"
+		},
+		new: {
+			badge: "Nouveau",
+			title: "Nouveautés",
+			topics: "Thèmes",
+			intro: "Les sources arrivées sur le serveur ces {{count}} derniers jours, tous thèmes confondus, toutes validées par l’admin. <i>Ajouter</i> en met une dans <i>Mes sources</i>, où elle reste cochée ici ; <i>Retirer</i> l’en sort.",
+			search: "Chercher dans les nouveautés",
+			empty: {
+				title: "Rien de neuf",
+				text: "Les sources arrivées ces derniers jours s’affichent ici."
+			}
+		},
+		requests: {
+			title: "Mes demandes",
+			intro: "Les sources demandées aux parents, et leur réponse. Une source acceptée arrive dans <i>Mes sources</i>.",
+			accepted: "Acceptée",
+			refused: "Refusée",
+			empty: {
+				title: "Aucune demande",
+				text: "Une source demandée aux parents s’affiche ici."
+			}
+		},
+		mineEmpty: {
+			title: "Aucune source",
+			text: "Ajoute-en une depuis un thème du catalogue ou par son lien."
+		},
+		answers: {
+			title: "Demandes",
+			intro: "Les sources demandées par les ados. Une source acceptée n’apparaît que pour l’ado qui l’a demandée, dans le thème choisi sur sa carte.",
+			asks: "Demandée par <b>{{name}}</b>",
+			empty: {
+				title: "Aucune demande",
+				text: "Une source demandée par un ado s’affiche ici."
+			},
+			topic: "Thème : {{topic}}. Changer"
 		}
 	},
 	sourceCard: {
@@ -3436,8 +3486,9 @@ var L = /* @__PURE__ */ e(t()), ye = (e, t, n, r) => {
 		moreTopics_one: "Encore {{count}} thème",
 		moreTopics_other: "Encore {{count}} thèmes",
 		low: "Peu ouverte",
+		video: "Chaîne vidéo",
 		addTitle: "Ajouter une source",
-		addText: "Par son lien, ou trouvée avec l’IA.",
+		addText: "Par son lien, ou par thème.",
 		ask: "Demander",
 		askTitle: "Demander une source",
 		askText: "Les parents la valident avant qu’elle arrive."
@@ -3472,7 +3523,8 @@ var L = /* @__PURE__ */ e(t()), ye = (e, t, n, r) => {
 	},
 	shareReport: {
 		button: "Signaler",
-		label: "Signaler le partage de {{name}}",
+		reported: "Signalé",
+		label: "Signaler le partage {{name, de}}",
 		title: "Signaler ce partage",
 		intro: "Seul l’admin du serveur le voit, sans que ton nom lui soit montré. Rien ne change pour <b>{{name}}</b> avant sa décision.",
 		reasonsLabel: "Le motif",
@@ -3500,82 +3552,98 @@ var L = /* @__PURE__ */ e(t()), ye = (e, t, n, r) => {
 		tooMany: "Tu as atteint 5 signalements aujourd’hui. Réessaie demain.",
 		failed: "Le signalement n’a pas pu être envoyé",
 		mute: "Ne plus recevoir ses partages",
-		muteLabel: "Ne plus recevoir les partages de {{name}}",
-		muted: "Tu ne reçois plus les partages de {{name}}"
+		muteLabel: "Ne plus recevoir les partages {{name, de}}",
+		muted: "Tu ne reçois plus les partages {{name, de}}"
 	}
-}, H = ["fr", "en"], U = (e) => H.includes(e), Ke = {
+}, 
+// shared/elision.ts
+lr = /^[aeiouyàâäéèêëîïôöùûüœh]/i, ur = (e, t) => t !== void 0 && !t.startsWith("fr") ? "" : lr.test(String(e)) ? "d’" : "de ", dr = (e) => {
+	e.services.formatter?.add("de", (e, t) => `${ur(e, t)}${String(e)}`), e.services.formatter?.add("deBefore", (e, t) => ur(e, t));
+}, 
+// shared/i18n.ts
+U = ["fr", "en"], W = (e) => U.includes(e), ei = {
 	fallbackLng: "fr",
-	supportedLngs: H,
+	supportedLngs: U,
 	interpolation: { escapeValue: !1 },
 	returnNull: !1
-}, qe = {
+}, 
+// web/src/lib/i18n.ts
+ti = {
 	fr: "Français",
 	en: "English"
-}, Je = "hodi:language", Ye = () => {
+}, ni = "hodi:language", ri = () => {
 	for (let e of navigator.languages ?? [navigator.language]) {
 		let t = e.slice(0, 2).toLowerCase();
-		if (U(t)) return t;
+		if (W(t)) return t;
 	}
 	return "fr";
-}, Xe = (() => {
+}, ii = (() => {
 	try {
-		let e = localStorage.getItem(Je);
-		return U(e) ? e : null;
+		let e = localStorage.getItem(ni);
+		return W(e) ? e : null;
 	} catch {
 		return null;
 	}
-})(), Ze = null, Qe = () => Ze ?? Xe ?? Ye(), $e = { en: () => import("./play-CzOswEAn.js") }, W = /* @__PURE__ */ new Map(), et = (e) => {
-	if (e === "fr" || I.hasResourceBundle(e, "translation")) return Promise.resolve();
-	let t = W.get(e);
-	return t || (t = $e[e]().then((t) => {
-		I.addResourceBundle(e, "translation", t.default);
-	}).finally(() => W.delete(e)), W.set(e, t)), t;
+})(), ai = null, oi = () => ai ?? ii ?? ri(), si = { en: () => import("./play-DJM-Q_02.js") }, G = /* @__PURE__ */ new Map(), ci = (e) => {
+	if (e === "fr" || F.hasResourceBundle(e, "translation")) return Promise.resolve();
+	let t = G.get(e);
+	return t || (t = si[e]().then((t) => {
+		F.addResourceBundle(e, "translation", t.default);
+	}).finally(() => G.delete(e)), G.set(e, t)), t;
 };
-I.use(Le).init({
-	...Ke,
-	resources: { fr: { translation: Ge } },
+F.use(er).init({
+	...ei,
+	resources: { fr: { translation: cr } },
 	partialBundledLanguages: !0,
 	lng: "fr",
 	initAsync: !1
-}), document.documentElement.lang = I.language, I.on("languageChanged", (e) => {
+}), dr(F), document.documentElement.lang = F.language, F.on("languageChanged", (e) => {
 	document.documentElement.lang = e;
 });
-var tt = () => {
-	let e = Qe();
-	return e === I.language ? Promise.resolve() : et(e).then(async () => {
-		Qe() === e && await I.changeLanguage(e);
+var li = () => {
+	let e = oi();
+	return e === F.language ? Promise.resolve() : ci(e).then(async () => {
+		oi() === e && await F.changeLanguage(e);
 	}, () => {});
 };
-tt();
-var nt = (e) => {
-	Ze = e, tt();
-}, rt = () => {
-	let { i18n: e } = We();
-	return U(e.language) ? e.language : "fr";
-}, G = I.t.bind(I), it = (e) => (e.match(/\d+[xX]\d+|[A-Z]?[a-z]+|[A-Z]|\d+/g) ?? []).join("-").toLowerCase();
+li();
+var ui = (e) => {
+	ai = e, li();
+}, di = () => {
+	let { i18n: e } = sr();
+	return W(e.language) ? e.language : "fr";
+}, K = F.t.bind(F), 
+// node_modules/lucide-react/dist/esm/shared/src/utils/toKebabCase.mjs
+ea = (e) => /^[a-z0-9]+(?:-[a-z0-9]+)*$/.test(e) ? e : (e.match(/\d+[xX]\d+|[A-Z]?[a-z]+|[A-Z]|\d+/g) ?? []).join("-").toLowerCase();
 // node_modules/lucide-react/dist/esm/shared/src/utils/toLucideIconData.mjs
-function at(e, t, n = []) {
+function ta(e, t, n = []) {
 	if (t == null) throw Error("[lucide]: iconNode is required when icon name is used");
 	return {
-		name: it(e),
+		name: ea(e),
 		size: 24,
 		node: t,
 		...n.length > 0 ? { aliases: n } : {}
 	};
 }
 // node_modules/lucide-react/dist/esm/shared/src/utils/toCamelCase.mjs
-var ot = (e) => {
+var na = (e) => {
 	let t = "", n = !1;
 	for (let r of e) r === "-" || r === "_" || r <= " " ? n = t.length > 0 : (t.length === 0 ? t += r.toLowerCase() : t += n ? r.toUpperCase() : r, n = !1);
 	return t;
-}, st = (e) => {
-	let t = ot(e);
+}, 
+// node_modules/lucide-react/dist/esm/shared/src/utils/toPascalCase.mjs
+ra = (e) => {
+	let t = na(e);
 	return t.charAt(0).toUpperCase() + t.slice(1);
-}, K = (...e) => {
+}, 
+// node_modules/lucide-react/dist/esm/shared/src/utils/mergeClasses.mjs
+q = (...e) => {
 	let t = /* @__PURE__ */ new Set();
 	for (let n of e) if (typeof n == "string") for (let e of n.split(/\s+/)) e && t.add(e);
 	return [...t].join(" ");
-}, q = {
+}, 
+// node_modules/lucide-react/dist/esm/shared/src/build/defaultAttributes.mjs
+J = {
 	xmlns: "http://www.w3.org/2000/svg",
 	width: 24,
 	height: 24,
@@ -3587,22 +3655,26 @@ var ot = (e) => {
 	"stroke-linejoin": "round"
 };
 // node_modules/lucide-react/dist/esm/shared/src/build/buildLucideIconNode.mjs
-function J(e) {
+function Y(e) {
 	return e != null;
 }
-function ct(e, t = {}) {
-	let n = t.attributeNames ?? {}, r = (e) => n[e] ?? e, i = e.size ?? e.width ?? q.width, a = e.size ?? e.height ?? q.height, o = e.aliases?.filter((e) => typeof e == "string" && e.trim() !== "").map((e) => `lucide-${e}`) ?? [], s = [...e.name ? [`lucide-${e.name}`] : [], ...o], c = t.className?.split(" ").filter(Boolean) ?? [], l = t.includeDefaultClasses === !1 ? K(...c) : K("lucide", ...s, ...c), u = t.absoluteStrokeWidth ? Number(t.strokeWidth ?? q["stroke-width"]) * Number(e.size ?? e.width ?? q.width) / Number(t.size ?? t.width ?? q.width) : t.strokeWidth ?? q["stroke-width"];
+function ia(e, t = {}) {
+	let n = t.attributeNames ?? {}, r = (e) => n[e] ?? e, i = e.size ?? e.width ?? J.width, a = e.size ?? e.height ?? J.height, o = e.aliases?.filter((e) => typeof e == "string" && e.trim() !== "").map((e) => `lucide-${e}`) ?? [], s = [...e.name ? [`lucide-${e.name}`] : [], ...o], c = t.className?.split(" ").filter(Boolean) ?? [], l = t.includeDefaultClasses === !1 ? q(...c) : q("lucide", ...s, ...c), u = t.strokeWidth ?? J["stroke-width"];
+	if (t.absoluteStrokeWidth) {
+		let n = Number(u) * Number(e.size ?? e.width ?? J.width) / Number(t.size ?? t.width ?? J.width);
+		Number.isFinite(n) && (u = n);
+	}
 	return [
 		"svg",
 		{
-			...Object.entries(q).reduce((e, [t, n]) => (e[r(t)] = n, e), {}),
+			...Object.entries(J).reduce((e, [t, n]) => (e[r(t)] = n, e), {}),
 			..."color" in t && t.color && { [r("stroke")]: t.color },
-			..."size" in t && J(t.size) && {
+			..."size" in t && Y(t.size) && {
 				[r("width")]: t.size,
 				[r("height")]: t.size
 			},
-			..."width" in t && J(t.width) && { [r("width")]: t.width },
-			..."height" in t && J(t.height) && { [r("height")]: t.height },
+			..."width" in t && Y(t.width) && { [r("width")]: t.width },
+			..."height" in t && Y(t.height) && { [r("height")]: t.height },
 			[r("stroke-width")]: u,
 			...l && { [r("class")]: l },
 			[r("viewBox")]: `0 0 ${i} ${a}`,
@@ -3623,8 +3695,8 @@ function ct(e, t = {}) {
 	];
 }
 // node_modules/lucide-react/dist/esm/shared/src/build/buildLucideIconForReact.mjs
-function lt(e, t = {}) {
-	return ct(e, {
+function aa(e, t = {}) {
+	return ia(e, {
 		...t,
 		attributeNames: {
 			...t.attributeNames,
@@ -3637,43 +3709,47 @@ function lt(e, t = {}) {
 	});
 }
 // node_modules/lucide-react/dist/esm/shared/src/utils/hasA11yProp.mjs
-var ut = (e) => {
+var oa = (e) => {
 	if (typeof e != "object" || !e) return !1;
 	for (let t in e) if (Object.prototype.hasOwnProperty.call(e, t) && (t.startsWith("aria-") || t === "role" || t === "title") && e[t] != null) return !0;
 	return !1;
-}, dt = (0, L.createContext)({}), ft = () => (0, L.useContext)(dt), pt = (0, L.forwardRef)(({ color: e, size: t, width: n, height: r, strokeWidth: i, absoluteStrokeWidth: a, nonScalingStroke: o, className: s = "", children: c, iconNode: l = [], icon: u = {
+}, 
+// node_modules/lucide-react/dist/esm/context.mjs
+sa = L.createContext({}), 
+// node_modules/lucide-react/dist/esm/Icon.mjs
+ca = L.forwardRef(({ color: e, size: t, width: n, height: r, strokeWidth: i, absoluteStrokeWidth: a, nonScalingStroke: o, className: s = "", children: c, iconNode: l = [], icon: u = {
 	node: l,
 	aliases: [],
 	size: 24
 }, ...d }, f) => {
-	let { size: p = 24, strokeWidth: m = 2, absoluteStrokeWidth: h = !1, nonScalingStroke: g = !1, color: _ = "currentColor", className: v = "" } = ft() ?? {}, y = !!c || ut(d), [b, x, S = []] = lt(u, {
+	let { size: p = 24, strokeWidth: m = 2, absoluteStrokeWidth: h = !1, nonScalingStroke: g = !1, color: _ = "currentColor", className: v = "" } = L.useContext(sa) ?? {}, y = oa(d), [b, x, S = []] = aa(u, {
 		color: e ?? _,
 		width: n ?? t ?? p,
 		height: r ?? t ?? p,
 		strokeWidth: i ?? m,
 		absoluteStrokeWidth: a ?? h,
 		nonScalingStroke: o ?? g,
-		className: K(v, s),
+		className: q(v, s),
 		hasA11yProp: y,
 		attributes: d
 	});
-	return (0, L.createElement)(b, {
+	return L.createElement(b, {
 		ref: f,
 		...x
-	}, [...S.map(([e, t]) => (0, L.createElement)(e, t)), ...Array.isArray(c) ? c : [c]]);
+	}, [...S.map(([e, t]) => L.createElement(e, t)), ...Array.isArray(c) ? c : [c]]);
 });
 // node_modules/lucide-react/dist/esm/createLucideIcon.mjs
-function Y(e, t = [], n = []) {
-	let r = typeof e == "string" ? at(e, t, n) : e, i = (0, L.forwardRef)(({ className: e, ...t }, n) => (0, L.createElement)(pt, {
+function X(e, t = [], n = []) {
+	let r = typeof e == "string" ? ta(e, t, n) : e, i = L.forwardRef(({ className: e, ...t }, n) => L.createElement(ca, {
 		ref: n,
 		icon: r,
 		className: e,
 		...t
 	}));
-	return r.name && (i.displayName = st(r.name)), i;
+	return r.name && (i.displayName = ra(r.name)), i;
 }
 // node_modules/lucide-react/dist/esm/icons/check.mjs
-var mt = {
+var la = {
 	name: "check",
 	size: 24,
 	node: [["path", {
@@ -3681,8 +3757,10 @@ var mt = {
 		key: "1gmf2c"
 	}]]
 };
-mt.node;
-var ht = Y(mt), gt = {
+la.node;
+var ua = X(la), 
+// node_modules/lucide-react/dist/esm/icons/circle-exclamation-point.mjs
+da = {
 	name: "circle-exclamation-point",
 	size: 24,
 	node: [
@@ -3709,8 +3787,10 @@ var ht = Y(mt), gt = {
 	],
 	aliases: ["alert-circle", "circle-alert"]
 };
-gt.node;
-var _t = Y(gt), vt = {
+da.node;
+var eo = X(da), 
+// node_modules/lucide-react/dist/esm/icons/circle-question-mark.mjs
+to = {
 	name: "circle-question-mark",
 	size: 24,
 	node: [
@@ -3721,8 +3801,8 @@ var _t = Y(gt), vt = {
 			key: "1mglay"
 		}],
 		["path", {
-			d: "M9 9.5a3 2.5 0 016 0c0 2-2 2-3 3.5",
-			key: "1awbb0"
+			d: "M9 9.5a3 2.5 0 0 1 6 0c0 2-2 2-3 3.5",
+			key: "1k8m61"
 		}],
 		["path", {
 			d: "M12 17h.01",
@@ -3731,8 +3811,10 @@ var _t = Y(gt), vt = {
 	],
 	aliases: ["help-circle", "circle-help"]
 };
-vt.node;
-var yt = Y(vt), bt = {
+to.node;
+var no = X(to), 
+// node_modules/lucide-react/dist/esm/icons/info.mjs
+ro = {
 	name: "info",
 	size: 24,
 	node: [
@@ -3752,10 +3834,12 @@ var yt = Y(vt), bt = {
 		}]
 	]
 };
-bt.node;
-var xt = Y(bt), St = /* @__PURE__ */ n(((e) => {
-	var t = Symbol.for("react.transitional.element"), n = Symbol.for("react.fragment");
-	function r(e, n, r) {
+ro.node;
+var io = X(ro), 
+// node_modules/react/cjs/react-jsx-runtime.production.js
+ao = /* @__PURE__ */ t(((e) => {
+	var t = Symbol.for("react.transitional.element");
+	function n(e, n, r) {
 		var i = null;
 		if (r !== void 0 && (i = "" + r), n.key !== void 0 && (i = "" + n.key), "key" in n) for (var a in r = {}, n) a !== "key" && (r[a] = n[a]);
 		else r = n;
@@ -3767,13 +3851,19 @@ var xt = Y(bt), St = /* @__PURE__ */ n(((e) => {
 			props: r
 		};
 	}
-	e.Fragment = n, e.jsx = r, e.jsxs = r;
-})), Ct = /* @__PURE__ */ n(((e, t) => {
-	t.exports = St();
-})), wt = "(min-width: 1024px)", Tt = (e) => (0, L.useSyncExternalStore)((t) => {
+	e.Fragment = Symbol.for("react.fragment"), e.jsx = n, e.jsxs = n;
+})), 
+// node_modules/react/jsx-runtime.js
+oo = /* @__PURE__ */ t(((e, t) => {
+	t.exports = ao();
+})), 
+// web/src/lib/use-media.ts
+so = "(min-width: 1024px)", co = (e) => L.useSyncExternalStore((t) => {
 	let n = window.matchMedia(e);
 	return n.addEventListener("change", t), () => n.removeEventListener("change", t);
-}, () => window.matchMedia(e).matches), Et = () => Tt(wt), Dt = "(max-width: 600px)", Ot = () => Tt(Dt), kt = () => window.matchMedia("(hover: hover) and (pointer: fine)").matches, At = {
+}, () => window.matchMedia(e).matches), lo = () => co(so), uo = "(max-width: 600px)", es = () => co(uo), ts = () => window.matchMedia("(hover: hover) and (pointer: fine)").matches, 
+// web/src/lib/config.ts
+ns = {
 	accounts: {
 		emailMaxLength: 254,
 		loginMaxLength: 200,
@@ -3822,6 +3912,8 @@ var xt = Y(bt), St = /* @__PURE__ */ n(((e) => {
 		searchDebounce: 300,
 		searchMinLength: 2,
 		userStateRefreshAfter: 6e4,
+		sharesRefreshEvery: 12e4,
+		serverInboxRefreshEvery: 6e4,
 		listenStaleAfter: 6e5,
 		offlineKept: 40,
 		offlineStartDelay: 5e3,
@@ -3839,6 +3931,14 @@ var xt = Y(bt), St = /* @__PURE__ */ n(((e) => {
 		speechKeepAlive: 1e4,
 		dailySummaryFreshFor: 3e4,
 		restartWait: 6e4
+	},
+	bugReports: {
+		messageMaxLength: 2e3,
+		reportsPerDay: 5,
+		handledKeptFor: 2592e6,
+		errorsKept: 5,
+		errorMaxLength: 300,
+		detailMaxLength: 120
 	},
 	children: {
 		max: 10,
@@ -3863,7 +3963,7 @@ var xt = Y(bt), St = /* @__PURE__ */ n(((e) => {
 		catalogUrl: "https://raw.githubusercontent.com/leclaudeur/hodi-plugin-registry/main/plugins.json",
 		catalogCacheFor: 6e5,
 		packageMaxSize: 52428800,
-		unpackedMaxSize: 157286400,
+		unpackedMaxSize: 0x9600000,
 		packageFiles: 2e3,
 		zipEntries: 2e3,
 		zipMaxSize: 268435456,
@@ -3916,6 +4016,7 @@ var xt = Y(bt), St = /* @__PURE__ */ n(((e) => {
 	shares: {
 		noteMaxLength: 140,
 		lookupsPerMinute: 60,
+		maxRecipients: 20,
 		reportsPerDay: 5,
 		reportHandledKeptFor: 2592e6
 	},
@@ -3923,6 +4024,7 @@ var xt = Y(bt), St = /* @__PURE__ */ n(((e) => {
 		linkMaxLength: 500,
 		foundKeptFor: 6e5,
 		aiSuggestions: 4,
+		cataloguePicks: 3,
 		readerSample: 3,
 		nameMaxLength: 60,
 		descriptionMaxLength: 200,
@@ -3931,6 +4033,7 @@ var xt = Y(bt), St = /* @__PURE__ */ n(((e) => {
 		topicsMax: 8,
 		readersShownFrom: 10,
 		reviewAskAgainAfter: 2592e6,
+		newFor: 6048e5,
 		reportsPerHour: 10,
 		reportIgnoredFor: 2592e6
 	},
@@ -3946,36 +4049,39 @@ var xt = Y(bt), St = /* @__PURE__ */ n(((e) => {
 		explainPerDayMax: 20,
 		explainPerDayDefault: 5,
 		pendingRequests: 3,
+		requestsListed: 30,
 		idsMax: 300,
 		warningBefore: 3e5
 	}
-}, jt = () => import("./play-YvGZ8oxx.js"), Mt = () => import("./play-D5mSPrp8.js");
-At.app.warmDelay;
+}, 
+// web/src/lib/deferred.ts
+rs = () => import("./play-C289WVq_.js"), is = () => import("./play-DkKNcK3V.js");
+ns.app.warmDelay;
 // web/src/lib/toast.ts
-var X = !1, Z = /* @__PURE__ */ new Set(), Nt = () => {}, Pt = new Promise((e) => Nt = e), Ft = () => {
-	X || (X = !0, Z.forEach((e) => e()));
+var Z = !1, Q = /* @__PURE__ */ new Set(), as = () => {}, os = new Promise((e) => as = e), ss = () => {
+	Z || (Z = !0, Q.forEach((e) => e()));
 };
-window.addEventListener("load", () => window.setTimeout(Ft, 3e3), { once: !0 });
-var It = () => (0, L.useSyncExternalStore)((e) => (Z.add(e), () => Z.delete(e)), () => X), Lt = () => Nt(), Q = null, Rt = (e) => {
-	Q = e, $();
-}, $ = () => {
-	Q?.isConnected && (Q.matches(":popover-open") && Q.hidePopover(), Q.showPopover());
-}, zt = async () => {
-	Ft();
-	let [{ toast: e }] = await Promise.all([Mt(), Pt]);
-	return $(), e;
-}, Bt = 4e3, Vt = 6e3, Ht = 2e3, Ut = (e, t) => void zt().then((n) => n.success(e, {
-	duration: t ? Vt : Bt,
+window.addEventListener("load", () => window.setTimeout(ss, 3e3), { once: !0 });
+var cs = () => L.useSyncExternalStore((e) => (Q.add(e), () => Q.delete(e)), () => Z), ls = () => as(), $ = null, us = (e) => {
+	$ = e, ds();
+}, ds = () => {
+	$?.isConnected && ($.matches(":popover-open") && $.hidePopover(), $.showPopover());
+}, ec = async () => {
+	ss();
+	let [{ toast: e }] = await Promise.all([is(), os]);
+	return ds(), e;
+}, tc = 4e3, nc = 6e3, rc = 2e3, ic = (e, t) => void ec().then((n) => n.success(e, {
+	duration: t ? nc : tc,
 	action: t ? {
-		label: G("common.cancel"),
+		label: K("common.cancel"),
 		onClick: t
 	} : void 0
-})), Wt = (e = G("toast.saved")) => void zt().then((t) => t.success(e, {
+})), ac = (e = K("toast.saved")) => void ec().then((t) => t.success(e, {
 	id: "saved",
-	duration: Ht
-})), Gt = (e, t, n) => void zt().then((r) => r.error(e, {
+	duration: rc
+})), oc = (e, t, n) => void ec().then((r) => r.error(e, {
 	id: n,
-	duration: t ? Vt : Bt,
+	duration: t ? nc : tc,
 	action: t
 }));
-export { De as A, rt as C, Ie as D, Re as E, R as F, I, j as L, we as M, B as N, Ne as O, ye as P, G as S, We as T, _t as _, Wt as a, qe as b, Mt as c, kt as d, Et as f, yt as g, xt as h, Gt as i, Te as j, je as k, jt as l, Ct as m, Rt as n, Lt as o, Ot as p, Ut as r, It as s, $ as t, At as u, ht as v, H as w, nt as x, Y as y };
+export { tn as A, di as C, dn as D, tr as E, R as F, F as I, A as L, dt as M, B as N, cn as O, ot as P, K as S, sr as T, eo as _, ac as a, ti as b, is as c, ts as d, lo as f, no as g, io as h, oc as i, r as j, on as k, rs as l, oo as m, us as n, ls as o, es as p, ic as r, cs as s, ds as t, ns as u, ua as v, U as w, ui as x, X as y };
