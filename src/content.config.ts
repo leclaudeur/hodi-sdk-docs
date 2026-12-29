@@ -71,7 +71,7 @@ const docs = defineCollection({
     key: z.string().optional(),
     // Cards of the pages under this one, drawn between the intro and the text; components ones show a render.
     cards: z.enum(['children', 'components']).optional(),
-    // The component drawn on this page's card, by its key in src/demo/renders.json.
+    // The component drawn on this page's card, by its key in generated/demo/renders.json.
     preview: z.string().optional(),
     // Premiers pas only: its steps, then the dialog that ends it.
     steps: z.array(step).optional(),

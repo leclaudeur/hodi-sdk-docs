@@ -64,7 +64,7 @@ icon: 'file-braces'
 > A code block that names its file with `title="web/index.tsx"` becomes a window with a **Copier** button.
 
 Components are drawn by Hodi's own code.\
-After a change in Hodi, draw them again from a clone of Hodi with its dependencies installed:
+After a change in Hodi, draw them again from a clone of Hodi with its dependencies installed. The script rewrites `generated/demo/`, which is never edited by hand:
 
 ```bash
 HODI_DIR=../hodi sh demo/build.sh
