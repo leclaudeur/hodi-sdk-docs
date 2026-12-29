@@ -40,6 +40,7 @@ The object `server/index.ts` exports by default. All its fields are optional: a 
 | `checkSignIn?` | `(who, ctx) => Promise<string \| null>` | Hodi calls it at each sign-in, with the `signIn` permission. `null` lets the person in; a key of the plugin's locales refuses the sign-in with that message. |
 | `onProfileDeleted?` | `(deleted, ctx) => Promise<void>` | Hodi calls it when a profile is deleted. The plugin erases what it kept about that profile. |
 | `onAccountDeleted?` | `(deleted, ctx) => Promise<void>` | Hodi calls it when an account is deleted. The plugin erases what it kept about that account. |
+| `onAccountMade?` | `(made, ctx) => Promise<void>` | Hodi calls it once when one of the plugin's invitations has just made an account. `made` carries `accountId`. |
 | `exportData?` | `(who, ctx) => Promise<unknown>` | What the plugin keeps about a person, as JSON. Hodi adds it to the copy that person downloads in _Settings › My account_. |
 
 ### PluginContext
@@ -58,7 +59,7 @@ The `ctx` Hodi gives every route, task and hook. Only through it does the plugin
 | `articles` | `{ get; page }` | With the `articles` permission: finds an article Hodi read, and that article's page. |
 | `serverSettings` | `() => Promise<ServerSettings>` | The durations chosen in _Server › Content_ and _Backups_: how many days Hodi keeps an article, a video and a backup copy. |
 | `mail` | `{ available; appUrl; send }` | With the `mail` permission: sends an e-mail through the server set in _Server › E-mail_, 50 per hour at most. `available` says whether that server is set. |
-| `accounts` | `{ get; findByEmail; create; checkPassword; findByLogin; addLogin; list; suspend; resume; remove }` | With the `accounts` permission: finds, creates and checks accounts, and suspends, resumes or deletes those the plugin created. The plugin never gets anything that signs into an account. |
+| `accounts` | `{ get; findByEmail; create; checkPassword; findByLogin; addLogin; list; suspend; resume; remove; invite }` | With the `accounts` permission: finds, creates, checks and invites accounts, and suspends, resumes or deletes those the plugin created. The plugin never gets anything that signs into an account. |
 | `notify?` | `(notice) => Promise<void>` | With the `notify` permission: sends a notification to a profile, ten per day per profile at most. |
 | `ai?` | `{ ask }` | With the `ai` permission, for a signed plugin: asks the AI of the person who clicks a question, once per click on an `AiButton`. |
 
@@ -231,7 +232,7 @@ What a plugin can ask for beyond the basics: without a permission, it can only k
 | `publicRoutes` | `boolean` | Opens the public routes and the screens before sign-in. |
 | `notify` | `boolean` | Opens `ctx.notify`: sending a notification. |
 | `mail` | `boolean` | Opens `ctx.mail`: sending an e-mail. |
-| `accounts` | `boolean` | Opens `ctx.accounts`: finding, creating and checking accounts, and managing those the plugin created. |
+| `accounts` | `boolean` | Opens `ctx.accounts`: finding, creating, checking and inviting accounts, and managing those the plugin created. |
 | `signIn` | `boolean` | Opens a public route's `signIn` answer and the `checkSignIn` hook. |
 | `ai` | `boolean` | Opens `ctx.ai`: asking the AI of the person who clicks a question, on a click. |
 
