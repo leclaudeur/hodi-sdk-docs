@@ -1,5 +1,5 @@
 #!/bin/sh
-# Rebuilds src/demo/ from Hodi's own components: run it when a component of hodi:sdk changes.
+# Rebuilds generated/demo/ from Hodi's own components: run it when a component of hodi:sdk changes.
 # Needs a clone of Hodi with its dependencies installed (npm ci), and Playwright with Chromium.
 #   HODI_DIR=../hodi sh demo/build.sh
 set -eu
@@ -15,6 +15,6 @@ DEMO_OUT="$work/demo" npx vite build --config web/docs-demo/vite.config.ts
 PLAY_OUT="$work/play" npx vite build --config web/docs-demo/play.config.ts
 
 DEMO_OUT="$work/demo" CAPTURE_OUT="$work/capture.json" node "$docs/demo/capture.cjs"
-node "$docs/demo/write.mjs" "$work" "$docs/src/demo"
+node "$docs/demo/write.mjs" "$work" "$docs/generated/demo"
 # The content cache holds pages built with the old files' names.
 rm -rf "$docs/node_modules/.astro"

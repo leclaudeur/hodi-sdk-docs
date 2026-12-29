@@ -1,4 +1,4 @@
-// Turns the capture and the playground's build into src/demo/: the renders and the playground's files, whose CSS the
+// Turns the capture and the playground's build into generated/demo/: the renders and the playground's files, whose CSS the
 // renders use too.
 import { readdirSync, readFileSync, rmSync, writeFileSync } from 'node:fs'
 
