@@ -10,7 +10,7 @@ key: "plugin.json › feeds"
 
 ## Où dans Hodi
 
-Un flux d'articles du plugin apparaît dans _Réglages › Sources_, parmi les sources proposées, dans le thème que le flux indique. Une fois qu'une personne suit le flux, les articles du flux arrivent dans son fil, avec ceux des autres sources.
+Un flux d'articles du plugin apparaît dans le _Catalogue_, dans le thème que le flux indique, comme toute source qu'une personne peut ajouter. Une fois qu'une personne suit le flux, les articles du flux arrivent dans son fil, avec ceux des autres sources.
 
 Un flux n'a pas besoin de partie web : tout se passe dans `plugin.json` et dans la partie serveur. Pour cette raison, `feeds` n'est pas une clé de `definePlugin()`, mais un champ de `plugin.json`.
 
