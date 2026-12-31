@@ -10,7 +10,7 @@ key: "plugin.json › feeds"
 
 ## Where in Hodi
 
-A feed of articles of the plugin shows in _Settings › Sources_, among the suggested sources, in the topic the feed gives. Once a person follows the feed, the feed's articles arrive in their stream, with those of the other sources.
+A feed of articles of the plugin shows in the _Catalogue_, in the topic the feed gives, like any source a person can add. Once a person follows the feed, the feed's articles arrive in their stream, with those of the other sources.
 
 A feed needs no web part: everything happens in `plugin.json` and in the server part. For that reason, `feeds` isn't a key of `definePlugin()`, but a field of `plugin.json`.
 
